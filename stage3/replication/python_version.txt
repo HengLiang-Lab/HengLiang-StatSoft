@@ -1,0 +1,5 @@
+Python 3.12.14
+NumPy 2.3.5
+Random MT19937, NumPy PCG64
+seed 314159265
+rows 1205000

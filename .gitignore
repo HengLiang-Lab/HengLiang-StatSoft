@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+renv/library/
+renv/staging/
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+private*/
+node_modules/
+~$*
+*.pem
+*.key
