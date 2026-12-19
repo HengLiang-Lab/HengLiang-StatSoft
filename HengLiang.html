@@ -1,0 +1,847 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>衡量｜評選制度模擬器</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f7;font:15px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif;color:#153752}a{color:#00635f;text-underline-offset:4px}body>.wrap{max-width:1170px;margin:auto;padding:20px 22px}.tools{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.tools div{display:flex;gap:18px;flex-wrap:wrap}.tools a{font-size:14px;font-weight:650;text-decoration:none}.tools a:hover{text-decoration:underline}.bottom{color:#415c72;line-height:1.8;font-size:14px;margin:20px 4px;max-width:70em}#hm-one-review .hc button:disabled{cursor:not-allowed}.hc button,.hc select{cursor:pointer}.hc-table tr:hover td{background:#e6f6f1}@media(max-width:570px){body>.wrap{padding:12px 8px}.tools div{gap:10px}.tools{margin:0 5px 12px}.tools a{font-size:13px}}
+</style></head><body><div class="wrap"><nav class="tools"><b>G10　程毓庭　／　評選制度比較</b><a href="stage5_v1_3_2/simulator.html">完整參數與固定複驗</a></nav><div id="hm-one-review" lang="zh-Hant">
+<style>
+#hm-one-review{container-type:inline-size}
+#hm-one-review .hc{
+ --ink:light-dark(#153651,#e6f0f9);--quiet:light-dark(#526b80,#adc2d6);--line:light-dark(#dce5ee,#34516a);--thin:light-dark(#e7edf3,#2b4259);
+ --paper:light-dark(#fff,#122438);--wash:light-dark(#f6f9fc,#162c42);--shade:light-dark(#eaf0f6,#233e54);--navy:light-dark(#163c5d,#234d71);--ice:light-dark(#d8eaf9,#e0efff);--snow:light-dark(#ffffff,#ffffff);
+ --blue:light-dark(#255683,#99c7f6);--teal:light-dark(#006d63,#7de4d1);--darkteal:light-dark(#00695f,#126458);--mint:light-dark(#e6f6f1,#123f3e);--mintline:light-dark(#b1ddd4,#376d67);
+ --amber:light-dark(#864715,#ffd291);--cream:light-dark(#fff4df,#413120);--dot:light-dark(#587895,#91b2ce);
+ --px:clamp(18px,2.7cqw,30px);--pad:18px;--soft:12px;
+ border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);overflow:hidden;font:14px/1.55 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:left;
+}
+#hm-one-review .hc *{box-sizing:border-box}
+#hm-one-review .hc :is(h1,h2,h3,p,figure,fieldset){padding:0;margin:0;color:inherit}
+#hm-one-review .hc :is(button,select){cursor:pointer;touch-action:manipulation;min-width:0;margin:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:normal;padding:0;box-shadow:none;border-radius:0}
+#hm-one-review .hc :is(button,select):disabled{opacity:.56;cursor:wait}
+#hm-one-review .hc :is(button,select,summary):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#hm-one-review .hc [hidden]{display:none!important}
+#hm-one-review .hc .hc-sr{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+#hm-one-review .hc svg{width:17px;height:17px;display:inline-block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#hm-one-review .hc-top,#hm-one-review .hc-brand,#hm-one-review .hc-nav,#hm-one-review .hc-line,#hm-one-review .hc-group,#hm-one-review .hc .hc-play,#hm-one-review .hc-leader{display:flex;align-items:center;gap:9px}
+#hm-one-review .hc-top{padding:0 20px;border-bottom:1px solid var(--line);gap:clamp(25px,6cqw,70px)}
+#hm-one-review .hc-brand{font-size:21px;font-weight:760;letter-spacing:1.5px;min-height:61px;white-space:nowrap}
+#hm-one-review .hc-brand .hc-mark{display:flex;gap:3px;align-items:flex-end;height:24px}
+#hm-one-review .hc-mark i{height:49%;width:6px;border-radius:2px 2px 0 0;background:var(--blue)}
+#hm-one-review .hc-mark i:nth-child(2){height:100%;background:var(--ink)}
+#hm-one-review .hc-mark i:nth-child(3){height:73%;background:var(--teal)}
+#hm-one-review .hc-brand small{font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--quiet);border-left:1px solid var(--line);padding-left:12px;margin-left:1px}
+#hm-one-review .hc-nav{align-self:stretch;gap:clamp(18px,3.4cqw,40px)}
+#hm-one-review .hc .hc-nav button{position:relative;color:var(--quiet);font-weight:550;letter-spacing:.025em;padding:0 2px}
+#hm-one-review .hc .hc-nav button[aria-pressed=true]{color:var(--teal);font-weight:720}
+#hm-one-review .hc-nav button[aria-pressed=true]::after{content:"";position:absolute;height:3px;bottom:-1px;left:0;right:0;border-radius:3px;background:var(--teal)}
+#hm-one-review .hc-main{display:grid;grid-template-columns:clamp(209px,25.5%,258px) minmax(0,1fr)}
+#hm-one-review .hc-side{padding:22px clamp(15px,2.15cqw,22px);background:var(--wash);border-right:1px solid var(--line)}
+#hm-one-review .hc .hc-side-title{font-size:16px;display:flex;align-items:center;gap:8px;font-weight:680;margin-bottom:17px}
+#hm-one-review .hc-side-title svg{color:var(--blue)}
+#hm-one-review .hc .hc-fold{display:none}
+#hm-one-review .hc-line{justify-content:space-between;flex-wrap:wrap}
+#hm-one-review .hc .hc-form{border:0;min-width:0}
+#hm-one-review .hc-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px 10px}
+#hm-one-review .hc-full{grid-column:1/-1}
+#hm-one-review .hc label,#hm-one-review .hc-lbl{font-size:13px;font-weight:560;color:var(--quiet);display:block}
+#hm-one-review .hc select{appearance:none;display:block;width:100%;font-weight:520;font-size:14px;line-height:1.35;padding:9px 23px 9px 10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+#hm-one-review .hc-sel{display:block;position:relative;margin-top:5px}
+#hm-one-review .hc-sel:after,#hm-one-review .hc-chevron{content:"";height:7px;width:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);color:var(--quiet);pointer-events:none}
+#hm-one-review .hc-sel:after{position:absolute;right:11px;top:calc(50% - 5px)}
+#hm-one-review .hc [aria-expanded=true]>.hc-chevron{transform:rotate(225deg) translate(-1px,-1px)}
+#hm-one-review .hc .hc-how{display:inline-flex;font-size:13px;gap:5px;align-items:center;min-height:23px;font-weight:560;color:var(--quiet)}
+#hm-one-review .hc-how .hc-q{display:inline-flex;width:15px;height:15px;align-items:center;justify-content:center;font:600 11px/1 system-ui;border:1px solid currentColor;border-radius:50%;color:var(--blue)}
+#hm-one-review .hc-err{margin-top:17px}
+#hm-one-review .hc .hc-levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:7px 0 0;gap:4px}
+#hm-one-review .hc .hc-levels button{height:35px;font-weight:550;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+#hm-one-review .hc .hc-levels button[aria-pressed=true]{background:var(--darkteal);border-color:var(--darkteal);color:var(--snow);font-weight:720}
+#hm-one-review .hc .hc-advanced{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 3px 13px 0;border-top:1px solid var(--line);font-weight:550;color:var(--blue);font-size:13px;margin:18px 0 0}
+#hm-one-review .hc-advbox{padding:2px 0 14px;font-size:12px;color:var(--quiet)}
+#hm-one-review .hc-advbox label{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:6px;margin-bottom:9px}
+#hm-one-review .hc-advbox .hc-sel{margin:0}
+#hm-one-review .hc-advbox select{font-size:13px;padding:7px 18px 7px 7px}
+#hm-one-review .hc-advbox .hc-sel:after{right:8px}
+#hm-one-review .hc .hc-play{margin-top:6px;width:100%;justify-content:center;font-weight:620;padding:11px;background:var(--darkteal);color:var(--snow);border-radius:9px}
+#hm-one-review .hc-play svg{width:15px;fill:currentColor}
+#hm-one-review .hc .hc-sub{font-size:12px;text-align:center;margin-top:10px;color:var(--quiet)}
+#hm-one-review .hc .hc-sub.waiting{color:var(--amber)}
+#hm-one-review .hc .hc-smallnote{border-radius:8px;padding:11px 13px;background:var(--wash);color:var(--quiet);font-size:13px;line-height:1.7;margin-top:8px}
+#hm-one-review .hc-side .hc-smallnote{padding:8px 10px;background:var(--shade);font-size:12px}
+#hm-one-review .hc-page{min-width:0;padding:20px var(--px) 0;container-type:inline-size}
+#hm-one-review .hc .hc-heading{font-size:18px;line-height:1.45;letter-spacing:.01em;font-weight:720}
+#hm-one-review .hc-group{background:var(--shade);padding:3px;border-radius:9px;gap:2px}
+#hm-one-review .hc .hc-group button{border-radius:7px;padding:7px 14px;line-height:1.4;font-size:13px;color:var(--quiet);font-weight:540}
+#hm-one-review .hc .hc-group button[aria-pressed=true]{background:var(--paper);color:var(--teal);font-weight:720;box-shadow:0 1px 3px light-dark(#142f511a,#0003)}
+#hm-one-review .hc .hc-leader{margin:15px 0 var(--pad);justify-content:space-between;border-radius:var(--soft);padding:18px 21px;background:var(--navy);color:var(--snow);gap:14px}
+#hm-one-review .hc-leader h2{font-size:20px;line-height:1.45;font-weight:680;letter-spacing:.012em;text-wrap:pretty}
+#hm-one-review .hc-leader p{color:var(--ice);margin-top:5px;font-size:13px;text-wrap:pretty;line-height:1.65}
+#hm-one-review .hc-leader .hc-big{text-align:right;font-size:27px;font-family:system-ui,sans-serif;line-height:1.18;font-weight:620;white-space:nowrap;letter-spacing:-.04em}
+#hm-one-review .hc-leader .hc-big span{font-size:.68em;padding-left:2px;font-weight:500}
+#hm-one-review .hc-leader .hc-big small{display:block;color:var(--ice);font-size:12px;font-weight:450;letter-spacing:.03em;margin-top:7px}
+#hm-one-review .hc .hc-notice{padding:8px 12px;color:var(--amber);font-size:13px;background:var(--cream);border-radius:8px;margin:10px 0}
+#hm-one-review .hc .hc-metabar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 15px;padding-bottom:5px}
+#hm-one-review .hc-metabar strong{font-size:15px;font-weight:660}
+#hm-one-review .hc-metabar span{font-size:12px;color:var(--quiet)}
+#hm-one-review .hc .hc-link{font-size:13px;display:inline-flex;align-items:center;gap:5px;min-height:28px;font-weight:590;color:var(--blue)}
+#hm-one-review .hc-link[aria-expanded=true]{text-decoration:underline;text-underline-offset:3px}
+#hm-one-review .hc .hc-guide{margin:5px 0 12px;background:var(--mint);font-size:13px;color:var(--ink);padding:12px 15px;border-radius:9px}
+#hm-one-review .hc-guide p+p{margin-top:7px}
+#hm-one-review .hc .hc-plot{--cols:86px minmax(0,1fr) 78px 100px;--gap:9px;margin:4px 0 0}
+#hm-one-review .hc-plotrow,#hm-one-review .hc-scale{display:grid;grid-template-columns:var(--cols);align-items:center;gap:var(--gap);position:relative}
+#hm-one-review .hc-plotrow{border-top:1px solid var(--thin);min-height:48px;padding:0 8px}
+#hm-one-review .hc-plotrow.hc-toprow{color:var(--quiet);font-size:12px;border:0;min-height:26px}
+#hm-one-review .hc-plotrow.hc-toprow .hc-interval{position:relative;display:flex;align-items:center;justify-content:center;gap:6px}
+#hm-one-review .hc-plotrow.hc-toprow .hc-interval i{display:inline-block;position:relative;width:22px;height:2px;background:var(--dot)}
+#hm-one-review .hc-plotrow.hc-toprow .hc-interval i:after{content:"";position:absolute;width:7px;height:7px;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--dot);border-radius:50%}
+#hm-one-review .hc-plotrow.hc-leading{background:var(--mint);color:var(--teal);border-radius:7px;border-top-color:transparent}
+#hm-one-review .hc-plotrow.hc-leading+.hc-plotrow{border-top-color:transparent}
+#hm-one-review .hc-plotrow.hc-leading .hc-val,#hm-one-review .hc-plotrow.hc-leading .hc-name{font-weight:720}
+#hm-one-review .hc-plotrow .hc-name{font-size:14px;font-weight:540}
+#hm-one-review .hc-plotrow .hc-val{font-size:15px;font-weight:640}
+#hm-one-review .hc-plotrow .hc-aux{color:var(--quiet);font-size:13px}
+#hm-one-review .hc-right{text-align:right;white-space:nowrap}
+#hm-one-review .hc-track{position:relative;height:100%;min-height:46px;color:var(--dot);margin-inline:24px}
+#hm-one-review .hc-grid{display:block;width:1px;background:var(--line);position:absolute;top:0;bottom:0;left:var(--x)}
+#hm-one-review .hc-leading .hc-track{color:var(--teal)}
+#hm-one-review .hc-leading .hc-grid{background:var(--mintline)}
+#hm-one-review .hc-whisk{position:absolute;top:calc(50% - 1.5px);left:var(--a);right:calc(100% - var(--b));height:3px;background:currentColor;border-radius:2px}
+#hm-one-review .hc-whisk:before,#hm-one-review .hc-whisk:after{position:absolute;height:11px;width:1.5px;top:-4px;content:"";background:currentColor}
+#hm-one-review .hc-whisk:before{left:0}
+#hm-one-review .hc-whisk:after{right:0}
+#hm-one-review .hc-whisk i{position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+#hm-one-review .hc-scale{padding:0 8px;border-top:1px solid var(--thin)}
+#hm-one-review .hc-scale>div{grid-column:2;position:relative;height:29px;font:12px/1.3 system-ui;color:var(--quiet);margin-inline:24px}
+#hm-one-review .hc-scale span{position:absolute;top:5px;transform:translateX(-50%);left:var(--x);white-space:nowrap}
+#hm-one-review .hc-scale>div{margin-inline:0}
+#hm-one-review .hc-scale span:first-child{left:24px;transform:translateX(-50%)}
+#hm-one-review .hc-scale span:last-child{left:calc(100% - 24px);transform:translateX(-50%)}
+#hm-one-review .hc .hc-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;justify-content:space-between;padding:11px 13px;color:var(--quiet);font-size:13px;background:var(--wash);border-radius:8px;margin:3px 0 13px}
+#hm-one-review .hc .hc-bottom strong{font-weight:650;color:var(--ink)}
+#hm-one-review .hc .hc-bottom span{display:block;font-size:12px;color:var(--quiet)}
+#hm-one-review .hc .hc-bottom .hc-pos{font-weight:650;color:var(--teal);white-space:nowrap;font-size:14px}
+#hm-one-review .hc .hc-bottom .hc-null{color:var(--amber)}
+#hm-one-review .hc .hc-bottom .hc-lower{text-align:right}
+#hm-one-review .hc .hc-meta{display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;justify-content:space-between;color:var(--quiet);font-size:12px;border-top:1px solid var(--thin);margin-top:12px;padding:12px 0}
+#hm-one-review .hc .hc-meta button{gap:9px;min-height:28px}
+#hm-one-review .hc .hc-readout{padding-bottom:16px;margin:0;font-size:13px}
+#hm-one-review .hc .hc-readout p{line-height:1.7;font-size:13px;color:var(--quiet);margin-top:9px}
+#hm-one-review .hc .hc-readout h3{font-weight:650;font-size:14px;margin:5px 0 7px}
+#hm-one-review .hc .hc-table{width:100%;font-size:13px;text-align:right;border-collapse:collapse;border-spacing:0;border:none;font-variant-numeric:tabular-nums}
+#hm-one-review .hc-table :is(th,td){padding:9px 7px;border:0;border-bottom:1px solid var(--thin);text-align:right;font-weight:450;vertical-align:middle}
+#hm-one-review .hc-table thead th{font-size:12px;color:var(--quiet);background:var(--wash)}
+#hm-one-review .hc .hc-table :is(th,td):first-child{text-align:left}
+#hm-one-review .hc .hc-table .hc-hit{font-weight:680;color:var(--teal);background:var(--mint)}
+#hm-one-review .hc-table strong{font-weight:650}
+#hm-one-review .hc .hc-tolerance{display:flex;align-items:center;gap:8px}
+#hm-one-review .hc-tolerance .hc-sel{margin:0}
+#hm-one-review .hc .hc-tolerance select{min-width:75px}
+#hm-one-review .hc .hc-wait{padding:48px 0 60px;color:var(--quiet);text-align:center}
+#hm-one-review .hc .hc-wait progress{display:block;margin:12px auto 0;width:70%;height:8px;accent-color:var(--teal)}
+#hm-one-review .hc .hc-bars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:4px 0 9px}
+#hm-one-review .hc-bars .hc-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-weight:500;font-size:12px;color:var(--quiet);height:144px}
+#hm-one-review .hc-bars .hc-col b{width:77%;background:var(--dot);border-radius:4px 4px 0 0;display:block}
+#hm-one-review .hc-bars .hc-ok b{background:var(--teal)}
+#hm-one-review .hc-bars .hc-ok{font-weight:680;color:var(--teal)}
+#hm-one-review .hc-bars .hc-col.hc-active{background:var(--mint);border-radius:6px}
+#hm-one-review .hc .hc-strong{font-weight:680;color:var(--teal)}
+#hm-one-review .hc .hc-depthbox{margin:14px 0 8px}
+@media(hover:hover){
+ #hm-one-review .hc .hc-nav button:hover,#hm-one-review .hc .hc-link:hover,#hm-one-review .hc .hc-how:hover{color:var(--teal)}
+ #hm-one-review .hc .hc-play:hover{filter:brightness(1.1)}
+ #hm-one-review .hc .hc-levels button:hover,#hm-one-review .hc select:hover{border-color:var(--teal)}
+}
+@container(max-width:830px){
+ #hm-one-review .hc-top{min-height:55px;gap:36px}
+ #hm-one-review .hc-nav{gap:21px}
+ #hm-one-review .hc-brand{font-size:19px;min-height:54px}
+ #hm-one-review .hc-brand small{font-size:12px}
+}
+@container(max-width:654px){
+ #hm-one-review .hc-main{display:block}
+ #hm-one-review .hc-side{padding:11px 16px 12px;border-right:none;border-bottom:1px solid var(--line)}
+ #hm-one-review .hc .hc-side-title{display:none}
+ #hm-one-review .hc .hc-fold{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:9px;font-weight:540;width:100%;min-height:30px;padding:1px 3px 4px 0;color:var(--quiet)}
+ #hm-one-review .hc-fold strong{color:var(--blue);font-size:13px;display:flex;align-items:center;gap:8px;font-weight:650}
+ #hm-one-review .hc-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,30%);align-items:end;column-gap:16px}
+ #hm-one-review .hc .hc-fold,#hm-one-review .hc-fields,#hm-one-review .hc .hc-advanced,#hm-one-review .hc-advbox,#hm-one-review .hc .hc-sub{grid-column:1/-1}
+ #hm-one-review .hc-fields{padding:8px 0 12px}
+ #hm-one-review .hc-form:not(.show-fields) :is(.hc-fields,.hc-advanced,.hc-advbox){display:none}
+ #hm-one-review .hc .hc-advanced{grid-row:3;margin-top:0}
+ #hm-one-review .hc-advbox{grid-row:4}
+ #hm-one-review .hc .hc-play{grid-column:2;grid-row:5;padding:8px;min-height:36px;font-size:13px;gap:4px}
+ #hm-one-review .hc-err{grid-column:1;grid-row:5;margin:0}
+ #hm-one-review .hc .hc-sub:not(.waiting){display:none}
+ #hm-one-review .hc .hc-levels{margin-top:4px}
+ #hm-one-review .hc-top{padding:0 15px;gap:16px;justify-content:space-between}
+ #hm-one-review .hc-brand small{display:none}
+ #hm-one-review .hc .hc-nav{gap:14px}
+ #hm-one-review .hc .hc-nav button{font-size:13px}
+ #hm-one-review .hc-page{padding:15px 16px 0}
+ #hm-one-review .hc .hc-advbox label{grid-template-columns:1fr minmax(100px,40%)}
+}
+@container(max-width:547px){
+ #hm-one-review .hc .hc-plot{--cols:69px minmax(0,1fr) 64px 78px;--gap:5px}
+ #hm-one-review .hc .hc-plotrow{min-height:44px;padding:0 4px}
+ #hm-one-review .hc .hc-plotrow.hc-toprow{min-height:27px}
+ #hm-one-review .hc .hc-scale{padding:0 4px}
+ #hm-one-review .hc .hc-plotrow .hc-interval i{display:none}
+ #hm-one-review .hc .hc-plotrow .hc-val{font-size:14px}
+ #hm-one-review .hc .hc-plotrow .hc-name{font-size:13px}
+ #hm-one-review .hc .hc-leader{padding:15px 16px;gap:11px}
+ #hm-one-review .hc-leader .hc-big{font-size:23px}
+ #hm-one-review .hc-leader h2{font-size:18px}
+ #hm-one-review .hc .hc-group button{padding:7px 11px}
+ #hm-one-review .hc .hc-table :is(th,td){padding:9px 4px}
+ #hm-one-review .hc .hc-bottom .hc-lower{text-align:left}
+ #hm-one-review .hc .hc-bars{gap:3px}
+}
+@container(max-width:411px){
+ #hm-one-review .hc-top{display:block;padding:0 14px}
+ #hm-one-review .hc-brand small{display:block}
+ #hm-one-review .hc-brand{min-height:46px}
+ #hm-one-review .hc .hc-nav{justify-content:space-between;gap:6px}
+ #hm-one-review .hc .hc-nav button{min-height:38px;padding:0 6px}
+ #hm-one-review .hc .hc-side{padding:9px 12px 12px}
+ #hm-one-review .hc .hc-form{column-gap:10px;grid-template-columns:minmax(0,1fr) 96px}
+ #hm-one-review .hc .hc-play{padding:7px 5px}
+ #hm-one-review .hc .hc-page{padding:14px 12px 0}
+ #hm-one-review .hc .hc-heading{font-size:16px}
+ #hm-one-review .hc .hc-group button{padding:6px 8px;font-size:12px}
+ #hm-one-review .hc .hc-leader{padding:14px;margin:12px 0 13px}
+ #hm-one-review .hc .hc-leader .hc-big{display:none}
+ #hm-one-review .hc .hc-plot{--cols:59px minmax(0,1fr) 57px;--gap:3px}
+ #hm-one-review .hc .hc-plotrow .hc-aux,#hm-one-review .hc .hc-plotrow .hc-secondary{display:none}
+ #hm-one-review .hc .hc-plotrow .hc-val{font-size:13px}
+ #hm-one-review .hc .hc-plotrow .hc-name{font-size:12px}
+ #hm-one-review .hc .hc-plotrow .hc-interval{font-size:11px}
+ #hm-one-review .hc .hc-scale span{font-size:11px}
+ #hm-one-review .hc .hc-track{margin-inline:21px}
+ #hm-one-review .hc .hc-scale span:first-child{left:21px}
+ #hm-one-review .hc .hc-scale span:last-child{left:calc(100% - 21px)}
+ #hm-one-review .hc .hc-meta{padding:9px 0}
+ #hm-one-review .hc .hc-table{font-size:12px}
+ #hm-one-review .hc .hc-table :is(th,td){padding:9px 3px}
+ #hm-one-review .hc .hc-table .hc-slim{display:none}
+ #hm-one-review .hc .hc-metabar{gap:3px}
+ #hm-one-review .hc .hc-depthbox .hc-table th{font-size:11px}
+ #hm-one-review .hc .hc-bottom .hc-lower{width:100%}
+ #hm-one-review .hc .hc-bars .hc-col{font-size:11px}
+ #hm-one-review .hc .hc-plotrow.hc-toprow{font-size:11px}
+ #hm-one-review .hc .hc-advbox select{min-width:90px}
+}
+@media(pointer:coarse){
+ #hm-one-review .hc :is(select,button),#hm-one-review .hc .hc-nav button,#hm-one-review .hc .hc-group button,#hm-one-review .hc .hc-levels button,#hm-one-review .hc .hc-link,#hm-one-review .hc .hc-fold,#hm-one-review .hc .hc-how,#hm-one-review .hc .hc-play{min-height:44px}
+ #hm-one-review .hc .hc-advbox select,#hm-one-review .hc select{font-size:16px}
+ @container(max-width:374px){
+  #hm-one-review .hc .hc-err{grid-column:1/-1}
+  #hm-one-review .hc .hc-play{grid-column:1/-1;grid-row:7}
+  #hm-one-review .hc .hc-sub{grid-row:8}
+ }
+}
+</style>
+<section class="hc" aria-label="衡量，評選制度模擬器">
+<header class="hc-top">
+ <div class="hc-brand"><span class="hc-mark" aria-hidden="true"><i></i><i></i><i></i></span>衡量<small>評選制度模擬器</small></div>
+ <nav class="hc-nav" aria-label="分析項目">
+  <button type="button" aria-pressed="true" data-view="main">模擬分析</button>
+  <button type="button" aria-pressed="false" data-view="scan">敏感度分析</button>
+  <button type="button" aria-pressed="false" data-view="depth">排序深度</button>
+ </nav>
+</header>
+<div class="hc-main">
+ <aside class="hc-side" aria-label="情境設定">
+  <h2 class="hc-side-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m6 0h7M3 18h10m6 0h2"/><circle cx="11" cy="6" r="3"/><circle cx="16" cy="18" r="3"/></svg>情境設定</h2>
+  <fieldset class="hc-form" id="hc-form" aria-label="模擬參數">
+   <button type="button" id="hc-mobile" class="hc-fold" aria-expanded="false" aria-controls="hc-fields hc-advanced"><strong>情境設定 <i class="hc-chevron"></i></strong><span id="hc-mini"></span></button>
+   <div id="hc-fields" class="hc-fields">
+    <label class="hc-full">評選方式<span class="hc-sel"><select id="hc-kind"><option value="external">獨立評審</option><option value="peer">團隊互評</option></select></span></label>
+    <label><span id="hc-numname">作品數</span><span class="hc-sel"><select id="hc-n"><option value="6">6 件</option><option value="9">9 件</option><option value="12" selected>12 件</option><option value="15">15 件</option></select></span></label>
+    <label id="hc-judgesbox">評審數<span class="hc-sel"><select id="hc-judges"><option value="4">4 人</option><option value="6">6 人</option><option value="8" selected>8 人</option><option value="10">10 人</option><option value="12">12 人</option></select></span></label>
+    <div id="hc-peer" hidden><span class="hc-lbl">每組代表</span><div style="margin-top:12px">1 人</div></div>
+    <div class="hc-full hc-lbl" id="hc-peerhelp" hidden>每組交一件作品，代表只評其他組。</div>
+   </div>
+   <div class="hc-err">
+    <button type="button" class="hc-how" id="hc-errorbtn" aria-label="排序額外誤差，單位為分，查看解釋" aria-expanded="false" aria-controls="hc-errorhelp">排序額外誤差（分）<span class="hc-q" aria-hidden="true">?</span></button>
+    <div id="hc-alllevels" class="hc-lbl" hidden>0 至 4 分，逐一比較</div>
+    <div class="hc-levels" id="hc-levels" role="group" aria-label="排序額外誤差，單位為分">
+     <button type="button" data-rank="0" aria-pressed="false">0</button>
+     <button type="button" data-rank="1" aria-pressed="false">1</button>
+     <button type="button" data-rank="2" aria-pressed="true">2</button>
+     <button type="button" data-rank="3" aria-pressed="false">3</button>
+     <button type="button" data-rank="4" aria-pressed="false">4</button>
+    </div>
+   </div>
+   <p class="hc-smallnote hc-full" id="hc-errorhelp" hidden>模擬記憶或疲勞讓評審排錯順序的情況。分數代表額外誤差的標準差，數字越大，排序越容易受干擾。設為 0 仍有原本的判斷誤差。</p>
+   <button type="button" id="hc-advanced" class="hc-advanced" aria-controls="hc-advbox" aria-expanded="false">進階參數<i class="hc-chevron"></i></button>
+   <div id="hc-advbox" class="hc-advbox" hidden>
+    <label>作品差異<span class="hc-sel"><select id="hc-sd"><option value="2">2 分</option><option value="5" selected>5 分</option><option value="8">8 分</option></select></span></label>
+    <label>評審寬嚴<span class="hc-sel"><select id="hc-bias"><option value="2">2 分</option><option value="4" selected>4 分</option><option value="8">8 分</option></select></span></label>
+    <label>判斷誤差<span class="hc-sel"><select id="hc-noise"><option value="2">2 分</option><option value="4" selected>4 分</option><option value="8">8 分</option></select></span></label>
+    <label>模擬輪數<span class="hc-sel"><select id="hc-reps"><option value="1000">1,000</option><option value="5000" selected>5,000</option><option value="10000">10,000</option></select></span></label>
+    <div>三種差異皆以標準差表示。判斷誤差以單一面向為單位。</div>
+   </div>
+   <button type="button" id="hc-run" class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z"/></svg><span id="hc-runtext">執行模擬</span></button>
+   <div class="hc-sub" id="hc-status" role="status"></div>
+  </fieldset>
+ </aside>
+ <main class="hc-page">
+  <div class="hc-line">
+   <h1 class="hc-heading" id="hc-title">評分方式比較</h1>
+   <div class="hc-group" id="hc-goals" role="group" aria-label="決策依據">
+    <button type="button" data-goal="acc" aria-pressed="true">準確優先</button>
+    <button type="button" data-goal="move" aria-pressed="false">穩定優先</button>
+   </div>
+   <label hidden id="hc-limitbox" class="hc-tolerance">容許多錯<span class="hc-sel"><select id="hc-limit" aria-label="平均容許多排錯幾對作品"><option value="0">0 對</option><option value="0.5">0.5 對</option><option value="1">1 對</option><option value="2" selected>2 對</option><option value="3">3 對</option><option value="5">5 對</option></select></span></label>
+  </div>
+  <div id="hc-notice" hidden class="hc-notice" role="alert"></div>
+  <div id="hc-busy" class="hc-wait" hidden><span id="hc-busymsg"></span><progress aria-label="模擬計算進度" id="hc-progress" value="0" max="1"></progress></div>
+  <div id="hc-results">
+   <section class="hc-leader" aria-label="分析結論"><div><h2 id="hc-verdict"></h2><p id="hc-meaning"></p></div><div class="hc-big" id="hc-score"></div></section>
+   <div class="hc-metabar"><strong id="hc-metric"></strong><button type="button" class="hc-link" id="hc-how" aria-expanded="false" aria-controls="hc-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5.9-1.5 2.3M12 17v.2"/></svg><span id="hc-howlabel">如何解讀？</span></button></div>
+   <section class="hc-guide" id="hc-guide" hidden></section>
+   <div id="hc-chart"></div>
+   <section class="hc-bottom" id="hc-contrast" aria-label="決策依據"></section>
+   <footer class="hc-meta"><span id="hc-config"></span><button type="button" class="hc-link" id="hc-export">下載結果 CSV</button><button type="button" class="hc-link" id="hc-explain" aria-controls="hc-stats" aria-expanded="false"><span id="hc-expandtext">統計明細</span><i class="hc-chevron"></i></button></footer>
+   <section id="hc-stats" class="hc-readout" aria-label="統計明細與模型設定" hidden></section>
+  </div>
+  <div class="hc-sr" id="hc-live" aria-live="polite" aria-atomic="true"></div>
+ </main>
+</div>
+</section>
+<script>
+(()=>{
+
+// Source version 1.0. Same engine in Node and the local Web Worker. No network or storage.
+'use strict';
+const Lab=(()=>{
+const defaults={kind:'external',n:12,judges:8,sizes:[],weight:'person',shape:'normal',mu:70,sd:5,rho:.5,bias:4,noise:4,halo:0,a:5,h:10,rankInput:'raw',rankNoise:0,reps:5000,seed:314159265};
+const fields={sd:'作品標準差',mu:'平均品質',rho:'面向相關',noise:'單項誤差',bias:'寬嚴差異',halo:'誤差相關',rankNoise:'排序額外誤差',a:'分項級數',h:'整體級數',judges:'評審人數'};
+const limits={n:[3,40,1,'作品數'],judges:[1,200,1],mu:[45,85],sd:[.5,12],rho:[0,.95],bias:[0,20],noise:[0,20],halo:[0,1],rankNoise:[0,20],a:[2,100,1],h:[2,100,1],reps:[100,20000,1,'模擬輪數'],seed:[0,4294967295,1,'種子']};
+const keys=['acc','move','tie'], contrasts=[[2,1],[2,0],[0,1]];
+function validate(x){
+ if(!x||typeof x!=='object')throw Error('設定格式無效。');
+ let c={};
+ for(const k of Object.keys(defaults))c[k]=x[k];
+ for(const [k,vals] of Object.entries({kind:['peer','external'],shape:['uniform','normal'],weight:['group','person'],rankInput:['raw','grade']})){
+  if(!vals.includes(c[k]))throw Error('無效的模型選項 '+k);
+ }
+ if(c.kind==='peer'){
+  if(!Array.isArray(c.sizes)||c.sizes.length!==c.n||!c.sizes.every(v=>Number.isInteger(v)&&v>=1&&v<=20))throw Error('每件作品須有一個團隊人數，請依作品順序輸入 1–20 的整數。');
+  c.sizes=c.sizes.slice();
+  c.judges=c.sizes.reduce((s,v)=>s+v,0);
+ }else {c.sizes=[];c.weight='person'}
+ for(const [k,[lo,hi,integer,lbl]] of Object.entries(limits)){
+  if(!Number.isFinite(c[k])||c[k]<lo||c[k]>hi||(integer&&!Number.isInteger(c[k]))) throw Error((lbl||fields[k])+'須為 '+lo+'–'+hi+(integer?' 的整數。':' 之間的數字。'));
+ }
+ if(c.rankInput==='grade'&&c.rankNoise!==0)throw Error('以整體等級排序時，額外誤差須設為 0，才能使用同一張票。');
+ return c
+}
+function plan(base,scan){
+ const c=validate(base);
+ if(!scan)return [c];
+ if(!Object.hasOwn(fields,scan.key)||(scan.key==='judges'&&c.kind==='peer'))throw Error('此評選方式不支援這項掃描。');
+ if(!Array.isArray(scan.values)||scan.values.length<2||scan.values.length>9||new Set(scan.values).size!==scan.values.length)throw Error('掃描請填 2–9 個不重複的值。');
+ return [...scan.values].sort((a,b)=>a-b).map(v=>validate({...c,[scan.key]:v}))
+}
+const ballotSize=c=>c.n-(c.kind==='peer'?1:0);
+function roster(c){
+ const list=[];
+ if(c.kind==='external')for(let t=0;t<c.judges;t++)list.push([-1,1]);
+ else c.sizes.forEach((s,i)=>{for(let t=0;t<s;t++)list.push([i,c.weight==='group'?1/s:1])});
+ return list.map(([own,w])=>({own,w,items:Array.from({length:c.n},(_,j)=>j).filter(j=>j!==own)}))
+}
+// xoshiro128** 1.1, Blackman & Vigna (public domain), JS port. Murmur-style 32-bit avalanche for per-round streams.
+function mix(z){z=Math.imul(z^(z>>>16),0x7feb352d);z=Math.imul(z^(z>>>15),0x846ca68b);return (z^(z>>>16))>>>0}
+function random(seed){
+ let a=mix(seed),b=mix(seed+0x9e3779b9),c=mix(seed+0x3c6ef372),d=mix(seed+0xdaa66d2b);
+ function uniform(){
+  const r=Math.imul(b,5),y=Math.imul((r<<7)|(r>>>25),9),t=b<<9;
+  c^=a;d^=b;b^=c;a^=d;c^=t;d=(d<<11)|(d>>>21);
+  return ((y>>>0)+.5)/4294967296
+ }
+ let spare=null;
+ function normal(){
+  if(spare!==null){let v=spare;spare=null;return v}
+  let x,y,s;do{x=2*uniform()-1;y=2*uniform()-1;s=x*x+y*y}while(s>=1||s===0);
+  let f=Math.sqrt(-2*Math.log(s)/s);spare=y*f;return x*f
+ }
+ return {uniform,normal}
+}
+// Quantile by bisection on the normal survival function, evaluated by Simpson quadrature.
+const zcache=new Map();
+function qnorm(p){
+ if(!(p>0&&p<1))throw Error('無效的機率。');
+ if(zcache.has(p))return zcache.get(p);
+ if(p<.5)return -qnorm(1-p);
+ let low=0,high=9;
+ for(let j=0;j<48;j++){
+  const mid=(low+high)/2, step=mid/512;
+  let a=1+Math.exp(-mid*mid/2);
+  for(let i=1;i<512;i++)a+=(i%2?4:2)*Math.exp(-.5*(i*step)**2);
+  if(.5+a*step/(3*Math.sqrt(2*Math.PI))<p)low=mid;else high=mid
+ }
+ zcache.set(p,low);return low
+}
+function generate(c,rng,diag){
+ let T=new Float64Array(c.n),Q=new Float64Array(4*c.n);
+ const scale=c.sd*Math.sqrt(12*(1-c.rho)/(1+3*c.rho));
+ for(let i=0;i<c.n;i++){
+  let ok=false;
+  for(let attempt=0;!ok;attempt++){
+   if(attempt===10000)throw Error('重抽次數過多，請檢查分布設定。');
+   let v=c.mu+c.sd*(c.shape==='normal'?rng.normal():(2*rng.uniform()-1)*Math.sqrt(3)),avg=0;
+   for(let j=4*i;j<4*i+4;j++){Q[j]=(rng.uniform()*2-1)*scale;avg+=Q[j]/4}
+   ok=true;
+   for(let j=4*i;j<4*i+4;j++){Q[j]=v+(Q[j]-avg);if(Q[j]<20||Q[j]>100)ok=false}
+   if(!ok){diag.reject++;continue}
+   T[i]=v;diag.sum+=v;diag.ss+=v*v
+  }
+ }
+ return {T,Q}
+}
+const grade=(x,d)=>Math.min(d-1,Math.max(0,Math.floor((x-20)*(d-1)/80+.5)));
+const round=x=>Math.round(x*1e10)/1e10;
+// Each tied block receives the mean of the occupied position points, even at the cutoff.
+function give(order,raw,m,w,scores){
+ order.sort((a,b)=>raw[b]-raw[a]);
+ let a=0;
+ while(a<m){
+  let b=a+1;
+  while(b<m&&raw[order[a]]===raw[order[b]])b++;
+  const size=b-a;
+  for(let k=1;k<=m;k++){
+   const u=Math.max(0,Math.min(k,b)-a);
+   const point=(u*(m-1-a-(u-1)/2)+(size-u)*(m-1-k)/2)/size;
+   const row=scores[k+1];
+   for(let j=a;j<b;j++)row[order[j]]+=point*w
+  }
+  a=b
+ }
+}
+function ballot(raw,k){
+ const m=raw.length;
+ if(!Number.isInteger(k)||k<1||k>m||!raw.every(Number.isFinite))throw Error('無效的排序深度或票值。');
+ const s=Array.from({length:m+2},()=>new Float64Array(m));
+ give(raw.map((_,i)=>i),raw,m,1,s);return Array.from(s[k+1])
+}
+function panel(c,Q,people,norm,diag){
+ const m=ballotSize(c),n=c.n,raw=new Float64Array(n),den=new Float64Array(n);
+ const scores=Array.from({length:m+2},()=>new Float64Array(n));
+ const common=Math.sqrt(c.halo)*c.noise,ind=Math.sqrt(1-c.halo)*c.noise;
+ for(const voter of people){
+  const bias=norm()*c.bias,w=voter.w;
+  for(let j=0;j<m;j++){
+   const i=voter.items[j],halo=norm()*common;
+   let total=0,qa=0;
+   for(let f=0;f<4;f++){
+    const y=Q[4*i+f]+bias+halo+ind*norm(),x=Math.max(20,Math.min(100,y));
+    if(x!==y)diag.clip++;
+    total+=x;qa+=grade(x,c.a)
+   }
+   const avg=total/4,h=grade(avg,c.h),additional=norm()*c.rankNoise;
+   den[i]+=w;scores[0][i]+=w*qa;scores[1][i]+=w*h;
+   raw[i]=c.rankInput==='grade'?h:avg+additional
+  }
+  give(voter.items.slice(),raw,m,w,scores)
+ }
+ for(let i=0;i<n;i++){
+  scores[0][i]=round(20+80*scores[0][i]/(4*(c.a-1)*den[i]));
+  scores[1][i]=round(20+80*scores[1][i]/((c.h-1)*den[i]));
+  for(let k=2;k<m+2;k++)scores[k][i]=round(scores[k][i]/den[i])
+ }
+ return scores
+}
+// Order of fields: percent correct, mean absolute shift, tied percentage, absolute score error.
+function metrics(T,a,b,numeric=false){
+ let points=0,tied=0,pairs=0,shift=0,error=0,n=T.length;
+ let delta=new Int32Array(n);
+ for(let i=0;i<n;i++){
+  for(let j=i+1;j<n;j++){
+   const u=Math.sign(T[i]-T[j]),x=Math.sign(a[i]-a[j]),y=Math.sign(b[i]-b[j]);
+   delta[i]+=x-y;delta[j]-=x-y;
+   if(u===0)continue;
+   pairs++;points+=2+u*(x+y);tied+=Number(x===0)+Number(y===0)
+  }
+  shift+=Math.abs(delta[i]);
+  if(numeric)error+=Math.abs(a[i]-T[i])+Math.abs(b[i]-T[i])
+ }
+ return [pairs?25*points/pairs:null,shift/(2*n),pairs?50*tied/pairs:null,numeric?error/(2*n):null]
+}
+function stat(x){
+ let mean=0,s=0,neg=0,eq=0,n=0;
+ for(const v of x){const e=v-mean;mean+=e/++n;s+=e*(v-mean);if(v<0)neg++;if(v===0)eq++}
+ return {avg:mean,se:Math.sqrt(Math.max(s,0)/(n*(n-1))),lt:neg/n,eq:eq/n}
+}
+function quantiles(x){
+ const v=x.slice().sort(),at=p=>{let u=p*(v.length-1),i=Math.floor(u);return v[i]+(v[i+1]-v[i])*(u-i)};
+ return [at(.1),at(.9)]
+}
+async function run(input,opts={}){
+ let tick=performance.now();
+ const cfg=validate(input),c=cfg,N=c.reps,n=c.n,m=ballotSize(c),P=n*(n-1)/2;
+ const people=roster(c),diag={sum:0,ss:0,reject:0,clip:0};
+ const x=Array.from({length:m+2},()=>Array.from({length:4},()=>new Float64Array(N)));
+ for(let r=0;r<N;r++){
+  const key=mix(c.seed+Math.imul(r,0x9e3779b9));
+  const {Q,T}=generate(c,random(key),diag);
+  const left=panel(c,Q,people,random(mix(key^0x5297a4e1)).normal,diag);
+  const right=panel(c,Q,people,random(mix(key^0xb1c07fa2)).normal,diag);
+  for(let j=0;j<m+2;j++){
+   const v=metrics(T,left[j],right[j],j<2);
+   if(v[0]===null)throw Error('所有作品的參考分相同，無可比較對。');
+   for(let l=0;l<4;l++)x[j][l][r]=v[l];
+   if(opts.audit)opts.audit(r,j,T,left[j],right[j],v,Q)
+  }
+  if(opts.progress&&((r+1)%50===0||r===N-1))opts.progress((r+1)/N);
+  if((r+1)%50===0 && performance.now()-tick>24){await new Promise(done=>setTimeout(done,0));tick=performance.now()}
+ }
+ const core=[x[0],x[1],x[m+1]];
+ const methods=core.map((row,i)=>{
+  const a=stat(row[0]),b=stat(row[1]),t=stat(row[2]),[alo,ahi]=quantiles(row[0]),[mlo,mhi]=quantiles(row[1]);
+  return {acc:a.avg,ase:a.se,move:b.avg,mse:b.se,tie:t.avg,tse:t.se,mae:i<2?stat(row[3]).avg:null,alo,ahi,mlo,mhi}
+ });
+ const pairs=[];
+ for(const [i,j] of contrasts)keys.forEach((metric,h)=>{
+  const d=stat(core[i][h].map((v,r)=>v-core[j][h][r]));
+  const half=qnorm(.975)*d.se,corr=qnorm(1-.025/3)*d.se;
+  pairs.push({i,j,metric,...d,lo:d.avg-half,hi:d.avg+half,half,low:d.avg-corr,high:d.avg+corr})
+ });
+ const depths=[];
+ for(let k=1;k<=m;k++){
+  const t=x[k+1],loss=stat(core[2][0].map((v,r)=>P*(v-t[0][r])/100));
+  depths.push({k,extra:loss.avg,se:loss.se,up:loss.avg+qnorm(1-.05/(m-1))*loss.se,acc:stat(t[0]).avg,move:stat(t[1]).avg,tie:stat(t[2]).avg})
+ }
+ const count=n*N;
+ const mean=diag.sum/count;
+ return {cfg,methods,pairs,depths,diagnostics:{clip:diag.clip,reject:diag.reject,actualMean:mean,actualSd:Math.sqrt(Math.max(0,diag.ss/count-mean*mean))},arch:false}
+}
+function precise(model){
+ return model.pairs.every(z=>z.metric==='tie'||z.half<=(z.metric==='acc'?.1:.02))
+}
+// Compare the leading scheme to both alternatives. Never pool replications from a sweep.
+function decision(model,metric,multiple=1){
+ const sign=metric==='acc'?1:-1;
+ const leading=model.methods.map((v,i)=>[i,sign*v[metric]]).sort((a,b)=>b[1]-a[1])[0][0];
+ const checks=model.pairs.filter(p=>p.metric===metric&&(p.i===leading||p.j===leading));
+ const clear=checks.length===2&&checks.every(p=>sign*(p.i===leading?1:-1)*p.avg>qnorm(1-.025/(3*multiple))*p.se);
+ return {leading,clear,precise:precise(model)}
+}
+function shortest(models,limit){
+ if(!models.length||!Number.isFinite(limit)||limit<0)throw Error('請檢查容許差距。');
+ const m=models[0].depths.length;
+ if(models.some(z=>z.depths.length!==m||z.cfg.n!==models[0].cfg.n))throw Error('共同長度需要相同的作品數與每票件數。');
+ const q=qnorm(1-.05/((m-1)*models.length));
+ const curve=models[0].depths.map((d,i)=>({k:d.k,up:Math.max(...models.map(t=>models.length===1?t.depths[i].up:t.depths[i].extra+q*t.depths[i].se))}));
+ return {curve,first:curve.find(d=>d.up<=limit)||curve.at(-1)}
+}
+return {defaults,fields,limits,validate,plan,ballotSize,roster,random,qnorm,generate,grade,ballot,metrics,stat,run,precise,decision,shortest}
+})();
+
+const root=document.getElementById('hm-one-review');
+const el=id=>root.querySelector('#hc-'+id),all=q=>Array.from(root.querySelectorAll(q));
+const names=['分項五級','整體十級','完整排序'];
+const f=(x,d=2)=>Math.abs(x)<.5*10**(-d)?(0).toFixed(d):x.toFixed(d).replace('-','−');
+const signed=(x,d=3)=>(x>=.5*10**(-d)?'+':'')+f(x,d);
+const int=x=>x.toLocaleString('en-US');
+const pct=x=>f(x)+'%';
+const options={kind:['external','peer'],n:[6,9,12,15],judges:[4,6,8,10,12],sd:[2,5,8],bias:[2,4,8],noise:[2,4,8],rankNoise:[0,1,2,3,4],reps:[1000,5000,10000]};
+const initial={kind:'external',n:12,judges:8,rankNoise:2,sd:5,bias:4,noise:4,reps:5000};
+const clean=obj=>Object.fromEntries(Object.keys(initial).map(k=>[k,options[k].includes(obj?.[k])?obj[k]:initial[k]]));
+const toCfg=d=>Lab.validate({...Lab.defaults,...d,sizes:d.kind==='peer'?Array(d.n).fill(1):[]});
+const key=c=>[c.kind,c.n,c.judges,c.rankNoise,c.sd,c.bias,c.noise,c.reps].join('/');
+const bank=new Map();
+const remember=r=>{if(bank.size>=32)bank.delete(bank.keys().next().value);bank.set(key(r.cfg),r);return r};
+const start=remember({"cfg":{"kind":"external","n":12,"judges":8,"sizes":[],"weight":"person","shape":"normal","mu":70,"sd":5,"rho":0.5,"bias":4,"noise":4,"halo":0,"a":5,"h":10,"rankInput":"raw","rankNoise":2,"reps":5000,"seed":314159265},"methods":[{"acc":92.37424242424233,"ase":0.04355177632484527,"move":0.9644999999999996,"mse":0.005398189025554575,"tie":3.160000000000002,"tse":0.02368407173787468,"mae":1.6354765035390364,"alo":88.25757575757575,"ahi":95.83333333333333,"mlo":0.5,"mhi":1.5},{"acc":92.538484848485,"ase":0.041818465141344005,"move":0.9155666666666674,"mse":0.0050149010250355565,"tie":6.464545454545452,"tse":0.03860083627832569,"mae":1.4650538512475852,"alo":88.63636363636364,"ahi":95.83333333333333,"mlo":0.5,"mhi":1.4166666666666667},{"acc":93.13121212121216,"ase":0.04124956868809223,"move":0.9206833333333319,"mse":0.005307271325811899,"tie":0.9590909090909093,"tse":0.012078990003307062,"mae":null,"alo":89.39393939393939,"ahi":96.5909090909091,"mlo":0.5,"mhi":1.4166666666666667}],"pairs":[{"i":2,"j":1,"metric":"acc","avg":0.5927272727272727,"se":0.035707418331087946,"lt":0.3802,"eq":0.0602,"lo":0.522742018817365,"hi":0.6627125266371803,"half":0.06998525390990756,"low":0.5072444345383598,"high":0.6782101109161855},{"i":2,"j":1,"metric":"move","avg":0.005116666666666663,"se":0.005490695578565269,"lt":0.4432,"eq":0.093,"lo":-0.005644898917405323,"hi":0.015878232250738648,"half":0.010761565584071986,"low":-0.00802794763546661,"high":0.018261280968799937},{"i":2,"j":1,"metric":"tie","avg":-5.505454545454562,"se":0.039063390261803076,"lt":0.9924,"eq":0.0058,"lo":-5.582017383481805,"hi":-5.428891707427319,"half":0.07656283802724313,"low":-5.598971512654423,"high":-5.411937578254701},{"i":2,"j":0,"metric":"acc","avg":0.7569696969696957,"se":0.03820261922636999,"lt":0.366,"eq":0.0574,"lo":0.6820939391708384,"hi":0.8318454547685531,"half":0.07487575779885736,"low":0.6655133982409452,"high":0.8484259956984462},{"i":2,"j":0,"metric":"move","avg":-0.04381666666666673,"se":0.0057331477069633655,"lt":0.4958,"eq":0.0842,"lo":-0.05505342969037454,"hi":-0.03257990364295892,"half":0.01123676302370781,"low":-0.05754170646661226,"high":-0.03009162686672121},{"i":2,"j":0,"metric":"tie","avg":-2.200909090909095,"se":0.025558390157020976,"lt":0.8656,"eq":0.0802,"lo":-2.251002615119729,"hi":-2.150815566698461,"half":0.05009352421063414,"low":-2.262095360661327,"high":-2.1397228211568633},{"i":0,"j":1,"metric":"acc","avg":-0.1642424242424248,"se":0.03674898543443462,"lt":0.498,"eq":0.056,"lo":-0.2362691121623756,"hi":-0.09221573632247401,"half":0.07202668791995079,"low":-0.2522187530369232,"high":-0.07626609544792642},{"i":0,"j":1,"metric":"move","avg":0.048933333333333356,"se":0.005453882334819843,"lt":0.4136,"eq":0.08,"lo":0.03824392038115657,"hi":0.05962274628551014,"half":0.010689412952176784,"low":0.035876849193093065,"high":0.06198981747357365},{"i":0,"j":1,"metric":"tie","avg":-3.3045454545454485,"se":0.0382381493743768,"lt":0.8854,"eq":0.0526,"lo":-3.3794908501547645,"hi":-3.2296000589361324,"half":0.07494539560931615,"low":-3.3960868117308123,"high":-3.2130040973600846}],"depths":[{"k":1,"extra":15.950649999999984,"se":0.05097244406059704,"up":16.083617552882167,"acc":68.96356060606035,"move":1.0475333333333285,"tie":57.42500000000004},{"k":2,"extra":10.062150000000003,"se":0.041953211913964124,"up":10.171589836102736,"acc":77.88553030303045,"move":1.1952500000000026,"tie":35.7798484848485},{"k":3,"extra":6.471749999999992,"se":0.03419914916866751,"up":6.560962460956436,"acc":83.3255303030304,"move":1.2057166666666668,"tie":22.458939393939406},{"k":4,"extra":4.146549999999992,"se":0.027551024142239405,"up":4.218420053067027,"acc":86.84856060606056,"move":1.1781999999999977,"tie":13.730454545454524},{"k":5,"extra":2.58765,"se":0.02164219657138541,"up":2.644106188635398,"acc":89.21053030303057,"move":1.1245999999999952,"tie":8.261060606060601},{"k":6,"extra":1.5476000000000019,"se":0.017484507130540436,"up":1.593210371826301,"acc":90.7863636363637,"move":1.078216666666667,"tie":4.543030303030295},{"k":7,"extra":0.8645000000000014,"se":0.01363451979447774,"up":0.900067231770174,"acc":91.82136363636393,"move":1.0286166666666663,"tie":2.796363636363631},{"k":8,"extra":0.4087999999999999,"se":0.010475612616546039,"up":0.43612685473955176,"acc":92.51181818181827,"move":0.9823333333333331,"tie":1.3693939393939374},{"k":9,"extra":0.17670000000000002,"se":0.00711375731302535,"up":0.195257063902728,"acc":92.86348484848482,"move":0.9488333333333366,"tie":1.1869696969697},{"k":10,"extra":0.04134999999999983,"se":0.004306302863114693,"up":0.052583492217818356,"acc":93.06856060606022,"move":0.9283166666666663,"tie":0.7325757575757572},{"k":11,"extra":0,"se":0,"up":0,"acc":93.13121212121216,"move":0.9206833333333319,"tie":0.9590909090909093},{"k":12,"extra":0,"se":0,"up":0,"acc":93.13121212121216,"move":0.9206833333333319,"tie":0.9590909090909093}],"diagnostics":{"clip":583,"reject":0,"actualMean":70.01162185004625,"actualSd":4.964177756483497},"arch":false});
+let model=start,applied={...initial},draft={...initial},view='main',goal='acc',limit=2,guide=false,details=false,adv=false,noiseHelp=false,fold=false;
+let job=0,working=false,series=null;
+const ui={corners:12,density:'18'};
+function theme(){
+ const app=root.querySelector('.hc');
+ app.style.setProperty('--soft',ui.corners+'px');app.style.setProperty('--pad',ui.density+'px');
+}
+const isAcc=()=>goal==='acc';
+const metricTitle=()=>isAcc()?'配對準確率':'平均名次變動';
+const metricUnit=()=>isAcc()?'百分點':'名';
+const display=v=>isAcc()?pct(v):f(v,3)+' 名';
+function order(r){
+ const b=isAcc()?1:-1;
+ return [0,1,2].sort((i,j)=>b*(r.methods[j][goal]-r.methods[i][goal]));
+}
+function compare(r,i,j,points=1){
+ const p=r.pairs.find(a=>a.metric===goal&&((a.i===i&&a.j===j)||(a.i===j&&a.j===i)));
+ const v=p.avg*(i===p.i?1:-1);
+ const half=p.se*Lab.qnorm(1-.025/(3*points));
+ return {v,se:p.se,lo:v-half,hi:v+half,unclear:Math.abs(v)<=half};
+}
+function decision(r,m=1){const o=Lab.decision(r,goal,m);return o.precise&&o.clear?o.leading:-1}
+const describe=r=>r.cfg.n+' 件作品 · '+(r.cfg.kind==='external'?r.cfg.judges+' 位評審':r.cfg.n+' 組互評');
+function stateText(){
+ const c=model.cfg;
+ const setting=describe(model)+' · '+(view==='scan'?'排序誤差 0–4 分':'排序誤差 '+c.rankNoise+' 分')+' · '+int(c.reps)+' 輪';
+ el('config').textContent=setting;
+}
+function pressed(attr,value){
+ all('['+attr+']').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(value))));
+}
+function toggle(id,block,on){
+ el(id).setAttribute('aria-expanded',String(on));
+ el(block).hidden=!on;
+}
+function sync(){
+ const peer=draft.kind==='peer';
+ el('judgesbox').hidden=peer;el('peer').hidden=!peer;el('peerhelp').hidden=!peer;
+ el('mini').textContent=draft.n+' 件作品 · '+(peer?draft.n+' 組互評':draft.judges+' 位評審');
+ el('form').classList.toggle('show-fields',fold);
+ el('mobile').setAttribute('aria-expanded',String(fold));
+ toggle('advanced','advbox',adv);toggle('errorbtn','errorhelp',noiseHelp);
+ toggle('how','guide',guide);toggle('explain','stats',details);
+ el('howlabel').textContent=guide?'收起解讀':'如何解讀？';
+ el('expandtext').textContent=details?'收起明細':'統計明細';
+ pressed('data-rank',draft.rankNoise);pressed('data-goal',goal);pressed('data-view',view);
+ for(const k of Object.keys(initial))if(k!=='rankNoise')el(k).value=String(draft[k]);
+ el('limit').value=String(limit);
+ el('levels').hidden=view==='scan';el('alllevels').hidden=view!=='scan';
+ el('goals').hidden=view==='depth';el('limitbox').hidden=view!=='depth';
+ el('title').textContent=view==='main'?'評分方式比較':view==='scan'?'排序誤差的影響':'最少要排幾名？';
+ const dirty=key(toCfg(draft))!==key(toCfg(applied));
+ el('status').classList.toggle('waiting',dirty);
+ el('runtext').textContent=working?'計算中…':'執行模擬';
+ el('status').textContent=working?'正在計算模擬結果':dirty?'設定已更動，執行後更新結果':'每種評法模擬 '+int(draft.reps)+' 輪';
+ el('form').disabled=working;
+ el('busy').hidden=!working;el('results').hidden=working;
+ el('results').setAttribute('aria-busy',String(working));
+ el('notice').hidden=!dirty||working;
+ if(dirty&&!working) el('notice').textContent='下方仍是上次結果。請按「執行模擬」套用新設定。';
+ syncExports();
+}
+function heading(title,desc,value='',unit='',label=''){
+ el('verdict').textContent=title;
+ el('meaning').textContent=desc;
+ el('score').hidden=!value;
+ el('score').innerHTML=value+'<span>'+unit+'</span><small>'+label+'</small>';
+}
+function bottom(line,caption,number,sub,weak=false){
+ el('contrast').innerHTML='<div><strong>'+line+'</strong><span>'+caption+'</span></div><div class="hc-lower"><div class="hc-pos'+(weak?' hc-null':'')+'">'+number+'</div><span>'+sub+'</span></div>';
+}
+const table=(label,head,body)=>'<table class="hc-table" aria-label="'+label+'"><thead><tr>'+head.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+function commonStats(){
+ const c=model.cfg,d=model.diagnostics;
+ return '<h3 style="margin-top:16px">本次模擬設定</h3><p>'+describe(model)+'，'+(c.kind==='external'?'每位評審評全部作品':'每組一位代表，不評自己的作品')+'。每輪對同一批作品產生兩組評審，三種評法共用同一組判斷。模擬 '+int(c.reps)+' 輪，亂數種子 '+c.seed+'。</p><p>作品品質採常態分布，平均 70 分，標準差 '+c.sd+' 分。四面向等權、目標相關 0.5。評審寬嚴與單項判斷誤差的標準差分別為 '+c.bias+'、'+c.noise+' 分，面向間的判斷誤差獨立。排序另加標準差 '+(view==='scan'?'0 至 4':c.rankNoise)+' 分的常態誤差。</p><p>分項五級逐項給分，整體十級每件給一個等級。完整排序依分級前的四項平均加上排序誤差決定，依名次計點。'+(view==='main'?'模擬出的品質平均為 '+f(d.actualMean)+' 分，標準差為 '+f(d.actualSd)+' 分。':'')+'區間僅反映模擬的隨機誤差，結論限於以上假設。</p>';
+}
+function plotMethods(r,win){
+ const acc=isAcc(),se=acc?'ase':'mse';
+ const values=r.methods.map(a=>({mu:a[goal],half:a[se]*Lab.qnorm(.975)}));
+ const low=Math.min(...values.map(x=>x.mu-x.half)),high=Math.max(...values.map(x=>x.mu+x.half));
+ const span=Math.max(high-low,acc?.05:.005),u=10**Math.floor(Math.log10(span));
+ const step=[.1,.2,.25,.5,1,2,2.5,5,10].map(x=>x*u).find(x=>x>=span/2);
+ let mid=Math.round(((low+high)/2)/(step/2))*step/2;
+ let x0=mid-step,x1=mid+step;
+ if(x0>low){x0=low;x1=x0+2*step}
+ if(x1<high){x1=high;x0=x1-2*step}
+ if(x0<0){x0=0;x1=step*2}
+ if(acc&&x1>100){x1=100;x0=100-2*step}
+ mid=(x1+x0)/2;
+ const axis=[x0,mid,x1],loc=x=>((x-x0)/(x1-x0)*100).toFixed(4)+'%';
+ const decimals=Math.max(0,Math.min(4,Math.ceil(-Math.log10(step))+2));
+ const ticks=x=>Number(x.toFixed(decimals)).toString()+(acc?'%':'');
+ const marks=axis.map(x=>'<i class="hc-grid" style="--x:'+loc(x)+'"></i>').join('');
+ let b='<div class="hc-plot" role="group" aria-label="'+metricTitle()+'平均值與各法 95% 信賴區間"><div class="hc-plotrow hc-toprow"><div>評分方式</div><div class="hc-interval"><i></i>95% 信賴區間</div><div class="hc-right">'+(acc?'準確率':'變動名次')+'</div><div class="hc-right hc-secondary">'+(acc?'名次變動':'準確率')+'</div></div>';
+ for(const [i,x] of values.entries()){
+  const a=r.methods[i],v=display(x.mu),alt=acc?f(a.move,3)+' 名':pct(a.acc);
+  b+='<div class="hc-plotrow'+(i===win?' hc-leading':'')+'"><div class="hc-name">'+names[i]+'</div><div class="hc-track" role="img" aria-label="95% 信賴區間 '+f(x.mu-x.half,3)+' 至 '+f(x.mu+x.half,3)+(acc?'%':' 名')+'">'+marks+'<div class="hc-whisk" style="--a:'+loc(x.mu-x.half)+';--b:'+loc(x.mu+x.half)+'"><i></i></div></div><div class="hc-right hc-val">'+v+'</div><div class="hc-right hc-aux">'+alt+'</div></div>';
+ }
+ return b+'<div class="hc-scale" aria-hidden="true"><div>'+axis.map(x=>'<span style="--x:'+loc(x)+'">'+ticks(x)+'</span>').join('')+'</div></div></div>';
+}
+function mainPanel(){
+ const r=model,a=r.methods,c=r.cfg,acc=isAcc(),t=Lab.decision(r,goal),[first,next,last]=order(r);
+ const win=decision(r),p=compare(r,first,next),v=a[first][goal],pairs=c.n*(c.n-1)/2;
+ const uncertain=!t.clear,rank=c.kind==='peer'?c.n-1:c.n;
+ const load=['每位評審要填 '+rank*4+' 格分數。','每位評審要打 '+rank+' 個分數。','每位評審要排完 '+rank+' 件作品。'];
+ const rival=uncertain&&!p.unclear?last:next;
+ const pair=compare(r,first,rival);
+ if(!t.precise){
+  heading('模擬精度不足，暫不推薦','目前的隨機波動偏大。'+(c.reps<10000?'可在進階參數增加模擬輪數，再檢查結果。':'可使用完整參數版增加模擬輪數。'));
+ }else if(uncertain){
+  const gap=Math.abs(pair.v);
+  heading(acc?'還不能確定哪種評法更準':'還不能確定哪種評法更穩',names[first]+'和'+names[rival]+(acc?'的準確率只差 ':'的平均名次變動只差 ')+f(gap,3)+' '+metricUnit()+'，可能是模擬的隨機波動。');
+ }else if(!acc&&a[first].tie>=50){
+  heading(names[first]+'變動最小，但多數同分','有 '+pct(a[first].tie)+' 的作品配對同分，名次少變動也可能是因為分不出高下。');
+ }else{
+  const diff=Math.abs(p.v);
+  const text=acc?'每 '+pairs+' 對作品，平均比'+names[next]+'多排對 '+f(pairs*diff/100)+' 對。':'換評審後，每件作品平均比'+names[next]+'少移動 '+f(diff,3)+' 名。';
+  heading(names[first]+(acc?'最準':'最穩定'),text+load[first],f(v,acc?2:3),acc?'%':' 名',metricTitle());
+ }
+ el('metric').innerHTML=metricTitle()+' <span>・'+(acc?'越高越好':'越小越穩')+'</span>';
+ el('chart').innerHTML=plotMethods(r,win);
+ if(!acc && win>=0){
+  const risk=r.methods[win];
+  el('meaning').textContent+=' 配對準確率 '+pct(risk.acc)+'，同分率 '+pct(risk.tie)+'。';
+ }
+ el('guide').innerHTML='<p><b>配對準確率</b>　把作品兩兩比較，看評選結果有多少符合模擬設定的品質高低。排對算 1 對，同分算半對。這裡共有 '+pairs+' 對。</p><p><b>名次變動</b>　同一批作品換一組評審，每件作品的名次平均移動多少。數值越小，結果越穩定。</p><p>圓點是各法的平均值，橫線是各自的 95% 信賴區間。判斷誰領先要看下方的<b>配對差</b>。差值區間含 0 時，無法確認誰更好，也不能認定兩者一樣。</p>';
+ const caption='95% 同時信賴區間 ['+f(pair.lo,3)+', '+f(pair.hi,3)+']';
+ bottom(names[first]+' − '+names[rival],caption,signed(pair.v)+' '+metricUnit(),pair.unclear?'區間包含 0':!t.precise?'需提高模擬精度':'區間未包含 0',pair.unclear||!t.precise);
+ const units=metricUnit();
+ const comp=[[first,next],[first,last],[next,last]].map(([i,j])=>{
+  const d=compare(r,i,j);
+  return '<tr><th scope="row">'+names[i]+' − '+names[j]+'</th><td>'+signed(d.v,4)+'</td><td>'+f(d.se,4)+'</td><td>['+f(d.lo,4)+', '+f(d.hi,4)+']</td></tr>';
+ }).join('');
+ const row=a.map((m,i)=>'<tr><th scope="row">'+names[i]+'</th><td>'+pct(m.acc)+'</td><td>'+f(m.move,3)+' 名</td><td>'+pct(m.tie)+'</td></tr>').join('');
+ const half=g=>Math.max(...r.pairs.filter(z=>z.metric===g).map(z=>z.half));
+ el('stats').innerHTML='<h3>'+metricTitle()+'的逐輪配對差（'+units+'）</h3>'+table('三組配對差與校正後的區間',['前者 − 後者','平均差','標準誤','95% 同時區間'],comp)+'<p>同一輪內相減，再跨輪取平均。此指標的三組比較採 Bonferroni 校正。'+(acc?'正值表示前者較準。':'負值表示前者較穩。')+'必須優於其他兩法且符合模擬精度要求，才推薦單一方法。</p><p>未校正的 95% 配對差區間最大半寬為 '+f(half('acc'),4)+' 百分點與 '+f(half('move'),4)+' 名。預設上限分別為 0.10 百分點與 0.02 名。</p><h3 style="margin-top:16px">三種方法的平均表現</h3>'+table('三種方法的平均表現',['評法','配對準確率','名次變動','同分率'],row)+commonStats();
+}
+
+function scanPanel(){
+ const rr=series,acc=isAcc(),wins=rr.map(r=>decision(r,rr.length));
+ let first=wins.findIndex((w,i)=>i&&w>=0&&wins[i-1]>=0&&w!==wins[i-1]);
+ const unique=new Set(wins.filter(w=>w!==-1));
+ const missing=wins.filter(w=>w===-1).length;
+ if(first>0){
+  heading('排序誤差會改變建議','從 '+(first-1)+' 分調到 '+first+' 分，'+(acc?'準確率最高':'名次變動最小')+'的評法從'+names[wins[first-1]]+'變成'+names[wins[first]]+'。');
+ }else if(!missing&&unique.size===1){
+  heading(names[wins[0]]+'在五個設定都領先','在測試的 0 到 4 分之間，'+metricTitle()+'的比較結果一致。');
+ }else if(unique.size>1){
+  heading('不同誤差下，領先的評法不同','有 '+missing+' 個設定尚無法推薦單一評法，無法確定轉折發生在哪一點。');
+ }else{
+  heading('還不能確定哪一種評法全程領先','五個誤差設定中，有 '+missing+' 個未能區分評法或未達模擬精度。');
+ }
+ el('metric').innerHTML=metricTitle()+' <span>・'+(acc?'越高越好':'越小越穩')+'</span>';
+ const vals=rr.map((r,i)=>{
+  const w=wins[i],state=w<0?(Lab.precise(r)?'待釐清':'精度不足'):names[w];
+  return '<tr><th scope="row">'+i+' 分</th>'+r.methods.map((a,j)=>'<td'+(w===j?' class="hc-hit"':'')+'>'+(w===j?'✓ ':'')+(acc?pct(a.acc):f(a.move,3))+'</td>').join('')+'<td class="hc-slim">'+state+'</td></tr>';
+ }).join('');
+ el('chart').innerHTML='<table class="hc-table" aria-label="不同排序誤差下的三法比較"><thead><tr><th scope="col">誤差</th>'+names.map(n=>'<th scope="col">'+n+'</th>').join('')+'<th scope="col" class="hc-slim">領先評法</th></tr></thead><tbody>'+vals+'</tbody></table>';
+ el('guide').innerHTML='<p>每列只改變排序額外誤差，其他設定和亂數種子相同。這項誤差僅加在完整排序，因此兩種打分法的數值會保持相同。</p><p>✓ 標示在該誤差下有足夠依據推薦的評法。'+(acc?'百分比是作品兩兩比較時排對的比例。':'數字代表換評審後平均移動的名次。')+'沒有勾選時，請展開統計明細查看原因。</p>';
+ bottom('固定其他條件，逐一比較 0 到 4 分','每個設定模擬 '+int(model.cfg.reps)+' 輪',5-missing+' / 5 個設定','可區分領先方法',missing>0);
+ let contrast=rr.map((r,i)=>{
+  const [a,b]=order(r),p=compare(r,a,b,5);
+  return '<tr><th scope="row">'+i+' 分</th><td>'+names[a]+' − '+names[b]+'</td><td>['+f(p.lo,3)+', '+f(p.hi,3)+']</td><td>'+(wins[i]>=0?'通過':Lab.precise(r)?'難區分':'精度不足')+'</td></tr>';
+ }).join('');
+ el('stats').innerHTML='<h3>各設定下前兩名的差值（'+metricUnit()+'）</h3>'+table('各設定下前兩名的配對差區間',['誤差','前者 − 後者','95% 同時區間','判定'],contrast)+'<p>本頁對 5 個設定、每個設定 3 組配對共 15 組比較採 Bonferroni 校正，判準比只看一個設定更嚴格。每列都需通過模擬精度檢查，且領先方法相對另外兩法的差異都要明確。</p>'+commonStats();
+}
+function depthPanel(){
+ const rows=model.depths,m=rows.length,sel=Lab.shortest([model],limit).first,k=sel.k;
+ const item=rows[k-1],cut=model.cfg.n*(model.cfg.n-1)/2;
+ const peak=Math.max(...rows.map(x=>x.up),.000001);
+ heading('至少排出前 '+k+' 名','和排完 '+m+' 名相比，每 '+cut+' 對作品平均多排錯 '+f(item.extra,2)+' 對。未排到的作品平分剩餘名次的點數。',f(item.acc),'%','配對準確率');
+ el('metric').innerHTML='多排錯幾對 <span>・95% 同時上限</span>';
+ el('guide').innerHTML='<p>這裡只比較不同長度的排序。容許值指平均可比完整排序多排錯幾對，並非每輪保證。柱子愈低，額外損失的上限愈小。</p><p>從左到右找第一個不超過容許值的上限，作為最少要排名的件數。所有作品仍須看完。需要獨立分數時仍要另外打分。</p>';
+ el('chart').innerHTML='<div class="hc-bars" aria-label="各排序深度的額外錯序上限" style="--n:'+m+'">'+rows.map(row=>'<div class="hc-col'+(row.up<=limit?' hc-ok':'')+(row.k===k?' hc-active':'')+'" aria-label="前 '+row.k+' 名，額外錯序上限 '+f(row.up,3)+' 對"><span>'+(row.k===k||row.k===1||row.k===m?f(row.up,1):'')+'</span><b style="height:'+Math.max(.7,100*row.up/peak)+'px"></b><span>'+row.k+'</span></div>').join('')+'</div><div style="text-align:center;font-size:12px;color:var(--quiet);margin:-3px 0 13px">每位評審排出的名次數</div>';
+ const prev=rows[k-2];
+ bottom('前 '+k+' 名的上限符合條件',prev?'只排前 '+(k-1)+' 名，上限為 '+f(prev.up,3)+' 對。':'最短排序已符合條件。',f(item.up,3)+' ≤ '+limit+' 對','比完整排序少排 '+(m-k)+' 名');
+ const tr=rows.map(x=>'<tr'+(x.k===k?' class="hc-hit"':'')+'><th scope="row">'+x.k+'</th><td>'+pct(x.acc)+'</td><td>'+f(x.extra,3)+'</td><td>'+f(x.up,3)+'</td></tr>').join('');
+ el('stats').innerHTML='<h3>各排序長度與完整排序的差距</h3>'+table('排序深度的額外錯序對數',['前幾名','準確率','平均多錯（對）','上限（對）'],tr)+'<p>對 '+(m-1)+' 個縮短排序的方案，使用相對於完整排序的逐輪配對差，計算 Bonferroni 校正後的單側 95% 同時上限。此處假設縮短排序不改變判斷誤差。</p>'+commonStats();
+}
+function paint(){
+ sync();stateText();
+ if(working)return;
+ if(view==='depth')depthPanel();
+ else if(view==='scan'&&series)scanPanel();
+ else mainPanel();
+ el('live').textContent=el('verdict').textContent+'。'+el('meaning').textContent;
+}
+function save(){
+  if(typeof history!=='undefined')try{history.replaceState({ratingC:{settings:applied,view,goal,limit},privateContent:{draft,guide,details,adv,noiseHelp,fold}},'')}catch(e){}
+  syncExports();
+}
+function progress(fraction,title){
+ el('progress').value=fraction;el('busymsg').textContent=title+'　'+Math.round(fraction*100)+'%';
+}
+const cancelled=Symbol();
+async function calculate(config,extra={}){
+ const ticket=++job;
+ const dest={...config},c=toCfg(dest),wantScan=view==='scan';pending=dest;
+ const jobs=wantScan?[0,1,2,3,4].map(rankNoise=>({...c,rankNoise})):[c];
+ const res=[];
+ try{
+  for(const [index,plan] of jobs.entries()){
+   if(ticket!==job)return;
+   const found=bank.get(key(plan));
+   if(found&&!extra.fresh){res.push(found);continue}
+   if(!working){
+    working=true;sync();progress(0,'準備模擬');
+    await new Promise(resolve=>setTimeout(resolve,12));
+   }
+   const title=wantScan?'敏感度分析 '+(index+1)+' / 5':'模擬 '+int(c.reps)+' 輪';
+   const answer=await Lab.run(plan,{progress:x=>{
+    if(ticket!==job)throw cancelled;
+    progress((x+index)/jobs.length,title);
+   }});
+   if(ticket!==job)return;
+   res.push(remember(answer));
+  }
+  if(ticket!==job)return;
+  series=wantScan?res:null;model=wantScan?res[c.rankNoise]:res[0];applied=dest;
+  working=false;paint();
+  if(extra.save)save();
+ }catch(e){
+  if(ticket!==job||e===cancelled)return;
+  working=false;view='main';paint();
+  el('notice').textContent='試算未完成，保留原先結果。'+(e?.message||'請再試一次。');
+  el('notice').hidden=false;
+ }
+}
+function restore(state){
+ const v=state?.modelContent?.ratingC||state?.ratingC||{},p=state?.privateContent||{};
+ ++job;working=false;
+ const target=clean(v.settings);pending={...target};
+ draft=clean(p.draft||target);
+ view=['main','scan','depth'].includes(v.view)?v.view:'main';goal=v.goal==='move'?'move':'acc';
+ limit=[0,.5,1,2,3,5].includes(v.limit)?v.limit:2;
+ guide=p.guide===true;details=p.details===true;adv=p.adv===true;noiseHelp=p.noiseHelp===true;fold=p.fold===true;
+ sync();calculate(target);
+}
+for(const k of Object.keys(initial)){
+ if(k!=='rankNoise')el(k).addEventListener('change',e=>{
+  draft[k]=k==='kind'?e.target.value:Number(e.target.value);sync();save();
+ });
+}
+all('[data-rank]').forEach(b=>b.addEventListener('click',()=>{draft.rankNoise=Number(b.dataset.rank);sync();save()}));
+all('[data-goal]').forEach(b=>b.addEventListener('click',()=>{goal=b.dataset.goal;paint();save()}));
+all('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+ if(view===b.dataset.view)return;
+ const target=working?pending:applied;
+ view=b.dataset.view;guide=false;details=false;
+ pending={...target};working=false;sync();calculate(target,{save:true});
+}));
+let pending={...initial};
+el('run').addEventListener('click',()=>{
+ pending={...draft};
+ calculate(draft,{save:true,fresh:key(toCfg(draft))===key(model.cfg)&&view!=='scan'});
+});
+el('mobile').addEventListener('click',()=>{fold=!fold;sync();save()});
+el('errorbtn').addEventListener('click',()=>{noiseHelp=!noiseHelp;sync();save()});
+el('advanced').addEventListener('click',()=>{adv=!adv;sync();save()});
+el('how').addEventListener('click',()=>{guide=!guide;sync();save()});
+el('explain').addEventListener('click',()=>{details=!details;sync();save()});
+el('limit').addEventListener('change',e=>{limit=Number(e.target.value);paint();save()});
+
+function syncExports(){
+ const can=!working && key(toCfg(draft))===key(toCfg(applied));
+ el('export').disabled=!can;
+ el('export').textContent=can?'下載結果 CSV':'執行後可下載';
+}
+el('export').addEventListener('click',()=>{
+ if(working||key(toCfg(draft))!==key(toCfg(applied)))return;
+ const fields=['type','kind','n','judges','seed','reps','mu','sd','bias','noise','rankNoise','metric','method','reference','estimate','mcse','simul_low','simul_high','tie_pct','winner','family','k','loss_upper','tolerance'];
+ const data=[fields];
+ for(const r of (view==='scan'?series:[model])){
+  const c=r.cfg,points=view==='scan'?series.length:1;
+  const head=[c.kind,c.n,c.judges,c.seed,c.reps,c.mu,c.sd,c.bias,c.noise,c.rankNoise];
+  if(view==='depth'){
+   for(const d of r.depths)data.push(['depth',...head,'extra_pairs','R'+d.k,'full',d.extra,d.se,'','',d.tie,'',r.depths.length-1,d.k,d.up,limit]);
+  }else for(const metric of ['acc','move']){
+   const choice=Lab.decision(r,metric,points);
+   const winner=choice.precise&&choice.clear?names[choice.leading]:'未能區分';
+   for(const [j,v] of r.methods.entries())data.push(['method',...head,metric,names[j],'',v[metric],metric==='acc'?v.ase:v.mse,'','',v.tie,winner,3*points,'','','']);
+   for(const p of r.pairs.filter(s=>s.metric===metric)){
+    const w=p.se*Lab.qnorm(1-.025/(3*points));
+    data.push(['paired',...head,metric,names[p.i],names[p.j],p.avg,p.se,p.avg-w,p.avg+w,'',winner,3*points,'','','']);
+   }
+  }
+ }
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(v=>v.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.download='HengLiang_'+view+'_'+model.cfg.n+'_'+model.cfg.seed+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+});
+theme();restore(history.state);syncExports();
+})();
+</script>
+</div>
+<aside class="bottom"><b>如何開始</b>　先看 12 件作品、8 位獨立評審的情境。把排序額外誤差改為 3 分，按「執行模擬」，比較建議是否改變。準確與穩定兩個目標可以分開查看。<br>本頁為合成資料，四面向等權。16 組、40 人的研究資料可由完整參數版的固定複驗載入。多人團隊、更多量尺及設定檔重載可在<a href="stage5_v1_3_2/simulator.html">完整參數版</a>操作。</aside></div></body></html>

@@ -1,0 +1,134 @@
+Reproduction test, 2026-12-19. Local automated test, personal paths omitted. File count in log corresponds to the tested engine before packaging. 
+Snapshot matches 82 files.
+3.12.14 NumPy 2.3.5
+Output: [new local folder]
+> python -X utf8 -B stage3/generate.py --replicate
+1000 paired draws, 241000 rows
+2000 paired draws, 482000 rows
+3000 paired draws, 723000 rows
+4000 paired draws, 964000 rows
+5000 paired draws, 1205000 rows
+1205000 records in 217.3s
+> Rscript --vanilla stage3/analyze.R --replicate
+run replication
+unique rows 1205000
+matched cases 13
+audited class-methods 482
+largest numerical discrepancy 1.54321000422897e-14
+tolerance 1e-10
+PASS - full tie, tied reference, reversed second panel, 14 vs 15
+REJECTED as expected - duplicate, missing count, invalid pair count, empty, negative move
+precision met in 13 of 13 cases 
+ comparator           question    n estimate      mcse      lo      hi
+         A5     advantage_at_8 5000  0.36346 0.0046152 0.35442 0.37251
+         A5 increase_8_minus_2 5000  0.14736 0.0048800 0.13780 0.15693
+        H10     advantage_at_8 5000  0.32632 0.0044307 0.31764 0.33501
+        H10 increase_8_minus_2 5000  0.11679 0.0047042 0.10757 0.12601
+      half simultaneous_lo simultaneous_hi family
+ 0.0090455         0.35194         0.37499      4
+ 0.0095645         0.13517         0.15955      4
+ 0.0086840         0.31526         0.33739      4
+ 0.0092200         0.10504         0.12854      4
+ case_id tolerance_pairs original_grid pointwise within_case across_cases
+    base               2            10         8           8            8
+   bias2               2            10         8           8            8
+   bias8               2            10         8           8            8
+ uniform               2            10         9           9            9
+     sd2               2            10         6           6            6
+     sd8               2            10        10          10           10
+    rho2               2            10         8           8            8
+    rho8               2            10         8           8            8
+  noise2               2            10        10          10           10
+  noise8               2            10         7           7            7
+   halo2               2            10         8           8            8
+   halo5               2            10         7           7            7
+   halo8               2            10         7           7            7
+Checked audit.csv 7712 rows
+Checked common_depth.csv 15 rows
+Checked controls.csv 36 rows
+Checked depth.csv 195 rows
+Checked hypothesis.csv 4 rows
+Checked method_summary.csv 241 rows
+Checked min_depth.csv 39 rows
+Checked paired.csv 117 rows
+Checked precision.csv 13 rows
+Checked scenarios.csv 13 rows
+> python -X utf8 -B stage4/tests/skill_cases.py
+{
+  "unmodified": {
+    "sha256": "07a340189751b43190b46017b0ff173567a6a375349def2fab785db3ee8e0211",
+    "rows": 7712,
+    "groups": 482,
+    "works": 16,
+    "ballot": 15,
+    "status": "PASS"
+  },
+  "duplicate_first_record": {
+    "sha256": "f67a97a499ba679747df74386c38e7ba19da3dec78b873609c274f443c410671",
+    "status": "STOP",
+    "error": "duplicate key at lines 2 and 7714"
+  }
+}
+> python -X utf8 -B stage5/analysis/recheck.py
+PASS 1205000 distinct records and 482 R estimates from counts
+PASS paired 78 paired contrasts: effect, MCSE, simultaneous bounds
+PASS controls 24 paired contrasts: effect, MCSE, simultaneous bounds
+PASS original stability hypothesis (4 contrasts)
+13 scenarios, 39 comparisons per metric: {('R15', 'R15')}
+limit 1 base 10 common 11
+limit 2 base 8 common 10
+limit 3 base 7 common 9
+PASS 7-point external example, 42 contrasts, 14 recommendations
+> python -X utf8 -B stage5/analysis/experiment.py
+2000 paired rounds
+4000 paired rounds
+6000 paired rounds
+8000 paired rounds
+10000 paired rounds
+PASS 10000 rounds for each condition. Seed 20261215 PCG64; Python 3.12.14 NumPy 2.3.5
+PASS independent loop audits 31 ; redraw 0 ; clipped items by bias SD {2: 2043, 4: 8547, 8: 145817}
+PASS each ballot sums to 105 Borda points. Precision: 21 of 21
+max nominal half-widths: [0.0483075496513877, 0.008840982530295175]
+> Rscript --vanilla stage5/analysis/crosscheck.R
+R version 4.6.1 (2026-06-24 ucrt) 
+PASS 810 mean, MCSE, half-width and interval values. Maximum difference 1.421085e-14 tolerance 1e-10
+PASS all 42 grid decisions, including 4 inconclusive cases.
+Independent analysis of saved round metrics. Generation and ballot aggregation checked separately.
+Checked depth_all.csv 195 rows
+Checked depth_recheck.csv 39 rows
+Checked factor_contrasts.csv 18 rows
+Checked factor_means.csv 14 rows
+Checked grid_contrasts.csv 126 rows
+Checked grid_interaction.csv 4 rows
+Checked grid_summary.csv 21 rows
+Checked main_recheck.csv 13 rows
+Checked main_simultaneous.csv 78 rows
+> python -X utf8 -B stage5_v1_3_2/analysis/calculation.py
+衡量 v1.3.2 | 2026-12-17 | 合成資料 | Python 獨立核算對照網頁程式
+容差為絕對誤差 1e-9，判斷、索引與鍵值須相同。
+PASS D01 13 個固定情境 × 三法，39 組各 5,000 輪。按情境、方法連接 R 摘要，無漏接或重複鍵。
+PASS D02 排序額外誤差 0–6 分，種子 730413。每點 12,000 輪、32 筆共 224 筆。加入重複鍵、空鍵、空數字及非有限值均被拒絕。
+PASS C01 作者驗算案例。預期與實際均為 92%、94%、94%，整體十級和完整排序並列。94% 與 94.00001% 顯示相同，仍只取後者。
+PASS C02 等權與最壞情況共 8 組輸入，核對兩項指標的方向、全並列、測點範圍及最佳方法。0–3 分的全排平均 93.56%，0–6 分為 91.04%，後者整體十級平均 92.62%。
+PASS S01 用 R 表格的原始上下界，另用 Python 常態分位數重算。固定情境 26 組改善幅度與區間，掃描 14 組比較、精度、換算與推薦均一致。
+PASS S02 一致領先、推薦改變、精度不足及未能區分均按預期分類。2 分時穩定性未能區分。2 至 3 分準確度領先者從完整排序變為整體十級。
+PASS S03 16 件基準。平均多對 1.608 對，同時 95% 區間 [1.555, 1.661]。門檻 1、1.6、2 對依序為達標、不確定、未達。邊界接觸保留不確定。
+PASS E01 12 個錯誤案例均明確拒絕，包括負值、字串、空結果、非數字、超界、重複測點以及等級排序加額外誤差。
+> python -X utf8 -B stage5_v1_3_2/analysis/audit.py
+B01 三件品質不同，兩批皆全同分。配對準確率 50%、名次變動 0、同分率 100%。兩批皆排對則為 100%、0、0%。
+B02 重算引擎輸出的每輪兩批分數，12,000 輪分項五級。準確率 53.511805556%，變動 0.493659722 名，同分率 92.285606061%，差均小於 1e-9。
+B03 完整排序相較 H10 改善 1.60800 對，同時區間 [1.55482, 1.66118]。
+B03 完整排序相較 A5 改善 2.22385 對，同時區間 [2.16400, 2.28370]。
+B04 兩種對照的 2 對判定方向相反。決策函數、兩份數值輸出與 v1.3.1 逐位元相同。
+> Rscript --vanilla stage5_v1_3_2/analysis/recheck.R
+R version 4.6.1 (2026-06-24 ucrt)
+PASS raw 1205000 rows, analysed 195000. Unique (case_id, rep, method). 13 x 5000 x 3.
+PASS Web vs raw independent R. 26 method orders, 78 values, max absolute difference 6.382e-13 < 1e-9.
+PASS baseline gain 1.60800000 pairs, simultaneous 95% [1.55481722, 1.66118278].
+PASS thresholds 1, 1.6, 2 pairs: met, uncertain, short
+PASS equally weighted rank noise 0-3 R 93.564717%, 0-6 R 91.043497%, H 92.623706%. Worst H wins.
+PASS arithmetic tie: 92%, 94%, 94%. Not a simulation. 
+Checked decision_values.csv 26 rows
+> node checks/verify_ui_data.cjs
+PASS: five-item hand check, all ties, invalid size, 12/8 estimates, stability ambiguity, 2 to 3 reversal, depth and 12/10 rerun.
+PASS full 326.4 seconds. Keep the log with your name or reviewer code.
