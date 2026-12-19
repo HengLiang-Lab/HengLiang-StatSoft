@@ -1,0 +1,9 @@
+PASS 1205000 distinct records and 482 R estimates from counts
+PASS paired 78 paired contrasts: effect, MCSE, simultaneous bounds
+PASS controls 24 paired contrasts: effect, MCSE, simultaneous bounds
+PASS original stability hypothesis (4 contrasts)
+13 scenarios, 39 comparisons per metric: {('R15', 'R15')}
+limit 1 base 10 common 11
+limit 2 base 8 common 10
+limit 3 base 7 common 9
+PASS 7-point external example, 42 contrasts, 14 recommendations
