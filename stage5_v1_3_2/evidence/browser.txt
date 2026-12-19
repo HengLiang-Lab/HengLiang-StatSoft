@@ -1,0 +1,10 @@
+UI v1.3.2 / engine 1.0. All cases synthetic. Automated checks only.
+Node v24.22.3 / Playwright 1.62.1 / Chrome 138.0.7204.184
+PASS v1.3.1 v1.3.2 byte-identical CSV and JSON, default plus all 13 archive cases. R table agrees with all 78 estimates.
+PASS T1 default 95.05%, 0.692 ranks, pair example 83.33%. Python and R panel has independent state and embedded R figure.
+PASS T2 cross-condition switch. Mean R 91.04%, H 92.62%, worst R 85.80%. Seed 730413. All 224 CSV rows and JSON match published-in-kit scan. At 2 accuracy R12, stability unresolved. At 3 H10 for both goals. Index, row, reason, chart aligned after mode and keyboard actions.
+PASS T3 fixed 16 works, 15 per ballot. Limit 2: 8/10. Limit 1: 10/11. Pending edits, blocked exports, unit conversion, mode switching.
+PASS T4 custom 12 works/10 judges. 95.56% before and after JSON reload + rerun. Exact CSV. Edits mark stale outputs and lock both exports.
+PASS low precision guard, invalid size, malformed roster, grade mode, varied team sizes. Two scenario types x four tabs x five viewport widths, evidence dialog.
+PASS Trial intro, four prompts, optional feedback, remaining count, back/skip, named tab keeps edits, mobile width and no answer key.
+PASS no page errors or HTTP requests

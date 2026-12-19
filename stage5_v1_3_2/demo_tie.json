@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "source": "custom",
+  "config": {
+    "kind": "external",
+    "n": 12,
+    "judges": 8,
+    "sizes": [],
+    "weight": "person",
+    "shape": "normal",
+    "mu": 60,
+    "sd": 2,
+    "rho": 0.5,
+    "bias": 0,
+    "noise": 2,
+    "halo": 0,
+    "a": 5,
+    "h": 10,
+    "rankInput": "raw",
+    "rankNoise": 0,
+    "reps": 12000,
+    "seed": 314159265
+  },
+  "scan": null,
+  "index": 0,
+  "goal": "move",
+  "tol": 2,
+  "unit": "pairs"
+}
