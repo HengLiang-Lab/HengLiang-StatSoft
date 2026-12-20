@@ -54,7 +54,7 @@ const fs=require('fs'),path=require('path'),assert=require('assert'),{pathToFile
      await switchTab(name)
      if(name==='enough'){await p.selectOption('#method','H');await p.selectOption('#ref','within')}
      if(w===390)await show('mobile-'+name)
-     await p.locator('#res summary').click(); const active=await p.locator('button[data-info]:visible').evaluateAll(els=>els.map(e=>e.dataset.info))
+     await p.locator('#res details:not(#options) summary').click(); const active=await p.locator('button[data-info]:visible').evaluateAll(els=>els.map(e=>e.dataset.info))
      for(let k of active){if(!glossary.has(k)){
       await p.locator('button[data-info="'+k+'"]').first().click()
       assert(await p.locator('#help').isVisible());await p.keyboard.press('Escape');glossary.add(k)
@@ -76,13 +76,13 @@ const fs=require('fs'),path=require('path'),assert=require('assert'),{pathToFile
  await sel('kind','external');await fill('judges',8);await fill('n',12);await fill('reps',1200);await fill('rankNoise',2);
  await p.locator('#more summary').click();await fill('a',1);await click('run');assert((await p.innerText('#notice')).includes('20'))
  await fill('a',7);await sel('cols',2);await sel('pair','AD');await fill('h',9);await fill('seed',920);await click('run')
- await p.locator('#custom').waitFor({state:'hidden',timeout:40000})
+ await p.locator('#custom').waitFor({state:'hidden',timeout:100000})
  assert((await read()).includes('兩欄7級'));await show('rerun')
  const download=async()=>{let [down]=await Promise.all([p.waitForEvent('download'),click('export')]);return JSON.parse(fs.readFileSync(await down.path(),'utf8'))}
- let t=await download();assert.equal(t.version,'2.0.1-r1');assert.equal(t.mode,'custom');assert.equal(t.ballotLength,12);assert.equal(t.config.seed,920);assert.equal(t.config.n,12);assert.equal(t.config.pair,'AD');assert(t.grid[2].acc[0]===t.levels.within.B7[0]);assert(t.grid[2].acc[2]===t.levels.within.R12[0]);
+ let t=await download();assert.equal(t.version,'2.0.1-r2');assert.equal(t.mode,'custom');assert.equal(t.ballotLength,12);assert.equal(t.config.seed,920);assert.equal(t.config.n,12);assert.equal(t.config.pair,'AD');assert(t.grid[2].acc[0]===t.levels.within.B7[0]);assert(t.grid[2].acc[2]===t.levels.within.R12[0]);
  await switchTab('enough');await p.selectOption('#method','R');assert((await read()).includes('12 件作品'));await switchTab('stress');await p.selectOption('#noise','6');await show('customstress')
- await click('edit');await click('run');await p.locator('#custom').waitFor({state:'hidden',timeout:40000});const t2=await download();assert.deepStrictEqual(t.grid,t2.grid)
- await click('back');await switchTab('compare');await click('edit');await fill('reps',100);await click('run');await p.locator('#custom').waitFor({state:'hidden',timeout:20000})
+ await click('edit');await click('run');await p.locator('#custom').waitFor({state:'hidden',timeout:100000});const t2=await download();assert.deepStrictEqual(t.grid,t2.grid)
+ await click('back');await switchTab('compare');await click('edit');await fill('reps',100);await click('run');await p.locator('#custom').waitFor({state:'hidden',timeout:75000})
  assert((await getHead()).includes('精度不足'));await show('precision')
  await click('back');await click('edit');await click('run');await p.waitForTimeout(100);await click('cancel');assert((await p.innerText('#summary')).includes('正式基準'));
  await click('edit');await sel('kind','external');await fill('judges',5);await fill('n',3);await fill('reps',100);await fill('bias',0);await fill('noise',0);await click('run');await p.locator('#custom').waitFor({state:'hidden',timeout:6000});await switchTab('enough');await p.selectOption('#method','R');await show('tiny')

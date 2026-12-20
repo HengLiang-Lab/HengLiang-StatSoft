@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>衡量｜評選制度模擬器・第 10 組 v2.0.1-r1</title>
+<title>衡量｜評選制度模擬器・第 10 組 v2.0.1-r2</title>
 <style>
 *{box-sizing:border-box}html{--ink:#14392F;--mut:#496158;--teal:#115846;--line:#D8DBCE;--wash:#E3EFE6;--paper:#F5F3EC;--copper:#805723;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft JhengHei",sans-serif;font-size:16px;font-variant-numeric:tabular-nums}
 body,p,h1,h2,h3{margin:0}body{line-height:1.65}button,select{font:inherit;color:inherit;cursor:pointer}header{background:#fff;border-bottom:1px solid var(--line)}
@@ -30,6 +30,7 @@ aside h2{color:#153C32}
 body a{text-underline-offset:3px}
 button:focus-visible,select:focus-visible{outline:3px solid #b18138}
 header button:focus-visible{outline-color:#f8d686}
+.next-rule{display:inline-block;background:transparent;font-weight:700;color:#124d3e;padding:9px 0;border:0;border-bottom:1px solid #a68347;margin:4px 21px 12px 0;font-size:15px}.next-rule:hover{color:#754912}.excluded{padding:10px 24px;background:#f5ead1;color:#6f4c16}.hero small:empty{display:none}.hero small:not(:empty){font-weight:600}.guide{overflow-wrap:anywhere}#options table{font-size:14px}#options td,#options th{padding:9px 5px}#options p{font-size:14px;margin:7px 0 12px}#options summary{line-height:1.6}@media(max-width:440px){#options table{font-size:12.5px}#options td,#options th{white-space:normal;overflow-wrap:anywhere;padding:7px 2px}.next-rule{font-size:14px}#res .body table td{overflow-wrap:anywhere}}
 </style><style>
 html{--teal:#14614D;--ink:#17392E;--mut:#475C53;--paper:#F5F3EC}
 header .top{padding-top:15px;padding-bottom:8px}.context{padding:14px 0}.context .period{margin-left:auto}
@@ -60,7 +61,7 @@ footer{padding-top:13px;font-size:13px}.field .lbl{font-weight:600;font-size:14p
 @media(max-width:430px){#custom .grid{gap:9px}#custom label{font-size:13px}#custom .runrow{flex-wrap:wrap}#custom .runrow #notice{flex-basis:100%}.context .act{font-size:13px;padding:7px 10px}}
 </style></head>
 <body>
-<header><div class="top"><div class="logo" aria-hidden="true"><b></b><b></b><b></b></div><h1>衡量<small>評選制度模擬器</small></h1><span class="stamp">合成資料　/　v2.0.1-r1</span><button id="help-open" data-info="all">名詞說明</button></div>
+<header><div class="top"><div class="logo" aria-hidden="true"><b></b><b></b><b></b></div><h1>衡量<small>評選制度模擬器</small></h1><span class="stamp">合成資料　/　v2.0.1-r2</span><button id="help-open" data-info="all">名詞說明</button></div>
 <nav id="pages" aria-label="分析問題"><button data-tab="compare">評選方式比較</button><button data-tab="enough">評分級數與排序深度</button><button data-tab="stress">敏感度分析</button></nav></header>
 <main><div class="context" id="summary"></div>
 <div class="layout"><aside id="ctrl" aria-label="評選條件"></aside><article id="res" aria-live="polite" aria-label="試算結果"></article></div></main><dialog id="help" aria-labelledby="help-title"><div class="row"><h2 id="help-title">名詞說明</h2><form method="dialog"><button autofocus>關閉</button></form></div><div id="help-text"></div></dialog>
@@ -75,13 +76,14 @@ footer{padding-top:13px;font-size:13px}.field .lbl{font-weight:600;font-size:14p
 
 const original=JSON.parse(document.getElementById('src').textContent);
 const id=s=>document.getElementById(s),ct=id('ctrl'),res=id('res');
-let src=original,custom=false,tab='compare',st={pair:0,method:'H',tol:2,ref:'within',bias:4,noise:2,goal:'acc'};
+let src=original,custom=false,tab='compare',st={need:'rank',pair:0,method:'H',tol:2,ref:'within',bias:4,noise:2,goal:'acc'};
 let labs={H:'整體給分',A:'四欄給分',B:'兩欄給分',R:'直接排序',H10:'整體十級',A5:'四欄五級',R15:'完整排序'};
 const choices=(key,label,options,hint='')=>'<div class="field"><span>'+label+hint+'</span><div role="group" class="choices" aria-label="'+label+'">'+options.map(([val,caption])=>'<button data-set="'+key+'" data-val="'+val+'" aria-pressed="'+(String(st[key])===String(val))+'">'+caption+'</button>').join('')+'</div></div>';
 const select=(key,label,options,help='')=>'<div class="field"><div class="lbl"><label for="'+key+'">'+label+'</label>'+help+'</div><select id="'+key+'">'+options.map(([val,caption])=>'<option value="'+val+'" '+(String(st[key])===String(val)?'selected':'')+'>'+caption+'</option>').join('')+'</select></div>';
 const h=(label,title,note,stat,unit)=>'<div class="hero"><div><small>'+label+'</small><h2>'+title+'</h2><p>'+note+'</p></div>'+(stat?'<div class="num"><strong>'+stat+'</strong><span>'+unit+'</span></div>':'')+'</div>';
 const tbl=(header,body,small=false)=>'<table'+(small?' class="smalltable"':'')+'><thead><tr>'+header.map(k=>'<th scope="col">'+k+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
 const terms={
+ need:['交付需求','只需排名可比較三法。需要總分時比較兩種給分。需要分項回饋時，在同級數下比較兩欄與四欄。','先決定需要的結果，再檢查準確率門檻、名次變動、同分率及填答量。模擬器分開列出各項指標。'],
  acc:['配對準確率','任選兩件作品，看它們的評選先後與模擬品質是否一致。排對得 1 分，同分得半分，排反得 0 分。例如 16 件作品共有 120 對。','畫面上的百分比指所有配對的平均得分率，不能解讀成整張名單完全正確的機率。'],
  move:['平均絕對名次變動','同一件作品換一批評審後，名次差的絕對值，再對所有作品和模擬輪次取平均。越小通常越穩。','由第 2 名變成第 5 名，記為變動 3 名。若所有作品都同分，變動也會是 0，因此須一起讀同分率。'],
  tie:['配對同分率','彙整完所有評審意見後，兩件作品同分的配對占比。','同分多時，名次可能看起來很穩，但評審其實分不出先後。'],
@@ -90,7 +92,7 @@ const terms={
  method:['分項與整體給分','四個品質面向等權。整體法先取四項平均再分級。兩欄法將四項分成兩組，各自平均後分級，預設為 AB 及 CD。四欄法逐一分級再平均。','直接排序只交回相對名次，由主辦人依名次計點。它不提供每件作品在原量尺上的分數。'],
  depth:['排序深度','每位評審看完所有可評作品後，依序列出前幾名。例如每人評 15 件時，完整排序從 14 點遞減至 0 點，未列名的作品均分剩餘點數。','排前八名仍要看完 15 件作品。它減少要列的名次，沒有測量可節省的時間。'],
  loss:['平均額外錯序','相較參考規則，每輪的所有配對平均多排錯幾對。同分算半對損失。容許值由主辦人決定。','以 120 對為例，容許平均多錯 2 對，約等於可接受配對準確率少 1.67 個百分點。它不是每一輪都不超過 2 對的保證。'],
- upper:['單側 95% 同時上限','用模擬結果估計平均額外錯序的上界，並校正同時檢查多個候選方案的影響。','若上限是 1.9 對，低於容許值 2 對，這個方案即可按準確率判為達標。'],
+ upper:['單側 95% 同時上限','用模擬結果估計平均額外錯序的上界，並校正同時檢查多個候選方案的影響。','若上限是 1.9 對，低於容許值 2 對，可確認平均錯序達標。首次達標後，個別更細的設定仍可能未達標。'],
  ref:['比較基準','和未分級的平均分相比，可估計分級帶來的損失。和完整排序相比，可觀察相對於全排的差距。','若改變參考規則，原本同一個候選方案的準確率維持原值，改變的是它與基準的差。'],
  bias:['評審寬嚴差異','有人普遍給高分，有人普遍給低分。本模型用評審固定加減分的標準差描述彼此的寬嚴差距。','數值越大，評審間的差距越明顯。它與同一位評審對單件作品的判斷誤差不同。'],
  noise:['排序額外誤差','用額外的隨機波動模擬評審比較多件作品時可能記錯先後。只在排序前加入，數值為誤差的標準差。','設定 3 分不會固定扣掉 3 分。它代表一種假設情境，尚未拿真人疲勞資料校準。'],
@@ -169,7 +171,7 @@ function stop(){
 function apply(data){
  src=data;custom=src!==original;
  st={...st,goal:custom?st.goal:'acc',ref:'within',bias:src.config.bias,noise:tab==='stress'||custom?src.config.rankNoise:2};
- if(!custom){st.noise=2;st.method='H';st.tol=2;tab='compare'}
+ if(!custom){st.need='rank';st.noise=2;st.method='H';st.tol=2;tab='compare'}
  res.innerHTML='';id('custom').close();render()
 }
 id('custom').oncancel=stop;id('cancel').onclick=()=>{stop();id('custom').close()};id('reset').onclick=()=>apply(original);
@@ -193,10 +195,57 @@ id('params').onsubmit=e=>{
 };
 const activeGrid=(bias,t)=>src.grid[custom?t:bias+'_'+t];
 function exportData(){
- let blob=new Blob([JSON.stringify({version:'2.0.1-r1',analysisVersion:'2.0',mode:custom?'custom':'fixed',page:tab,view:st,ballotLength:src.config.n-(src.config.kind==='peer'?1:0),comparisonReference:tab!=='enough'?null:st.method==='R'||st.ref!=='within'?'R'+(src.config.n-(src.config.kind==='peer'?1:0)):'raw',units:{acc:'percent',move:'rank',tie:'percent',tests:'method indices [0=part,1=overall,2=rank], metric 0=accuracy pp or 1=move, estimate, lower, upper, mcse',levels:'accuracy, movement, tie, extra pair loss, mcse, simultaneous upper, score MAE (null for ranking)'},...src},null,2)],{type:'application/json'});
- let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='G10_R1_'+(custom?'custom':'base')+'_'+src.config.seed+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),8000)
+ let blob=new Blob([JSON.stringify({version:'2.0.1-r2',analysisVersion:'2.0',mode:custom?'custom':'fixed',page:tab,selection:tab==='stress'?null:decision(),view:st,ballotLength:src.config.n-(src.config.kind==='peer'?1:0),comparisonReference:tab!=='enough'?null:st.method==='R'||st.ref!=='within'?'R'+(src.config.n-(src.config.kind==='peer'?1:0)):'raw',units:{acc:'percent',move:'rank',tie:'percent',tests:'method indices [0=part,1=overall,2=rank], metric 0=accuracy pp or 1=move, estimate, lower, upper, mcse',levels:'accuracy, movement, tie, extra pair loss, mcse, simultaneous upper, score MAE (null for ranking)'},...src},null,2)],{type:'application/json'});
+ let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='G10_R2_'+(custom?'custom':'base')+'_'+src.config.seed+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),8000)
 }
 const fmt=v=>v.toFixed(3);
+
+// Keep the original R estimates. The choice of deliverable only filters eligible rules.
+function quantity(code,M,n){
+ return code==='R'?'看 '+M+' 件，列 '+n+' 名':M*({A:4,B:2,H:1})[code]+' 格';
+}
+function menuDecision(type,reference,limit){
+ const r=type==='R',s=src.levels[r?'within':reference];
+ const ns=Object.keys(s).filter(k=>k.startsWith(type)).map(k=>+k.slice(1)).sort((a,b)=>a-b);
+ const ok=n=>s[type+n][5]<=limit;
+ const first=ns.find(ok)??null,ongoing=ns.find(n=>ns.every(i=>i<n||ok(i)))??null;
+ const c=src.config,M=c.n-(c.kind==='peer'?1:0);
+ return {type,reference:r||reference!=='within'?'R'+M:'raw',limit,first,sustained:ongoing,firstStats:first===null?null:s[type+first],entries:first===null?null:quantity(type,M,first)};
+}
+function decision(){
+ const c=src.config,m=c.n-(c.kind==='peer'?1:0),goal=st.goal,acc=goal==='acc',need=st.need;
+ const choices=need==='detail'?['B','A']:need==='score'?['H','B','A']:['H','B','A','R'];
+ const candidates=choices.map(x=>menuDecision(x,st.ref,st.tol));
+ const keys=[(c.cols===2?'B':'A')+c.a,'H'+c.h,'R'+m],v=activeGrid(c.bias,c.rankNoise);
+ const pair=v.tests.find(row=>row[0]===0&&row[1]===1&&row[2]===(acc?0:1));
+ const all=acc?v.aw:v.mw;
+ let w=all;
+ if(need==='score'){
+  w=all==='precision'?'precision':pair[4]>0?(acc?0:1):pair[5]<0?(acc?1:0):'unclear';
+ }
+ return {need,metric:goal,currentComparison:need==='detail'?['B'+c.a,'A'+c.a]:keys.slice(0,need==='score'?2:3),
+    result:need==='detail'?'descriptive':Number.isInteger(w)?keys[w]:w,
+    ruleIndex:need==='detail'?null:Number.isInteger(w)?w:null,candidates};
+}
+function candidateList(){
+ const d=decision(),isRank=st.method==='R',list=d.candidates;
+ const label={B:'兩欄',A:'四欄',R:'排序',H:'整體'},val=(type,k)=>k===null?'未確認':type==='R'?'前 '+k+' 名':k+' 級';
+ const r=list.map(o=>'<tr><td>'+label[o.type]+'</td><td>'+val(o.type,o.first)+'</td><td>'+val(o.type,o.sustained)+'</td><td>'+(o.entries||'—')+'</td></tr>').join('');
+ return '<details id="options"><summary>符合交付需求的選票與填答量</summary><p>容許平均多錯 '+st.tol+' 對。給分與'+(st.ref==='within'?'未分級平均分':'完整排序')+'比較。'+(st.need==='rank'?'排序與全排比較。':'')+'各列只篩準確率，沒有把不同基準的差值放在一起排名。</p>'+tbl(['方式','首次','持續','每人填答¹'],r,true)+'<p>¹ 填答量按首次達標計。首次是上限第一次達標，持續是從該設定到最後都達標。請對照名次變動與同分率，再考慮填答量。填答格數和名次數無法直接折算成時間。</p></details>';
+}
+function nextStep(code,txt){
+ return '<button class="next-rule" data-open-rule="'+code+'">'+txt+' →</button>';
+}
+function nextRule(k){
+ const c=src.config;
+ return k===0?(c.cols===2?'B':'A'):k===1?'H':k===2?'R':st.need==='detail'?'B':'H';
+}
+const needSelect=()=>select('need','需要交回的結果',[['rank','只需排名'],['score','每件作品都要給分'],['detail','每件都要分項回饋']],tip('need'));
+res.addEventListener('click',e=>{
+ const b=e.target.closest('[data-open-rule]');if(!b)return;
+ st.method=b.dataset.openRule;tab='enough';res.innerHTML='';render();id('method').focus();
+});
+
 function controls(){
  const c=src.config,peer=c.kind==='peer',m=c.n-(peer?1:0),P=c.n*(c.n-1)/2;
  labs={H:'整體給分',B:'兩欄給分',A:'四欄給分',R:'直接排序',0:(c.cols===4?'四欄':'兩欄')+c.a+'級',1:'整體'+c.h+'級',2:'完整排序'};
@@ -207,12 +256,12 @@ function controls(){
  id('pages').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
  const metric=choices('goal','主要指標',[['acc','準確度'],['move','穩定性']]);
  if(tab==='enough'){
- ct.innerHTML='<h2>選票設定</h2>'+select('method','評選方式',[['H','整體給分（一欄）'],['B','分項給分（兩欄）'],['A','分項給分（四欄）'],['R','直接排序']],tip('method'))+
+ ct.innerHTML='<h2>選票設定</h2>'+needSelect()+select('method','評選方式',[['H','整體給分（一欄）'],['B','分項給分（兩欄）'],['A','分項給分（四欄）'],['R','直接排序']],tip('method'))+
  choices('tol','容許額外錯序',[[1,'1 對'],[2,'2 對'],[3,'3 對']],tip('loss'))+'<p class="choicehelp">每 '+P+' 對作品平均容許多錯幾對</p>'+(st.method==='R'?'<hr><p>比較基準　完整排序（'+m+' 名）'+tip('depth')+'</p>':select('ref','比較基準',[['within','未分級的平均分'],['all_R15','完整排序（'+m+' 名）']],tip('ref')))+'<hr><p>依準確率篩選。寬嚴標準差 '+c.bias+' 分，排序額外誤差 '+c.rankNoise+' 分。</p>';
  }else if(tab==='stress'){
  ct.innerHTML='<h2>敏感度分析'+tip('sens')+'</h2>'+metric+(custom?'<p class="asideText">寬嚴標準差固定為 '+c.bias+' 分。可透過自訂模擬更改。</p>':choices('bias','評審寬嚴差異',[[2,'2 分'],[4,'4 分'],[8,'8 分']],tip('bias')))+select('noise','排序額外誤差',Array.from({length:7},(_,i)=>[i,i+' 分']),tip('noise'))+'<p class="choicehelp">兩項參數均以標準差表示。</p><hr><p>此頁的比較不會改動前兩頁的設定。圖中追蹤完整排序與整體給分的差距。</p>';
  }else{
- ct.innerHTML='<h2>比較設定</h2>'+metric+'<hr><div class="field"><span>評選條件'+tip('method')+'</span></div><p>四面向等權。三種選票共用同一批作品與評審判斷。</p><p class="descr">作品品質標準差　'+c.sd+' 分<br>評審寬嚴差異　　　'+c.bias+' 分'+tip('bias')+'<br>單項判斷誤差　　　'+c.noise+' 分<br>排序額外誤差　　　'+c.rankNoise+' 分'+tip('noise')+'</p>';
+ ct.innerHTML='<h2>比較設定</h2>'+needSelect()+metric+'<hr><div class="field"><span>評選條件'+tip('method')+'</span></div><p>四面向等權。三種選票共用同一批作品與評審判斷。</p><p class="descr">作品品質標準差　'+c.sd+' 分<br>評審寬嚴差異　　　'+c.bias+' 分'+tip('bias')+'<br>單項判斷誤差　　　'+c.noise+' 分<br>排序額外誤差　　　'+c.rankNoise+' 分'+tip('noise')+'</p>';
  }
  if(custom)ct.innerHTML+='<hr><button class="info-btn" id="back">還原正式基準</button>';
  if(custom)id('back').onclick=()=>apply(original)
@@ -223,7 +272,7 @@ const signed=(v,n=3)=>(v>0?'+':'')+v.toFixed(n);
 const plot='<div class="chart" id="plot"></div>';
 let drawing;
 function calc(){
- const open=!!res.querySelector('details[open]');
+ const opened=Array.from(res.querySelectorAll('details')).map(v=>v.open);
  const {method:m,goal,bias,noise,tol:t}=st,c=src.config,M=c.n-(c.kind==='peer'?1:0),P=c.n*(c.n-1)/2;
  const g=goal==='acc',unit=g?'百分點':'名',what=g?'配對準確率':'平均名次變動';
  let caption='',inside='';
@@ -232,32 +281,45 @@ function calc(){
   const a=n=>source[m+n],good=xs.filter(k=>a(k)[5]<=t),best=good[0],stable=xs.find(n=>xs.every(k=>k<n||a(k)[5]<=t)),v=a(best);
   const label=n=>r?'前 '+n+' 名':n+' 級',refname=r||ref==='all_R15'?'完整排序':'未分級平均分';
   const burden=r?'看完 '+M+' 件作品，'+(best===M?'保留完整排序':'依序列出'+label(best)):'每人填 '+({H:M,B:2*M,A:4*M}[m])+' 格';
-  caption=v?h('最低達標設定',labs[m]+'　'+label(best),burden+'。與'+refname+'相比，平均'+(v[3]>=0?'多':'少')+'錯 '+fmt(Math.abs(v[3]))+' 對。',v[0].toFixed(2)+'%',term('acc','配對準確率')):h('容許平均多錯 '+t+' 對','未找到可確認的級數','2 至 20 級的錯序上限皆超過門檻。可更改比較基準或容許值。');
+  caption=v?h('首次達標 · 依配對準確率',labs[m]+'　'+label(best),burden+'。與'+refname+'相比，平均'+(v[3]>=0?'多':'少')+'錯 '+fmt(Math.abs(v[3]))+' 對。',v[0].toFixed(2)+'%',term('acc','配對準確率')):h('容許平均多錯 '+t+' 對','未找到可確認的級數','2 至 20 級的上限皆超過門檻。可更改比較基準或容許值。');
   let names=[r?'排序深度':'評分級數','準確率','上限（對）','判斷'];
   const verdict=n=>a(n)[5]<=t?'達標':2*a(n)[3]-a(n)[5]>t?'超標':'未確定';
   const row=n=>'<tr class="'+(n===best?'sel':'')+'"><td>'+label(n)+'</td><td>'+a(n)[0].toFixed(2)+'%</td><td>'+fmt(a(n)[5])+'</td><td>'+verdict(n)+'</td></tr>';
   const ns=xs.filter(n=>Math.abs(n-(best||xs.at(-1)))<=3);
   drawing={type:'depth',xs:ns,vs:ns.map(n=>a(n)[5]),best,limit:t,caption:r?'列出的名次數（名）':'每欄級數（級）'};
-  const guide=v?((a(best-1)?label(best-1)+'的上限為 '+fmt(a(best-1)[5])+' 對，':'')+label(best)+'的上限為 <b>'+fmt(v[5])+' 對</b>。'+(best===xs.at(-1)?'僅最後一個設定達標。':best===stable?'其後受測設定也都達標。':stable?'自'+label(stable)+'起持續達標。':'之後有設定未達標，請查明細。')):'圖中顯示最後四級。所有級數的判斷見下表。';
+  const guide=v?((a(best-1)?label(best-1)+'的上限為 '+fmt(a(best-1)[5])+' 對，':'')+label(best)+'的上限為 <b>'+fmt(v[5])+' 對</b>。'+(best===xs.at(-1)?'只有最後一個設定達標。':best===stable?'從這裡起持續達標。':stable?'中間仍有未確認達標的設定，從'+label(stable)+'起才持續達標。':'之後有設定未達標，請查明細。')):'圖中顯示最後四級。所有級數的判斷見下表。';
   inside='<div class="mini"><h3>額外錯序的單側 95% 同時上限（對）'+tip('upper')+'</h3><span class="legend">虛線為容許值 '+t+' 對</span></div>'+plot+
   '<div class="guide">'+guide+'</div>'+(v?'<p class="note">平均名次變動 '+fmt(v[1])+' 名'+tip('move')+'　配對同分率 '+v[2].toFixed(2)+'%'+tip('tie')+'</p>':'')+
-  '<details><summary>統計明細與全部'+(r?'排序深度':'級數')+'</summary><p>每個比較基準分別對 57 種給分與 '+(M-1)+' 種縮短名單做單側 Bonferroni 校正。上限不高於門檻即達標，另以單側下限超過門檻標示超標，其他為未確定。'+(v?label(best)+'的蒙地卡羅標準誤'+tip('mcse')+'為 '+fmt(v[4])+' 對。':'')+(r?'未列名者均分剩餘點數。':'分級前四個面向等權，兩欄配法為 '+c.pair+' 與其餘兩項。')+'</p>'+tbl(names,xs.map(row).join(''),true)+'</details>';
+  '<details><summary>統計明細與全部'+(r?'排序深度':'級數')+'</summary><p>每個比較基準分別對 57 種給分與 '+(M-1)+' 種縮短名單做單側 Bonferroni 校正。上限不高於門檻即達標，另以單側下限超過門檻標示超標，其他為未確定。'+(v?label(best)+'的蒙地卡羅標準誤'+tip('mcse')+'為 '+fmt(v[4])+' 對。':'')+(r?'未列名者均分剩餘點數。':'分級前四個面向等權，兩欄配法為 '+c.pair+' 與其餘兩項。')+'</p>'+tbl(names,xs.map(row).join(''),true)+'</details>'+candidateList();
+  if(!decision().candidates.some(o=>o.type===m)){
+   caption=h('僅供對照','此規則不符合交付需求','以下仍顯示統計結果。請改選'+(st.need==='detail'?'兩欄或四欄給分。':'可提供原始分數的給分規則。'))+'<p class="excluded">'+(v?'首次達標為'+label(best)+'，只代表排名準確度符合門檻。':'此法未找到達標設定。')+'</p>';
+  }
  }else{
-  const base=tab==='compare',v=activeGrid(base?c.bias:bias,base?c.rankNoise:noise),keys=[0,1,2],w=g?v.aw:v.mw,i=keys.indexOf(w);
-  const estimates=v.tests.filter(r=>r[2]===(g?0:1));
+  const base=tab==='compare',v=activeGrid(base?c.bias:bias,base?c.rankNoise:noise),pick=decision(),scoreOnly=base&&st.need==='score',onlyParts=base&&st.need==='detail',keys=scoreOnly?[0,1]:[0,1,2],w=base?(pick.ruleIndex??pick.result):(g?v.aw:v.mw),i=keys.indexOf(w);
+  const allEst=v.tests.filter(r=>r[2]===(g?0:1)),estimates=scoreOnly?allEst.filter(z=>z[0]===0&&z[1]===1):allEst;
   const disp=val=>g?val.toFixed(2)+'%':fmt(val)+' 名';
   const table='<div class="bigtable">'+tbl(['評選方式',term('acc','準確率'),term('move','名次變動'),term('tie','同分率')],keys.map((k,j)=>'<tr class="'+(j===i?'sel':'')+'"><td>'+labs[k]+'</td><td>'+v.acc[j].toFixed(2)+'%</td><td>'+fmt(v.move[j])+' 名</td><td>'+v.tie[j].toFixed(2)+'%</td></tr>').join(''))+'</div>';
   const tag=i<0?w==='precision'?'模擬精度不足，暫不推薦':'尚無法區分'+(g?'最準確':'最穩定')+'的方式':labs[w]+(g?'的配對準確率最高':'的平均名次變動最小');
   const reason=w==='precision'?'增加輪數可降低模擬標準誤，未必能區分優劣。':i<0?'領先差距的區間包含 0。請查看統計明細。':'';
-  caption=h('',tag,reason||(base?(g?'每兩件作品比較先後，排對得 1 分，同分得半分。':'換一批評審後，同一件作品平均移動幾名。越小越穩。'):'寬嚴差異 '+bias+' 分，排序額外誤差 '+noise+' 分。'),i<0?'':disp(v[goal][i]),term(goal,what));
-  let details='<p>以 '+c.reps+' 輪配對差估計平均。每指標在 '+(custom?'7':'21')+' 個情境各比較三組，以 Bonferroni 校正。下表單位為'+unit+'，區間僅反映模擬波動。</p>'+tbl(['前者減後者','平均差','下限','上限'],estimates.map(t=>'<tr><td>'+labs[t[0]]+' − '+labs[t[1]]+'</td>'+t.slice(3,6).map(n=>'<td>'+signed(n)+'</td>').join('')+'</tr>').join(''),true)+'<p>三組差的個別 95% 半寬最大為 '+(1.959964*Math.max(...estimates.map(t=>t[6]))).toFixed(4)+' '+unit+'，目標 '+(g?'0.10':'0.02')+'。精度合格且同時優於兩法才判為領先。大量同分也可能使名次變動變小。</p>';
-  if(base){
+  caption=h(!base?'三法敏感度 · 不套用交付篩選':scoreOnly?'只比較能交回分數的兩法':'三種選票 · 只需排名',tag,reason||(base?(g?'每兩件作品比較先後，排對得 1 分，同分得半分。':'換一批評審後，同一件作品平均移動幾名。越小越穩。'):'寬嚴差異 '+bias+' 分，排序額外誤差 '+noise+' 分。'),i<0?'':disp(v[goal][i]),term(goal,what));
+  let details='<p>以 '+c.reps+' 輪配對差估計平均。每指標在 '+(custom?'7':'21')+' 個情境各比較三組，以 Bonferroni 校正。下表單位為'+unit+'，區間僅反映模擬波動。</p>'+tbl(['前者減後者','平均差','下限','上限'],estimates.map(t=>'<tr><td>'+labs[t[0]]+' − '+labs[t[1]]+'</td>'+t.slice(3,6).map(n=>'<td>'+signed(n)+'</td>').join('')+'</tr>').join(''),true)+'<p>全部三組差的個別 95% 半寬最大為 '+(1.959964*Math.max(...allEst.map(t=>t[6]))).toFixed(4)+' '+unit+'，目標 '+(g?'0.10':'0.02')+'。'+(scoreOnly?'沿用三組精度檢查及原校正。僅依分項減整體的差值區間判斷給分法。':'精度合格且同時優於另兩法才判為領先。')+'大量同分也可能使名次變動變小。</p>';
+  if(onlyParts){
+   drawing=null;
+   const a=src.levels.within, d=c.a, b=a['B'+d], f=a['A'+d];
+   const line=(code,n,k)=>'<tr><td>'+n+'欄</td><td>'+k[0].toFixed(2)+'%</td><td>'+fmt(k[1])+'</td><td>'+k[2].toFixed(2)+'%</td></tr>';
+   caption=h('同級數的描述性比較','比較兩欄與四欄回饋','兩種表單都能留下分項分數，僅比較各自的平均表現。沒有檢定兩者的差距。'+(v.aw==='precision'||v.mw==='precision'?'目前三法比較的模擬精度不足，建議增加輪數。':'')+'');
+   inside='<div class="mini"><h3>每欄 '+d+' 級 · '+(g?'先看準確率':'先看名次變動')+'</h3></div>'+tbl(['回饋','準確率','變動（名）','同分率'],line('B','兩',b)+line('A','四',f))+
+    '<p class="guide">兩欄每人填 '+(2*M)+' 格，合併 '+c.pair+' 與另兩項。四欄每人填 '+(4*M)+' 格，保留四項各自的分數。</p><p class="note">兩欄只能回饋兩組合併分數。填答格數無法換算為實際時間。變動較小也可能來自同分。'+tip('tie')+'</p>'+
+    nextStep('B','找兩欄門檻')+nextStep('A','找四欄門檻')+
+    '<details><summary>比較範圍與限制</summary><p>僅列當前每欄級數的兩種回饋方式。若只需要總分，可以改用「每件作品都要給分」。直接排序無法提供原始給分。自訂模擬可調整分項級數及兩欄配法。門檻頁另以校正上限篩選。</p></details>';
+  }else if(base){
    drawing={type:'compare',tests:estimates,metric:goal};
    let row=estimates[0],delta=row[3],pos=delta>=0;
-   let say='完整排序減'+labs[1]+'的差為 <b>'+signed(delta)+' '+unit+'</b>。'+(g?'相當於每 '+P+' 對平均'+(pos?'多':'少')+'排對 '+(Math.abs(delta)*P/100).toFixed(2)+' 對。':'數值為負時，完整排序的名次變動較小。');
+   const focus=labs[row[0]]+'減'+labs[row[1]];
+   let say=focus+'的差為 <b>'+signed(delta)+' '+unit+'</b>。'+(g?'相當於每 '+P+' 對平均'+(pos?'多':'少')+'排對 '+(Math.abs(delta)*P/100).toFixed(2)+' 對。':'負值表示前者變動較小。同分太多也可能看似穩定。');
    let a=src.levels.within[(c.cols===4?'A':'B')+c.a],o=src.levels.within['H'+c.h];
    inside='<div class="mini"><h3>'+what+'差（'+unit+'）'+(g?tip('pp'):'')+'</h3><span class="legend">點為平均差，橫線為 95% 同時信賴區間'+tip('ci')+'</span></div>'+plot+
-   '<p class="guide">'+say+'</p>'+table+'<details><summary>統計明細與模型限制</summary>'+details+'<p>若每件作品需要原量尺的分數，請比較兩種給分。分項與整體的平均絕對分數誤差分別為 '+fmt(a[6])+'、'+fmt(o[6])+' 分。直接排序只產生相對名次。'+(c.a!==c.h?'兩種給分的欄數、級數都不同，請勿將差距只歸因於分項。':'兩種給分的每欄級數相同，平均分可取的值仍可能不同。')+'</p></details>';
+   '<p class="guide">'+say+'</p>'+table+(scoreOnly?'<p class="note">已排除只交名次的排序法。比較的是給分後的排名。原量尺平均絕對誤差為分項 '+fmt(a[6])+' 分、整體 '+fmt(o[6])+' 分。</p>':'')+nextStep(nextRule(i),'檢查準確率門檻與填答量')+'<details><summary>統計明細與模型限制</summary>'+details+'<p>若每件作品需要原量尺的分數，請比較兩種給分。分項與整體的平均絕對分數誤差分別為 '+fmt(a[6])+'、'+fmt(o[6])+' 分。直接排序只產生相對名次。'+(c.a!==c.h?'兩種給分的欄數、級數都不同，請勿將差距只歸因於分項。':'兩種給分的每欄級數相同，平均分可取的值仍可能不同。')+'</p></details>';
   }else{
    const list=Array.from({length:7},(_,j)=>activeGrid(bias,j).tests[g?0:1]),row=list[noise];
    drawing={type:'stress',xs:[0,1,2,3,4,5,6],vs:list.map(t=>t[3]),ranges:list,best:noise,caption:'排序額外誤差的標準差（分）'};
@@ -267,7 +329,7 @@ function calc(){
   }
  }
  res.innerHTML=caption+'<div class="body">'+inside+'</div>';
- if(open&&res.querySelector('details'))res.querySelector('details').open=true;
+ res.querySelectorAll('details').forEach((d,j)=>{d.open=!!opened[j]});
  draw();
 }
 function ticks(t){
@@ -278,7 +340,7 @@ function ticks(t){
 function draw(){
  const el=id('plot');if(!el||!drawing)return;
  const W=Math.floor(el.getBoundingClientRect().width);if(W<150)return;
- const slim=W<500,a=drawing,comp=a.type==='compare',H=comp?(slim?211:174):221;
+ const slim=W<500,a=drawing,comp=a.type==='compare',H=comp?(slim?211-54*(3-a.tests.length):174-42*(3-a.tests.length)):221;
  const teal='#135B49',clay='#9B601D',ink='#14392F',low='#455C50',line='#D7DCCA';
  let s='';
  const ln=(x,y,X,Y,c=line,w=1,d='')=>s+='<line x1="'+x+'" x2="'+X+'" y1="'+y+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" '+(d?'stroke-dasharray="'+d+'"':'')+'/>';
@@ -287,7 +349,7 @@ function draw(){
  let alt='';
  if(comp){
   const g=a.metric==='acc',l=slim?21:161,r=slim?W-22:W-76,areas=ticks(a.tests),x=n=>l+(r-l)*(n-areas[0])/(areas.at(-1)-areas[0]),y=j=>slim?40+54*j:29+42*j;
-  for(let v of areas){if(!slim)ln(x(v),10,x(v),y(2)+16,v===0?ink:line,v===0?1.25:1);else for(let j=0;j<3;j++)ln(x(v),y(j)-9,x(v),y(j)+9,v===0?ink:line);tx(x(v),y(2)+32,v,'middle',low,12)}
+  for(let v of areas){if(!slim)ln(x(v),10,x(v),y(a.tests.length-1)+16,v===0?ink:line,v===0?1.25:1);else for(let j=0;j<a.tests.length;j++)ln(x(v),y(j)-9,x(v),y(j)+9,v===0?ink:line);tx(x(v),y(a.tests.length-1)+32,v,'middle',low,12)}
   for(let j=0;j<a.tests.length;j++){
    const [p,q,m,v,lo,hi]=a.tests[j],yy=y(j),co=g?v>0?teal:clay:v<0?teal:clay,who=labs[p]+' − '+labs[q];
    tx(0,slim?yy-18:yy+4,who,'start',ink,slim?12:13,500);
@@ -323,6 +385,6 @@ window.addEventListener('resize',()=>requestAnimationFrame(draw));
 function render(){controls();calc()}
 id('pages').addEventListener('click',e=>{let b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;res.innerHTML='';render()});
 ct.addEventListener('click',e=>{let b=e.target.closest('[data-set]');if(!b)return;st[b.dataset.set]=b.dataset.set==='goal'?b.dataset.val:+b.dataset.val;b.parentElement.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',v===b));calc()});
-ct.addEventListener('change',e=>{let b=e.target;st[b.id]=b.id==='noise'?+b.value:b.value;if(b.id==='method'){controls();id(b.id).focus()}calc()});
+ct.addEventListener('change',e=>{let b=e.target;st[b.id]=b.id==='noise'?+b.value:b.value;if(b.id==='need'&&!decision().candidates.some(q=>q.type===st.method))st.method=st.need==='detail'?'B':'H';if(b.id==='method'||b.id==='need'){controls();id(b.id).focus()}calc()});
 render();
 </script></body></html>

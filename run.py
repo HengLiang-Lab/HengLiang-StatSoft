@@ -54,7 +54,7 @@ def main():
         compare(work/'draws/scenarios.csv',ROOT/'results/scenarios.csv')
         for a in (ROOT/'audit').glob('*.csv'):
             if not a.stem.startswith('rules_'):compare(work/'draws'/a.stem/'audit.csv',a)
-        (work/'HengLiang.html').write_text(build(work/'tables',ROOT),encoding='utf8')
+        (work/'HengLiang.html').write_text(build(work/'tables',ROOT),encoding='utf8',newline='\n')
     print('PASS',('quick' if p.quick else 'full'),'runtime',round(time.time()-t,1),'s')
     print('Local reconstruction folder:',work)
 if __name__=='__main__':main()

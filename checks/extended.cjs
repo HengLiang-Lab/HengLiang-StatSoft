@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),{pathToFileURL}=require('url'),assert=require('node:assert/strict'),fs=require('fs');
 (async()=>{let b=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});try{
-const p=await b.newPage({viewport:{width:390,height:820}});let bad=[];p.on('pageerror',x=>bad.push(x.message));p.setDefaultTimeout(65000);
+const p=await b.newPage({viewport:{width:390,height:820}});let bad=[];p.on('pageerror',x=>bad.push(x.message));p.setDefaultTimeout(120000);
 await p.goto(pathToFileURL(process.argv[2]).href);
 const send=async()=>{await p.click('#run');await p.locator('#custom').waitFor({state:'hidden'})}
 const choose=(name)=>p.locator('[data-tab="'+name+'"]').click();

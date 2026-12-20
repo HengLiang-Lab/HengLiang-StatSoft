@@ -1,4 +1,4 @@
-# 衡量　評選制度模擬器 v2.0.1-r1
+# 衡量　評選制度模擬器 v2.0.1-r2
 
 怎麼評、評到什麼程度才夠？  
 分項給分、整體給分與直接排序之模擬比較
@@ -49,8 +49,13 @@ engine.cjs 為瀏覽器計算與 Node 共用引擎，亂數為 xoshiro128**。�
 技能文件見 skills/peer-assessment-check/SKILL.md。瀏覽器驗收另見 checks 與成果附錄。首次發現的問題、問題處置及外部試跑需求均另有紀錄。  
 舊版標記 final-v1.0 保留。final-v2.0 整合量尺對照、兩欄分組、全深度門檻、統計複驗、單一介面及自訂重算。final-v2.0.1 統一墨綠與金色配色並更新顯示版本，保留 v2.0 的模型、資料、運算及門檻。GitHub 正式網址由作者核准發布後連結。
 
-## 內部驗收版 2.0.1-r1
+## 內部驗收版 2.0.1-r2
 
-本次提供給非主要作者驗收，未取得公開或定稿核准。原始試用紀錄、簽名和個人反思不在程式庫中。程式由本機 review/internal-r1 分支打包。交付快照的 commit 和 ZIP 雜湊另見隨附的「版本與驗收.txt」。舊的 final 標籤指向先前快照。
+本次提供給非主要作者驗收，未取得公開或定稿核准。原始試用紀錄、簽名和個人反思不在程式庫中。程式由本機 review/internal-r2 分支打包。交付快照的 commit 和 ZIP 雜湊另見隨附的「版本與驗收.txt」。舊的 final 標籤指向先前快照。
 
-此版補正結果匯出欄位。version 為軟體版本 2.0.1-r1，analysisVersion 為模型版本 2.0，mode 區別 fixed 正式基準與 custom 自訂結果。ballotLength 是每位評審評的作品件數。比較級數或深度時，請用 comparisonReference 辨別 raw 或實際全排 R 加件數。其他分頁此欄為 null。為相容舊格式，資料物件中 all_R15 仍是通用的全排比較鍵，外部評審或自訂作品數不一定排十五名。
+此版補正結果匯出欄位。version 為軟體版本 2.0.1-r2，analysisVersion 為模型版本 2.0，mode 區別 fixed 正式基準與 custom 自訂結果。ballotLength 是每位評審評的作品件數。比較級數或深度時，請用 comparisonReference 辨別 raw 或實際全排 R 加件數。其他分頁此欄為 null。為相容舊格式，資料物件中 all_R15 仍是通用的全排比較鍵，外部評審或自訂作品數不一定排十五名。
+
+### 如何解讀需求篩選
+只需排名時比較當前分項、整體及全排。每件都要原始分數時只比較當前分項與整體，保留原三法的多重校正及精度檢查。每件要分項回饋時同級數並列兩欄與四欄，兩欄只保留合併資訊，未做兩者的顯著性檢定。敏感度頁固定顯示三法。只改需求會沿用同一資料，不會重抽作品。
+view.need 為 rank、score 或 detail。selection.currentComparison、metric、result 對應當前比較。result 的 descriptive 只列數值，unclear 是無法區分，precision 是精度不夠。selection.candidates 是門檻候選，first 為首次達標，sustained 為從此到更細設定全數達標，entries 按首次計算，null 表示未確認。門檻頁的 comparisonReference 對應所選方式，各候選另列自己的 reference。敏感度頁 selection 為 null。
+先確認要交付哪些資訊，再依事前選好的對照與容許值查看準確率上限，最後查穩定、同分、填答與閱讀量。這些數量並非耗時。重建後以 python -B checks/crossverify.py 加驗正式表。

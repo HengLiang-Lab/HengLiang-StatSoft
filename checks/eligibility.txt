@@ -1,0 +1,5 @@
+score stability 整體十級的平均名次變動最小
+T4 兩欄給分　10 級
+T4 alt 兩欄給分　11 級
+T5 模擬精度不足，暫不推薦
+PASS eligibility 18 menus, 24 layouts, three branches, exports, incompatible selection, 100 reps and first vs sustained fixture
