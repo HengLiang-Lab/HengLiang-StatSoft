@@ -1,8 +1,0 @@
-v1.3.2 | Synthetic inputs | Chrome 138.0.7204.184 | Playwright 1.62.1
-PASS U01 Three presets, custom, competition 10/6 (94.23%). Fixed starting point equals new browser run and reloaded JSON. Four tabs; optional sections closed.
-PASS U02 Six shortcuts: low/mid/high, zero halo, single-axis guard, exact editing, help, rank-from-grade disables extra noise.
-PASS U03 Uncertain quality 2/5/8 at 5000: precision warning. Baseline 5 selected, supplement optional. Saved 1 pair, exact CSV after reload. Increased to 12000: 完整排序在全部 3 個條件都領先
-PASS U04 R baseline +1.608 [1.555,1.661] pairs. Limits 1 met, 1.6 uncertain, 2 short, 0 met. Negative/overflow rejected. Empty clears. 0.2359 ranks. Two thresholds restored independently of depth.
-PASS E02 Invalid settings rejected without replacing loaded result, empty input, stop simulation, quick controls and threshold panel at 8 widths.
-PASS E03 Disabled worker shows clear message. Precomputed 16-team example still displays 97.43%.
-PASS No page errors or network requests.

@@ -1,87 +1,60 @@
-"""One-command reproduction. Writes only in a separate work directory."""
+"""HengLiang --check / --quick / --full. All paths are project-relative."""
 from pathlib import Path
-import argparse,csv,os,json,hashlib,math,shutil,subprocess,sys,tempfile,time,platform
+import csv,sys,os,tempfile,shutil,hashlib,subprocess,argparse,math,platform,itertools,time
+import numpy as np
+from assemble import build
 ROOT=Path(__file__).resolve().parent
-def require(ok,reason):
-    if not ok: raise ValueError(reason)
-def digest(f):
-    h=hashlib.sha256()
-    with f.open("rb") as fp:
-        for b in iter(lambda:fp.read(1<<20),b""):h.update(b)
-    return h.hexdigest()
-def check():
-    n=0
-    for row in (ROOT/"files.sha256").read_text("utf-8").splitlines():
-        value,rel=row.split("  ",1)
-        f=(ROOT/rel).resolve()
-        require(f.is_relative_to(ROOT) and f.is_file() and digest(f)==value,rel)
-        n+=1
-    print("Snapshot matches",n,"files.",flush=True)
+def run(args,wd):
+    print('>',Path(str(args[0])).name,*args[1:],flush=True)
+    subprocess.run(args,cwd=wd,check=True)
 def compare(a,b):
-    def same(x,y):
+    def eq(x,y):
         if x==y:return True
-        try:return abs(float(x)-float(y))<1e-9
-        except (ValueError, TypeError):return False
-    with a.open(encoding='utf-8-sig',newline='') as u,b.open(encoding='utf-8-sig',newline='') as v:
-        from itertools import zip_longest
-        total=0
-        for i,(x,y) in enumerate(zip_longest(csv.reader(u),csv.reader(v)),1):
-            require(x and y and len(x)==len(y) and all(same(a,b) for a,b in zip(x,y)),f"Mismatch in {a.name} at row {i}")
-            total+=1
-        require(total>1,"No data")
-    print("Checked",a.name,total-1,"rows")
+        try:return abs(float(x)-float(y))<=1e-9
+        except ValueError:return False
+    with a.open(encoding='utf-8-sig') as fa,b.open(encoding='utf-8-sig') as fb:
+        for i,(x,y) in enumerate(itertools.zip_longest(csv.reader(fa),csv.reader(fb)),1):
+            if not x or not y or len(x)!=len(y) or not all(eq(u,v) for u,v in zip(x,y)):
+                raise ValueError(f'Unexpected result in {a.name} at row {i}')
+    print('PASS',a.name,i-1,'data rows')
+def check():
+    for i,line in enumerate((ROOT/'files.sha256').read_text('utf8').splitlines(),1):
+        h,p=line.split('  ',1);path=(ROOT/p).resolve()
+        if not path.is_relative_to(ROOT) or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=h:
+            raise ValueError('Missing or changed snapshot file '+p)
+    if build(ROOT/'results',ROOT)!=(ROOT/'HengLiang.html').read_text('utf8'):raise ValueError('HTML and results disagree')
+    print('PASS snapshot',i,'files and simulator data',flush=True)
 def main():
-    if not __debug__:raise SystemExit("Run without -O so all assertions are active.")
-    p=argparse.ArgumentParser()
-    p.add_argument("mode",choices=["check","quick","full"],default="check",nargs="?")
-    p.add_argument("--rscript",default=os.getenv("RSCRIPT","Rscript"))
-    p.add_argument("--work",type=Path,help="New, empty output directory. Defaults to an OS temporary location.")
-    a=p.parse_args()
+    if not __debug__:raise ValueError('Do not turn off validation with -O')
+    parser=argparse.ArgumentParser()
+    modes=parser.add_mutually_exclusive_group(required=True)
+    for k in ['quick','full','check']:modes.add_argument('--'+k,action='store_true')
+    parser.add_argument('--workers',type=int,default=4,choices=range(1,9))
+    p=parser.parse_args();t=time.time()
     check()
-    if a.mode=="check":return
-    import numpy
-    print(platform.python_version(),"NumPy",numpy.__version__)
-    w=a.work.resolve() if a.work else Path(tempfile.mkdtemp(prefix="rating-rebuild-")).resolve()
-    require(not w.is_relative_to(ROOT),"Choose a clean directory outside the snapshot.")
-    require(not w.exists() or not any(w.iterdir()),"Output must be empty.")
-    w.mkdir(parents=True,exist_ok=True)
-    for name in ["stage3","verification","stage4","stage5","stage5_v1_3_1","stage5_v1_3_2","rank-noise-guide","checks"]:
-        def omit(path,names):
-            if Path(path).resolve()==ROOT/name and a.mode=="full":
-                return {"stage3":{"replication"},"stage5":{"evidence"},"stage5_v1_3_2":{"evidence"}}.get(name,set())
-            if Path(path).resolve()==ROOT/name and name=="stage3": return {"quick"}
-            return set()
-        shutil.copytree(ROOT/name,w/name,ignore=omit)
-    print("Output:",w,flush=True)
-    env={**os.environ,"PYTHONUTF8":"1","PYTHONDONTWRITEBYTECODE":"1","OPENBLAS_NUM_THREADS":"1","OMP_NUM_THREADS":"1"}
-    if os.name=='nt':env.update(LC_ALL='C',LANG='C')
-    def run(*cmd):
-        print(">",*cmd,flush=True)
-        subprocess.run(cmd,check=True,cwd=w,env=env)
-    def py(path,*args):run(sys.executable,"-X","utf8","-B",path,*args)
-    def r(path,*args):run(a.rscript,"--vanilla",path,*args)
-    started=time.perf_counter()
-    mode="--replicate" if a.mode=="full" else "--quick"
-    # Keep the delivered evidence entirely outside the regenerated tables.
-    for rel in (["stage3/replication","stage5/evidence","stage5_v1_3_2/evidence"] if a.mode=="full" else ["stage3/quick"]):
-        f=w/rel
-        f.mkdir(exist_ok=True)
-    py("stage3/generate.py",mode)
-    r("stage3/analyze.R",mode)
-    checks=(w/"stage3"/("quick" if a.mode=="quick" else "replication")/"checks.txt").read_text('utf-8')
-    require(("unique rows 9640" if a.mode=="quick" else "unique rows 1205000") in checks,"row count")
-    require("audited class-methods 482" in checks,"independent audit")
-    if a.mode=="full":
-        for f in sorted((ROOT/"stage3/replication").glob("*.csv")): compare(f,w/f.relative_to(ROOT))
-        py("stage4/tests/skill_cases.py")
-        py("stage5/analysis/recheck.py")
-        py("stage5/analysis/experiment.py")
-        r("stage5/analysis/crosscheck.R")
-        for f in sorted((ROOT/"stage5/evidence").glob("*.csv")):compare(f,w/f.relative_to(ROOT))
-        py("stage5_v1_3_2/analysis/calculation.py")
-        py("stage5_v1_3_2/analysis/audit.py")
-        r("stage5_v1_3_2/analysis/recheck.R")
-        compare(ROOT/"stage5_v1_3_2/evidence/decision_values.csv",w/"stage5_v1_3_2/evidence/decision_values.csv")
-        run("node","checks/verify_ui_data.cjs")
-    print("PASS",a.mode,round(time.perf_counter()-started,1),"seconds. Keep the log with your name or reviewer code.")
-if __name__=="__main__":main()
+    if p.check:return
+    r=shutil.which('Rscript');node=shutil.which('node')
+    if not r or not node:raise EnvironmentError('Add Rscript and node to PATH')
+    print('Python',platform.python_version(),'NumPy',np.__version__)
+    os.environ.update(PYTHONUTF8='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1')
+    if os.name=='nt':os.environ.update(LANG='en_US.UTF-8',LC_ALL='English_United States.utf8',LANGUAGE='en')
+    # Give R only ASCII relative arguments. Do not touch source files or recorded outputs.
+    work=Path(tempfile.mkdtemp(prefix='G10-run-'))
+    for s in ('generate.py','analyze.R','verify.py','assemble.py'):shutil.copyfile(ROOT/s,work/s)
+    shutil.copytree(ROOT/'skills',work/'skills')
+    flags=['--quick'] if p.quick else []
+    py=[sys.executable,'-X','utf8','-B']
+    run(py+['generate.py','draws','--workers',str(p.workers)]+flags,work)
+    run([r,'--vanilla','analyze.R','draws','tables'],work)
+    run(py+['verify.py','draws','tables']+flags,work)
+    run([node,'engine.test.cjs']+flags,ROOT)
+    if not p.quick:
+        for f in ('summary','stress','levels','contrasts','minimum','single','factors'):
+            compare(work/'tables'/(f+'.csv'),ROOT/'results'/(f+'.csv'))
+        compare(work/'draws/scenarios.csv',ROOT/'results/scenarios.csv')
+        for a in (ROOT/'audit').glob('*.csv'):
+            if not a.stem.startswith('rules_'):compare(work/'draws'/a.stem/'audit.csv',a)
+        (work/'HengLiang.html').write_text(build(work/'tables',ROOT),encoding='utf8')
+    print('PASS',('quick' if p.quick else 'full'),'runtime',round(time.time()-t,1),'s')
+    print('Local reconstruction folder:',work)
+if __name__=='__main__':main()

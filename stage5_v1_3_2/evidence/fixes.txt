@@ -1,7 +1,0 @@
-v1.3.2 vs v1.3.1 | Synthetic inputs | Chrome 138.0.7204.184 | Automated verification, no user study.
-PASS F01 Reproduced draft reset on 1.3.1. All three 1.3.2 study drafts keep old 10/11, goal, units; stop and invalid input keep exports locked. Success commits new conditions.
-PASS F03 Both method names, active threshold and unit visible after closing. Met, short, uncertain, stability and cleared states correct.
-PASS F04 16 to 12 and 3 to 12 identified without truncation. Empty, 0, 3.2, total 240 refused. Single 2 expanded to twelve teams. Comma variants accepted.
-PASS F02 Both modes show tie 92.29%, accuracy 53.51%, shift 0.494 in the respective leading result at four widths. CSV unchanged. Comparator updates with scenario.
-PASS F01b Pending imported JSON, success, replacement preset and failed worker leave the last complete result consistent.
-PASS Offline checks: no network calls or page exceptions during all scripted user flows.

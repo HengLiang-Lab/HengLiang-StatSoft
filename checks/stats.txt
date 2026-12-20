@@ -1,0 +1,9 @@
+PASS hand examples: half-up endpoints, total 10, all ties, tie at cutoff, invalid k
+PASS independent nested-pair and midrank check, first rounds: 1801
+skill normal {"sha256": "20c2a0fad31ead7e5a1987cb7f364a01992f4c437e5c51da5cb4918154948d3d", "rows": 48, "groups": 3, "works": 16, "ballot": 15, "status": "PASS"}
+skill duplicate {"sha256": "cdfeffdee2038b5526e936963877c0ea207c55d50001b93a8f97b1e02f5ae8db", "status": "STOP", "error": "duplicate key at lines 2 and 50"}
+skill missing {"sha256": "679365f08d3394f14d0f0b27fdaaf285d80f844b94d61984e4734e0c065be808", "status": "STOP", "error": "incomplete work set for group at line 2"}
+skill empty {"sha256": "554d42719c351b10a100a2caa780d236cceb110183227ab979223ae856585a79", "status": "STOP", "error": "no data"}
+PASS Python against R: 844 checks, max error 4.618527782440651e-14
+PASS row count 18010000
+PASS H9 B7 A6 R8, ranking crossover between SD 2 and 3

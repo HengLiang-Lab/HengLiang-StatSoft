@@ -1,319 +1,65 @@
-<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>衡量｜評選制度模擬器</title><style>
-*{box-sizing:border-box}body{margin:0;background:#edf3f7;font:15px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif;color:#153752}a{color:#00635f;text-underline-offset:4px}body>.wrap{max-width:1170px;margin:auto;padding:20px 22px}.tools{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.tools div{display:flex;gap:18px;flex-wrap:wrap}.tools a{font-size:14px;font-weight:650;text-decoration:none}.tools a:hover{text-decoration:underline}.bottom{color:#415c72;line-height:1.8;font-size:14px;margin:20px 4px;max-width:70em}#hm-one-review .hc button:disabled{cursor:not-allowed}.hc button,.hc select{cursor:pointer}.hc-table tr:hover td{background:#e6f6f1}@media(max-width:570px){body>.wrap{padding:12px 8px}.tools div{gap:10px}.tools{margin:0 5px 12px}.tools a{font-size:13px}}
-</style></head><body><div class="wrap"><nav class="tools"><b>G10　程毓庭　／　評選制度比較</b><a href="stage5_v1_3_2/simulator.html">完整參數與固定複驗</a></nav><div id="hm-one-review" lang="zh-Hant">
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衡量｜評選制度模擬器・第 10 組 v2.0</title>
 <style>
-#hm-one-review{container-type:inline-size}
-#hm-one-review .hc{
- --ink:light-dark(#153651,#e6f0f9);--quiet:light-dark(#526b80,#adc2d6);--line:light-dark(#dce5ee,#34516a);--thin:light-dark(#e7edf3,#2b4259);
- --paper:light-dark(#fff,#122438);--wash:light-dark(#f6f9fc,#162c42);--shade:light-dark(#eaf0f6,#233e54);--navy:light-dark(#163c5d,#234d71);--ice:light-dark(#d8eaf9,#e0efff);--snow:light-dark(#ffffff,#ffffff);
- --blue:light-dark(#255683,#99c7f6);--teal:light-dark(#006d63,#7de4d1);--darkteal:light-dark(#00695f,#126458);--mint:light-dark(#e6f6f1,#123f3e);--mintline:light-dark(#b1ddd4,#376d67);
- --amber:light-dark(#864715,#ffd291);--cream:light-dark(#fff4df,#413120);--dot:light-dark(#587895,#91b2ce);
- --px:clamp(18px,2.7cqw,30px);--pad:18px;--soft:12px;
- border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);overflow:hidden;font:14px/1.55 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:left;
-}
-#hm-one-review .hc *{box-sizing:border-box}
-#hm-one-review .hc :is(h1,h2,h3,p,figure,fieldset){padding:0;margin:0;color:inherit}
-#hm-one-review .hc :is(button,select){cursor:pointer;touch-action:manipulation;min-width:0;margin:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:normal;padding:0;box-shadow:none;border-radius:0}
-#hm-one-review .hc :is(button,select):disabled{opacity:.56;cursor:wait}
-#hm-one-review .hc :is(button,select,summary):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-#hm-one-review .hc [hidden]{display:none!important}
-#hm-one-review .hc .hc-sr{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
-#hm-one-review .hc svg{width:17px;height:17px;display:inline-block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#hm-one-review .hc-top,#hm-one-review .hc-brand,#hm-one-review .hc-nav,#hm-one-review .hc-line,#hm-one-review .hc-group,#hm-one-review .hc .hc-play,#hm-one-review .hc-leader{display:flex;align-items:center;gap:9px}
-#hm-one-review .hc-top{padding:0 20px;border-bottom:1px solid var(--line);gap:clamp(25px,6cqw,70px)}
-#hm-one-review .hc-brand{font-size:21px;font-weight:760;letter-spacing:1.5px;min-height:61px;white-space:nowrap}
-#hm-one-review .hc-brand .hc-mark{display:flex;gap:3px;align-items:flex-end;height:24px}
-#hm-one-review .hc-mark i{height:49%;width:6px;border-radius:2px 2px 0 0;background:var(--blue)}
-#hm-one-review .hc-mark i:nth-child(2){height:100%;background:var(--ink)}
-#hm-one-review .hc-mark i:nth-child(3){height:73%;background:var(--teal)}
-#hm-one-review .hc-brand small{font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--quiet);border-left:1px solid var(--line);padding-left:12px;margin-left:1px}
-#hm-one-review .hc-nav{align-self:stretch;gap:clamp(18px,3.4cqw,40px)}
-#hm-one-review .hc .hc-nav button{position:relative;color:var(--quiet);font-weight:550;letter-spacing:.025em;padding:0 2px}
-#hm-one-review .hc .hc-nav button[aria-pressed=true]{color:var(--teal);font-weight:720}
-#hm-one-review .hc-nav button[aria-pressed=true]::after{content:"";position:absolute;height:3px;bottom:-1px;left:0;right:0;border-radius:3px;background:var(--teal)}
-#hm-one-review .hc-main{display:grid;grid-template-columns:clamp(209px,25.5%,258px) minmax(0,1fr)}
-#hm-one-review .hc-side{padding:22px clamp(15px,2.15cqw,22px);background:var(--wash);border-right:1px solid var(--line)}
-#hm-one-review .hc .hc-side-title{font-size:16px;display:flex;align-items:center;gap:8px;font-weight:680;margin-bottom:17px}
-#hm-one-review .hc-side-title svg{color:var(--blue)}
-#hm-one-review .hc .hc-fold{display:none}
-#hm-one-review .hc-line{justify-content:space-between;flex-wrap:wrap}
-#hm-one-review .hc .hc-form{border:0;min-width:0}
-#hm-one-review .hc-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px 10px}
-#hm-one-review .hc-full{grid-column:1/-1}
-#hm-one-review .hc label,#hm-one-review .hc-lbl{font-size:13px;font-weight:560;color:var(--quiet);display:block}
-#hm-one-review .hc select{appearance:none;display:block;width:100%;font-weight:520;font-size:14px;line-height:1.35;padding:9px 23px 9px 10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
-#hm-one-review .hc-sel{display:block;position:relative;margin-top:5px}
-#hm-one-review .hc-sel:after,#hm-one-review .hc-chevron{content:"";height:7px;width:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);color:var(--quiet);pointer-events:none}
-#hm-one-review .hc-sel:after{position:absolute;right:11px;top:calc(50% - 5px)}
-#hm-one-review .hc [aria-expanded=true]>.hc-chevron{transform:rotate(225deg) translate(-1px,-1px)}
-#hm-one-review .hc .hc-how{display:inline-flex;font-size:13px;gap:5px;align-items:center;min-height:23px;font-weight:560;color:var(--quiet)}
-#hm-one-review .hc-how .hc-q{display:inline-flex;width:15px;height:15px;align-items:center;justify-content:center;font:600 11px/1 system-ui;border:1px solid currentColor;border-radius:50%;color:var(--blue)}
-#hm-one-review .hc-err{margin-top:17px}
-#hm-one-review .hc .hc-levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:7px 0 0;gap:4px}
-#hm-one-review .hc .hc-levels button{height:35px;font-weight:550;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
-#hm-one-review .hc .hc-levels button[aria-pressed=true]{background:var(--darkteal);border-color:var(--darkteal);color:var(--snow);font-weight:720}
-#hm-one-review .hc .hc-advanced{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 3px 13px 0;border-top:1px solid var(--line);font-weight:550;color:var(--blue);font-size:13px;margin:18px 0 0}
-#hm-one-review .hc-advbox{padding:2px 0 14px;font-size:12px;color:var(--quiet)}
-#hm-one-review .hc-advbox label{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:6px;margin-bottom:9px}
-#hm-one-review .hc-advbox .hc-sel{margin:0}
-#hm-one-review .hc-advbox select{font-size:13px;padding:7px 18px 7px 7px}
-#hm-one-review .hc-advbox .hc-sel:after{right:8px}
-#hm-one-review .hc .hc-play{margin-top:6px;width:100%;justify-content:center;font-weight:620;padding:11px;background:var(--darkteal);color:var(--snow);border-radius:9px}
-#hm-one-review .hc-play svg{width:15px;fill:currentColor}
-#hm-one-review .hc .hc-sub{font-size:12px;text-align:center;margin-top:10px;color:var(--quiet)}
-#hm-one-review .hc .hc-sub.waiting{color:var(--amber)}
-#hm-one-review .hc .hc-smallnote{border-radius:8px;padding:11px 13px;background:var(--wash);color:var(--quiet);font-size:13px;line-height:1.7;margin-top:8px}
-#hm-one-review .hc-side .hc-smallnote{padding:8px 10px;background:var(--shade);font-size:12px}
-#hm-one-review .hc-page{min-width:0;padding:20px var(--px) 0;container-type:inline-size}
-#hm-one-review .hc .hc-heading{font-size:18px;line-height:1.45;letter-spacing:.01em;font-weight:720}
-#hm-one-review .hc-group{background:var(--shade);padding:3px;border-radius:9px;gap:2px}
-#hm-one-review .hc .hc-group button{border-radius:7px;padding:7px 14px;line-height:1.4;font-size:13px;color:var(--quiet);font-weight:540}
-#hm-one-review .hc .hc-group button[aria-pressed=true]{background:var(--paper);color:var(--teal);font-weight:720;box-shadow:0 1px 3px light-dark(#142f511a,#0003)}
-#hm-one-review .hc .hc-leader{margin:15px 0 var(--pad);justify-content:space-between;border-radius:var(--soft);padding:18px 21px;background:var(--navy);color:var(--snow);gap:14px}
-#hm-one-review .hc-leader h2{font-size:20px;line-height:1.45;font-weight:680;letter-spacing:.012em;text-wrap:pretty}
-#hm-one-review .hc-leader p{color:var(--ice);margin-top:5px;font-size:13px;text-wrap:pretty;line-height:1.65}
-#hm-one-review .hc-leader .hc-big{text-align:right;font-size:27px;font-family:system-ui,sans-serif;line-height:1.18;font-weight:620;white-space:nowrap;letter-spacing:-.04em}
-#hm-one-review .hc-leader .hc-big span{font-size:.68em;padding-left:2px;font-weight:500}
-#hm-one-review .hc-leader .hc-big small{display:block;color:var(--ice);font-size:12px;font-weight:450;letter-spacing:.03em;margin-top:7px}
-#hm-one-review .hc .hc-notice{padding:8px 12px;color:var(--amber);font-size:13px;background:var(--cream);border-radius:8px;margin:10px 0}
-#hm-one-review .hc .hc-metabar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 15px;padding-bottom:5px}
-#hm-one-review .hc-metabar strong{font-size:15px;font-weight:660}
-#hm-one-review .hc-metabar span{font-size:12px;color:var(--quiet)}
-#hm-one-review .hc .hc-link{font-size:13px;display:inline-flex;align-items:center;gap:5px;min-height:28px;font-weight:590;color:var(--blue)}
-#hm-one-review .hc-link[aria-expanded=true]{text-decoration:underline;text-underline-offset:3px}
-#hm-one-review .hc .hc-guide{margin:5px 0 12px;background:var(--mint);font-size:13px;color:var(--ink);padding:12px 15px;border-radius:9px}
-#hm-one-review .hc-guide p+p{margin-top:7px}
-#hm-one-review .hc .hc-plot{--cols:86px minmax(0,1fr) 78px 100px;--gap:9px;margin:4px 0 0}
-#hm-one-review .hc-plotrow,#hm-one-review .hc-scale{display:grid;grid-template-columns:var(--cols);align-items:center;gap:var(--gap);position:relative}
-#hm-one-review .hc-plotrow{border-top:1px solid var(--thin);min-height:48px;padding:0 8px}
-#hm-one-review .hc-plotrow.hc-toprow{color:var(--quiet);font-size:12px;border:0;min-height:26px}
-#hm-one-review .hc-plotrow.hc-toprow .hc-interval{position:relative;display:flex;align-items:center;justify-content:center;gap:6px}
-#hm-one-review .hc-plotrow.hc-toprow .hc-interval i{display:inline-block;position:relative;width:22px;height:2px;background:var(--dot)}
-#hm-one-review .hc-plotrow.hc-toprow .hc-interval i:after{content:"";position:absolute;width:7px;height:7px;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--dot);border-radius:50%}
-#hm-one-review .hc-plotrow.hc-leading{background:var(--mint);color:var(--teal);border-radius:7px;border-top-color:transparent}
-#hm-one-review .hc-plotrow.hc-leading+.hc-plotrow{border-top-color:transparent}
-#hm-one-review .hc-plotrow.hc-leading .hc-val,#hm-one-review .hc-plotrow.hc-leading .hc-name{font-weight:720}
-#hm-one-review .hc-plotrow .hc-name{font-size:14px;font-weight:540}
-#hm-one-review .hc-plotrow .hc-val{font-size:15px;font-weight:640}
-#hm-one-review .hc-plotrow .hc-aux{color:var(--quiet);font-size:13px}
-#hm-one-review .hc-right{text-align:right;white-space:nowrap}
-#hm-one-review .hc-track{position:relative;height:100%;min-height:46px;color:var(--dot);margin-inline:24px}
-#hm-one-review .hc-grid{display:block;width:1px;background:var(--line);position:absolute;top:0;bottom:0;left:var(--x)}
-#hm-one-review .hc-leading .hc-track{color:var(--teal)}
-#hm-one-review .hc-leading .hc-grid{background:var(--mintline)}
-#hm-one-review .hc-whisk{position:absolute;top:calc(50% - 1.5px);left:var(--a);right:calc(100% - var(--b));height:3px;background:currentColor;border-radius:2px}
-#hm-one-review .hc-whisk:before,#hm-one-review .hc-whisk:after{position:absolute;height:11px;width:1.5px;top:-4px;content:"";background:currentColor}
-#hm-one-review .hc-whisk:before{left:0}
-#hm-one-review .hc-whisk:after{right:0}
-#hm-one-review .hc-whisk i{position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
-#hm-one-review .hc-scale{padding:0 8px;border-top:1px solid var(--thin)}
-#hm-one-review .hc-scale>div{grid-column:2;position:relative;height:29px;font:12px/1.3 system-ui;color:var(--quiet);margin-inline:24px}
-#hm-one-review .hc-scale span{position:absolute;top:5px;transform:translateX(-50%);left:var(--x);white-space:nowrap}
-#hm-one-review .hc-scale>div{margin-inline:0}
-#hm-one-review .hc-scale span:first-child{left:24px;transform:translateX(-50%)}
-#hm-one-review .hc-scale span:last-child{left:calc(100% - 24px);transform:translateX(-50%)}
-#hm-one-review .hc .hc-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;justify-content:space-between;padding:11px 13px;color:var(--quiet);font-size:13px;background:var(--wash);border-radius:8px;margin:3px 0 13px}
-#hm-one-review .hc .hc-bottom strong{font-weight:650;color:var(--ink)}
-#hm-one-review .hc .hc-bottom span{display:block;font-size:12px;color:var(--quiet)}
-#hm-one-review .hc .hc-bottom .hc-pos{font-weight:650;color:var(--teal);white-space:nowrap;font-size:14px}
-#hm-one-review .hc .hc-bottom .hc-null{color:var(--amber)}
-#hm-one-review .hc .hc-bottom .hc-lower{text-align:right}
-#hm-one-review .hc .hc-meta{display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;justify-content:space-between;color:var(--quiet);font-size:12px;border-top:1px solid var(--thin);margin-top:12px;padding:12px 0}
-#hm-one-review .hc .hc-meta button{gap:9px;min-height:28px}
-#hm-one-review .hc .hc-readout{padding-bottom:16px;margin:0;font-size:13px}
-#hm-one-review .hc .hc-readout p{line-height:1.7;font-size:13px;color:var(--quiet);margin-top:9px}
-#hm-one-review .hc .hc-readout h3{font-weight:650;font-size:14px;margin:5px 0 7px}
-#hm-one-review .hc .hc-table{width:100%;font-size:13px;text-align:right;border-collapse:collapse;border-spacing:0;border:none;font-variant-numeric:tabular-nums}
-#hm-one-review .hc-table :is(th,td){padding:9px 7px;border:0;border-bottom:1px solid var(--thin);text-align:right;font-weight:450;vertical-align:middle}
-#hm-one-review .hc-table thead th{font-size:12px;color:var(--quiet);background:var(--wash)}
-#hm-one-review .hc .hc-table :is(th,td):first-child{text-align:left}
-#hm-one-review .hc .hc-table .hc-hit{font-weight:680;color:var(--teal);background:var(--mint)}
-#hm-one-review .hc-table strong{font-weight:650}
-#hm-one-review .hc .hc-tolerance{display:flex;align-items:center;gap:8px}
-#hm-one-review .hc-tolerance .hc-sel{margin:0}
-#hm-one-review .hc .hc-tolerance select{min-width:75px}
-#hm-one-review .hc .hc-wait{padding:48px 0 60px;color:var(--quiet);text-align:center}
-#hm-one-review .hc .hc-wait progress{display:block;margin:12px auto 0;width:70%;height:8px;accent-color:var(--teal)}
-#hm-one-review .hc .hc-bars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:4px 0 9px}
-#hm-one-review .hc-bars .hc-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-weight:500;font-size:12px;color:var(--quiet);height:144px}
-#hm-one-review .hc-bars .hc-col b{width:77%;background:var(--dot);border-radius:4px 4px 0 0;display:block}
-#hm-one-review .hc-bars .hc-ok b{background:var(--teal)}
-#hm-one-review .hc-bars .hc-ok{font-weight:680;color:var(--teal)}
-#hm-one-review .hc-bars .hc-col.hc-active{background:var(--mint);border-radius:6px}
-#hm-one-review .hc .hc-strong{font-weight:680;color:var(--teal)}
-#hm-one-review .hc .hc-depthbox{margin:14px 0 8px}
-@media(hover:hover){
- #hm-one-review .hc .hc-nav button:hover,#hm-one-review .hc .hc-link:hover,#hm-one-review .hc .hc-how:hover{color:var(--teal)}
- #hm-one-review .hc .hc-play:hover{filter:brightness(1.1)}
- #hm-one-review .hc .hc-levels button:hover,#hm-one-review .hc select:hover{border-color:var(--teal)}
-}
-@container(max-width:830px){
- #hm-one-review .hc-top{min-height:55px;gap:36px}
- #hm-one-review .hc-nav{gap:21px}
- #hm-one-review .hc-brand{font-size:19px;min-height:54px}
- #hm-one-review .hc-brand small{font-size:12px}
-}
-@container(max-width:654px){
- #hm-one-review .hc-main{display:block}
- #hm-one-review .hc-side{padding:11px 16px 12px;border-right:none;border-bottom:1px solid var(--line)}
- #hm-one-review .hc .hc-side-title{display:none}
- #hm-one-review .hc .hc-fold{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:9px;font-weight:540;width:100%;min-height:30px;padding:1px 3px 4px 0;color:var(--quiet)}
- #hm-one-review .hc-fold strong{color:var(--blue);font-size:13px;display:flex;align-items:center;gap:8px;font-weight:650}
- #hm-one-review .hc-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,30%);align-items:end;column-gap:16px}
- #hm-one-review .hc .hc-fold,#hm-one-review .hc-fields,#hm-one-review .hc .hc-advanced,#hm-one-review .hc-advbox,#hm-one-review .hc .hc-sub{grid-column:1/-1}
- #hm-one-review .hc-fields{padding:8px 0 12px}
- #hm-one-review .hc-form:not(.show-fields) :is(.hc-fields,.hc-advanced,.hc-advbox){display:none}
- #hm-one-review .hc .hc-advanced{grid-row:3;margin-top:0}
- #hm-one-review .hc-advbox{grid-row:4}
- #hm-one-review .hc .hc-play{grid-column:2;grid-row:5;padding:8px;min-height:36px;font-size:13px;gap:4px}
- #hm-one-review .hc-err{grid-column:1;grid-row:5;margin:0}
- #hm-one-review .hc .hc-sub:not(.waiting){display:none}
- #hm-one-review .hc .hc-levels{margin-top:4px}
- #hm-one-review .hc-top{padding:0 15px;gap:16px;justify-content:space-between}
- #hm-one-review .hc-brand small{display:none}
- #hm-one-review .hc .hc-nav{gap:14px}
- #hm-one-review .hc .hc-nav button{font-size:13px}
- #hm-one-review .hc-page{padding:15px 16px 0}
- #hm-one-review .hc .hc-advbox label{grid-template-columns:1fr minmax(100px,40%)}
-}
-@container(max-width:547px){
- #hm-one-review .hc .hc-plot{--cols:69px minmax(0,1fr) 64px 78px;--gap:5px}
- #hm-one-review .hc .hc-plotrow{min-height:44px;padding:0 4px}
- #hm-one-review .hc .hc-plotrow.hc-toprow{min-height:27px}
- #hm-one-review .hc .hc-scale{padding:0 4px}
- #hm-one-review .hc .hc-plotrow .hc-interval i{display:none}
- #hm-one-review .hc .hc-plotrow .hc-val{font-size:14px}
- #hm-one-review .hc .hc-plotrow .hc-name{font-size:13px}
- #hm-one-review .hc .hc-leader{padding:15px 16px;gap:11px}
- #hm-one-review .hc-leader .hc-big{font-size:23px}
- #hm-one-review .hc-leader h2{font-size:18px}
- #hm-one-review .hc .hc-group button{padding:7px 11px}
- #hm-one-review .hc .hc-table :is(th,td){padding:9px 4px}
- #hm-one-review .hc .hc-bottom .hc-lower{text-align:left}
- #hm-one-review .hc .hc-bars{gap:3px}
-}
-@container(max-width:411px){
- #hm-one-review .hc-top{display:block;padding:0 14px}
- #hm-one-review .hc-brand small{display:block}
- #hm-one-review .hc-brand{min-height:46px}
- #hm-one-review .hc .hc-nav{justify-content:space-between;gap:6px}
- #hm-one-review .hc .hc-nav button{min-height:38px;padding:0 6px}
- #hm-one-review .hc .hc-side{padding:9px 12px 12px}
- #hm-one-review .hc .hc-form{column-gap:10px;grid-template-columns:minmax(0,1fr) 96px}
- #hm-one-review .hc .hc-play{padding:7px 5px}
- #hm-one-review .hc .hc-page{padding:14px 12px 0}
- #hm-one-review .hc .hc-heading{font-size:16px}
- #hm-one-review .hc .hc-group button{padding:6px 8px;font-size:12px}
- #hm-one-review .hc .hc-leader{padding:14px;margin:12px 0 13px}
- #hm-one-review .hc .hc-leader .hc-big{display:none}
- #hm-one-review .hc .hc-plot{--cols:59px minmax(0,1fr) 57px;--gap:3px}
- #hm-one-review .hc .hc-plotrow .hc-aux,#hm-one-review .hc .hc-plotrow .hc-secondary{display:none}
- #hm-one-review .hc .hc-plotrow .hc-val{font-size:13px}
- #hm-one-review .hc .hc-plotrow .hc-name{font-size:12px}
- #hm-one-review .hc .hc-plotrow .hc-interval{font-size:11px}
- #hm-one-review .hc .hc-scale span{font-size:11px}
- #hm-one-review .hc .hc-track{margin-inline:21px}
- #hm-one-review .hc .hc-scale span:first-child{left:21px}
- #hm-one-review .hc .hc-scale span:last-child{left:calc(100% - 21px)}
- #hm-one-review .hc .hc-meta{padding:9px 0}
- #hm-one-review .hc .hc-table{font-size:12px}
- #hm-one-review .hc .hc-table :is(th,td){padding:9px 3px}
- #hm-one-review .hc .hc-table .hc-slim{display:none}
- #hm-one-review .hc .hc-metabar{gap:3px}
- #hm-one-review .hc .hc-depthbox .hc-table th{font-size:11px}
- #hm-one-review .hc .hc-bottom .hc-lower{width:100%}
- #hm-one-review .hc .hc-bars .hc-col{font-size:11px}
- #hm-one-review .hc .hc-plotrow.hc-toprow{font-size:11px}
- #hm-one-review .hc .hc-advbox select{min-width:90px}
-}
-@media(pointer:coarse){
- #hm-one-review .hc :is(select,button),#hm-one-review .hc .hc-nav button,#hm-one-review .hc .hc-group button,#hm-one-review .hc .hc-levels button,#hm-one-review .hc .hc-link,#hm-one-review .hc .hc-fold,#hm-one-review .hc .hc-how,#hm-one-review .hc .hc-play{min-height:44px}
- #hm-one-review .hc .hc-advbox select,#hm-one-review .hc select{font-size:16px}
- @container(max-width:374px){
-  #hm-one-review .hc .hc-err{grid-column:1/-1}
-  #hm-one-review .hc .hc-play{grid-column:1/-1;grid-row:7}
-  #hm-one-review .hc .hc-sub{grid-row:8}
- }
-}
-</style>
-<section class="hc" aria-label="衡量，評選制度模擬器">
-<header class="hc-top">
- <div class="hc-brand"><span class="hc-mark" aria-hidden="true"><i></i><i></i><i></i></span>衡量<small>評選制度模擬器</small></div>
- <nav class="hc-nav" aria-label="分析項目">
-  <button type="button" aria-pressed="true" data-view="main">模擬分析</button>
-  <button type="button" aria-pressed="false" data-view="scan">敏感度分析</button>
-  <button type="button" aria-pressed="false" data-view="depth">排序深度</button>
- </nav>
-</header>
-<div class="hc-main">
- <aside class="hc-side" aria-label="情境設定">
-  <h2 class="hc-side-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m6 0h7M3 18h10m6 0h2"/><circle cx="11" cy="6" r="3"/><circle cx="16" cy="18" r="3"/></svg>情境設定</h2>
-  <fieldset class="hc-form" id="hc-form" aria-label="模擬參數">
-   <button type="button" id="hc-mobile" class="hc-fold" aria-expanded="false" aria-controls="hc-fields hc-advanced"><strong>情境設定 <i class="hc-chevron"></i></strong><span id="hc-mini"></span></button>
-   <div id="hc-fields" class="hc-fields">
-    <label class="hc-full">評選方式<span class="hc-sel"><select id="hc-kind"><option value="external">獨立評審</option><option value="peer">團隊互評</option></select></span></label>
-    <label><span id="hc-numname">作品數</span><span class="hc-sel"><select id="hc-n"><option value="6">6 件</option><option value="9">9 件</option><option value="12" selected>12 件</option><option value="15">15 件</option></select></span></label>
-    <label id="hc-judgesbox">評審數<span class="hc-sel"><select id="hc-judges"><option value="4">4 人</option><option value="6">6 人</option><option value="8" selected>8 人</option><option value="10">10 人</option><option value="12">12 人</option></select></span></label>
-    <div id="hc-peer" hidden><span class="hc-lbl">每組代表</span><div style="margin-top:12px">1 人</div></div>
-    <div class="hc-full hc-lbl" id="hc-peerhelp" hidden>每組交一件作品，代表只評其他組。</div>
-   </div>
-   <div class="hc-err">
-    <button type="button" class="hc-how" id="hc-errorbtn" aria-label="排序額外誤差，單位為分，查看解釋" aria-expanded="false" aria-controls="hc-errorhelp">排序額外誤差（分）<span class="hc-q" aria-hidden="true">?</span></button>
-    <div id="hc-alllevels" class="hc-lbl" hidden>0 至 4 分，逐一比較</div>
-    <div class="hc-levels" id="hc-levels" role="group" aria-label="排序額外誤差，單位為分">
-     <button type="button" data-rank="0" aria-pressed="false">0</button>
-     <button type="button" data-rank="1" aria-pressed="false">1</button>
-     <button type="button" data-rank="2" aria-pressed="true">2</button>
-     <button type="button" data-rank="3" aria-pressed="false">3</button>
-     <button type="button" data-rank="4" aria-pressed="false">4</button>
-    </div>
-   </div>
-   <p class="hc-smallnote hc-full" id="hc-errorhelp" hidden>模擬記憶或疲勞讓評審排錯順序的情況。分數代表額外誤差的標準差，數字越大，排序越容易受干擾。設為 0 仍有原本的判斷誤差。</p>
-   <button type="button" id="hc-advanced" class="hc-advanced" aria-controls="hc-advbox" aria-expanded="false">進階參數<i class="hc-chevron"></i></button>
-   <div id="hc-advbox" class="hc-advbox" hidden>
-    <label>作品差異<span class="hc-sel"><select id="hc-sd"><option value="2">2 分</option><option value="5" selected>5 分</option><option value="8">8 分</option></select></span></label>
-    <label>評審寬嚴<span class="hc-sel"><select id="hc-bias"><option value="2">2 分</option><option value="4" selected>4 分</option><option value="8">8 分</option></select></span></label>
-    <label>判斷誤差<span class="hc-sel"><select id="hc-noise"><option value="2">2 分</option><option value="4" selected>4 分</option><option value="8">8 分</option></select></span></label>
-    <label>模擬輪數<span class="hc-sel"><select id="hc-reps"><option value="1000">1,000</option><option value="5000" selected>5,000</option><option value="10000">10,000</option></select></span></label>
-    <div>三種差異皆以標準差表示。判斷誤差以單一面向為單位。</div>
-   </div>
-   <button type="button" id="hc-run" class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z"/></svg><span id="hc-runtext">執行模擬</span></button>
-   <div class="hc-sub" id="hc-status" role="status"></div>
-  </fieldset>
- </aside>
- <main class="hc-page">
-  <div class="hc-line">
-   <h1 class="hc-heading" id="hc-title">評分方式比較</h1>
-   <div class="hc-group" id="hc-goals" role="group" aria-label="決策依據">
-    <button type="button" data-goal="acc" aria-pressed="true">準確優先</button>
-    <button type="button" data-goal="move" aria-pressed="false">穩定優先</button>
-   </div>
-   <label hidden id="hc-limitbox" class="hc-tolerance">容許多錯<span class="hc-sel"><select id="hc-limit" aria-label="平均容許多排錯幾對作品"><option value="0">0 對</option><option value="0.5">0.5 對</option><option value="1">1 對</option><option value="2" selected>2 對</option><option value="3">3 對</option><option value="5">5 對</option></select></span></label>
-  </div>
-  <div id="hc-notice" hidden class="hc-notice" role="alert"></div>
-  <div id="hc-busy" class="hc-wait" hidden><span id="hc-busymsg"></span><progress aria-label="模擬計算進度" id="hc-progress" value="0" max="1"></progress></div>
-  <div id="hc-results">
-   <section class="hc-leader" aria-label="分析結論"><div><h2 id="hc-verdict"></h2><p id="hc-meaning"></p></div><div class="hc-big" id="hc-score"></div></section>
-   <div class="hc-metabar"><strong id="hc-metric"></strong><button type="button" class="hc-link" id="hc-how" aria-expanded="false" aria-controls="hc-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5.9-1.5 2.3M12 17v.2"/></svg><span id="hc-howlabel">如何解讀？</span></button></div>
-   <section class="hc-guide" id="hc-guide" hidden></section>
-   <div id="hc-chart"></div>
-   <section class="hc-bottom" id="hc-contrast" aria-label="決策依據"></section>
-   <footer class="hc-meta"><span id="hc-config"></span><button type="button" class="hc-link" id="hc-export">下載結果 CSV</button><button type="button" class="hc-link" id="hc-explain" aria-controls="hc-stats" aria-expanded="false"><span id="hc-expandtext">統計明細</span><i class="hc-chevron"></i></button></footer>
-   <section id="hc-stats" class="hc-readout" aria-label="統計明細與模型設定" hidden></section>
-  </div>
-  <div class="hc-sr" id="hc-live" aria-live="polite" aria-atomic="true"></div>
- </main>
-</div>
-</section>
-<script>
-(()=>{
-
-// Source version 1.0. Same engine in Node and the local Web Worker. No network or storage.
+*{box-sizing:border-box}html{--ink:#17364c;--mut:#465f71;--teal:#006f68;--line:#d8e3e7;--wash:#e6f4f0;--paper:#f4f7f8;--copper:#944318;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft JhengHei",sans-serif;font-size:16px;font-variant-numeric:tabular-nums}
+body,p,h1,h2,h3{margin:0}body{line-height:1.65}button,select{font:inherit;color:inherit;cursor:pointer}header{background:#fff;border-bottom:1px solid var(--line)}
+nav,.top,main,footer{width:min(1140px,94%);margin:auto}.top{display:flex;align-items:center;gap:13px;padding:19px 0 12px}.logo{width:34px;height:32px;display:flex;align-items:flex-end;gap:4px}.logo b{display:block;width:7px;background:var(--teal);border-radius:2px}.logo b:nth-child(1){height:17px}.logo b:nth-child(2){height:30px}.logo b:nth-child(3){height:23px}
+h1{font-size:23px;letter-spacing:.08em}h1 small{font-weight:500;letter-spacing:0;font-size:16px;color:var(--mut);padding-left:12px;margin-left:6px;border-left:1px solid var(--line)}.stamp{margin-left:auto;font-size:14px;font-weight:700;color:#8c4317}
+nav,.choices{display:flex;align-items:center;gap:22px}nav button{padding:10px 2px 13px;border:0;background:white;border-bottom:3px solid transparent;font-weight:600}nav [aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal)}:focus-visible{outline:3px solid #2b73c6;outline-offset:3px}.context{font-size:14px;color:var(--mut);padding:19px 0 15px;display:flex;flex-wrap:wrap;gap:4px 16px}.context b{color:var(--ink)}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}aside,article{border:1px solid var(--line);border-radius:13px;background:white;overflow:hidden}aside{padding:22px}h2{font-size:19px}aside p,.muted,footer{color:var(--mut);font-size:14px}.field{margin:19px 0 0}.field>span,.field>label,.field>div:first-child{display:block;font-size:14px;font-weight:700;margin-bottom:6px}.field select{max-width:100%;width:100%;padding:9px 8px;border-radius:6px;background:white;border:1px solid #a8bcc4}aside p{margin-top:12px}
+.choices{gap:4px}.choices button{background:#f4f7f8;font-size:15px;border:1px solid transparent;border-radius:7px;padding:8px 3px;flex:1}.choices button[aria-pressed=true]{border:1px solid var(--teal);background:var(--wash);font-weight:700;color:#00574e}
+.hero{background:#153851;color:white;padding:22px 25px 23px;display:flex;align-items:center;gap:19px;justify-content:space-between}.hero p{color:#e1edf4;font-size:15px}.hero small{font-size:14px;color:#bce6e2}.hero h2{font-size:25px;margin:3px 0}.num{text-align:right;flex-shrink:0}.num strong{display:block;line-height:1.25;font-size:31px;font-weight:650;letter-spacing:-.02em}.num span{color:#e2edf1;font-size:14px}
+.body{padding:21px 25px 18px}h3{font-size:17px}table{width:100%;border-collapse:collapse;margin:12px 0 10px;text-align:right;font-size:15px;line-height:1.4}td,th{border-bottom:1px solid var(--line);padding:12px 7px}th:first-child,td:first-child{text-align:left}th{font-size:14px;color:var(--mut);font-weight:500}.sel{background:var(--wash);color:#005750;font-weight:700}.u{font-weight:600;color:var(--teal)}.warn{color:var(--copper)}.why{padding:13px 0 11px;font-size:15px}.cap{font-size:14px;line-height:1.55;color:var(--mut)}details{border-top:1px solid var(--line);margin-top:12px}summary{cursor:pointer;color:var(--teal);font-weight:650;padding:14px 0 0}details p{font-size:14px;color:var(--mut);padding-top:10px}footer{padding:18px 0 30px} .bar{display:inline-block;vertical-align:middle;width:100%;height:8px;background:#e1e9ed;border-radius:2px}.bar i{display:block;height:100%;background:#607f92}.sel .bar i{background:var(--teal)}.viz{width:25%}.axis{display:flex;justify-content:space-between;font-size:12px}.smalltable{font-size:14px}.smalltable td,.smalltable th{padding:8px 5px}
+@media(max-width:850px){.layout{grid-template-columns:240px 1fr;gap:14px}.hero{padding:16px 17px}.hero h2{font-size:21px}.hero .num strong{font-size:24px}.body{padding:16px}.viz{display:none}aside{padding:15px}td,th{padding:10px 4px;font-size:14px}}
+@media(max-width:700px){.layout{display:block}aside{margin-bottom:14px}.context{padding:12px 1px;line-height:1.45;gap:4px 9px}.top{gap:5px;padding:12px 0 2px}.stamp{font-size:12px}h1{font-size:20px}h1 small{font-size:13px;letter-spacing:0;margin-left:4px;padding-left:7px}.logo{transform:scale(.78)}nav{gap:0;justify-content:space-between}nav button{font-size:14px;padding:12px 0 7px}aside .field{margin:12px 0 0}aside h2{font-size:17px}aside p{margin-top:8px}.hero{align-items:start;gap:9px}.hero h2{font-size:20px}.hero p{font-size:14px}.body{padding:14px}.hero .num strong{font-size:23px}.hero .num span{font-size:12px}td,th,.smalltable th,.smalltable td{font-size:13px;padding:10px 3px}.hide-small{display:none}td:first-child{white-space:normal}footer{font-size:13px}}
+@media(max-width:380px){.hero{display:block}.num{text-align:left;display:flex;align-items:center;gap:7px;margin-top:10px}h1 small{display:none}nav button{font-size:13px}table{font-size:12px}.smalltable td,.smalltable th{padding:8px 1px;font-size:12px}}
+</style><style>
+html{--teal:#00685f;--ink:#15334a;--mut:#475f70;--paper:#f4f7f8}
+header .top{padding-top:15px;padding-bottom:8px}.context{padding:14px 0}.context .period{margin-left:auto}
+.stamp{color:#486277;font-weight:500}
+#help-open{margin-left:5px;border:1px solid #b9cbd2;border-radius:6px;background:#fff;padding:5px 12px;color:var(--teal);font-weight:600;font-size:14px}
+.layout{gap:19px;grid-template-columns:267px minmax(0,1fr)}.hero{padding:18px 24px}.hero h2{font-size:23px;line-height:1.35;margin:0 0 5px}.hero small:empty{display:none}.hero p{font-size:14px}.hero .num strong{font-size:29px}
+aside,article{border-radius:9px}article{min-width:0}aside{padding:18px}aside h2{font-size:17px}aside .field{margin-top:14px}aside .descr{margin:15px 0 0;line-height:1.65}aside hr{border:0;border-top:1px solid var(--line);margin:17px 0 12px}
+.tip{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#175f70;border:0;border-radius:50%;padding:0;vertical-align:middle;width:24px;height:24px;line-height:1;position:relative;top:-1px}
+.tip:after{content:'?';display:inline-flex;justify-content:center;align-items:center;height:16px;width:16px;font-family:Arial;font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:50%}
+.tip:hover,.tip:focus-visible{background:var(--wash)}.hero .tip{color:white}.hero .tip:hover,.hero .tip:focus-visible{background:#31556f}.term{white-space:nowrap}
+.chart{min-width:0;margin:0;padding:3px 0 0}svg{display:block;max-width:100%;font-family:"Segoe UI","Microsoft JhengHei",sans-serif}.body{padding:17px 22px 14px}.body h3{font-size:16px;line-height:1.45}.note{font-size:14px;color:var(--mut);margin:7px 0 3px}.guide{border-left:3px solid #39887f;background:#f2f8f7;color:#163944;font-size:14px;padding:8px 11px;margin:9px 0 2px}
+.mini{display:flex;justify-content:space-between;gap:5px 12px;align-items:baseline;flex-wrap:wrap}.mini .legend{font-size:13px;color:var(--mut)}
+.bigtable td,.bigtable th{padding:8px 6px;font-size:14px}.bigtable table{margin:4px 0 9px}.body summary{font-size:14px;padding:11px 0 1px}.body details{margin-top:11px}.body details .row{margin-top:10px}.smalltable th,.smalltable td{font-size:13px}
+dialog{border:0;border-radius:12px;max-width:min(470px,94%);max-height:84vh;padding:22px 24px;color:var(--ink);box-shadow:0 15px 60px #102e442b}
+dialog::backdrop{background:#0e2a4177}dialog .row{display:flex;align-items:center;justify-content:space-between;gap:20px}dialog button{border:1px solid var(--line);color:var(--ink);background:white;padding:5px 10px;border-radius:5px}dialog h2{font-size:19px}dialog p{margin:15px 0 5px;line-height:1.8}dialog .row button{min-width:61px;font-size:14px}dialog .cue{background:var(--wash);color:#084f4b;font-size:15px;padding:10px 12px;border-radius:5px;margin-top:13px}dialog dl{margin:0}dialog dt{color:var(--teal);font-weight:bold;margin:17px 0 2px}dialog dd{margin:0 0 14px;font-size:14px}
+footer{padding-top:13px;font-size:13px}.field .lbl{font-weight:600;font-size:14px;display:flex;align-items:center}.choicehelp{font-size:13px;margin-top:5px}b.em{color:#00675f}#quick{font-size:13px}td,th{font-variant-numeric:tabular-nums}.quiet{font-size:13px;color:var(--mut)}.tabular{overflow-x:auto}
+@media(max-width:940px){.layout{grid-template-columns:224px minmax(0,1fr);gap:11px}.body{padding:14px 16px}.hero{padding:16px}.hero h2{font-size:20px}.hero .num strong{font-size:24px}aside{padding:15px}.bigtable th,.bigtable td{padding:8px 4px;font-size:13px}.smalltable th,.smalltable td{padding:8px 3px}}
+@media(max-width:760px){.layout{display:block}h1{font-size:19px}.context .period,.stamp,.hide-sm{display:none}#help-open{margin-left:auto;padding:5px 10px}.top{gap:6px}h1 small{font-size:13px}.body{padding:14px 12px}.context{padding:11px 0;gap:1px 12px;font-size:13px}aside h2{font-size:16px}aside .field{margin-top:8px}aside .descr{margin-top:9px}aside hr{margin:10px 0}nav{gap:0;justify-content:space-between}nav button{font-size:14px;padding:9px 0 8px}.bigtable .tip{width:20px}.bigtable td,.bigtable th{font-size:13px;padding:8px 3px}.hero .num strong{font-size:23px}.hero p{font-size:14px}.hero h2{font-size:19px}.aside-metric .field{margin-top:3px}.smalltable{word-break:normal}.smalltable th,.smalltable td{padding:9px 2px;font-size:12px}.body h3{font-size:15px}}
+@media(max-width:430px){.hero{display:block}.hero .num{display:flex;text-align:left;align-items:center;gap:8px;margin-top:5px}.hero .num span{font-size:14px}.body .tip{width:21px}.body .tip:after{width:15px;height:15px}.bigtable th:first-child,.bigtable td:first-child{width:25%}.mini{display:block}.mini .legend{margin-top:2px}dialog{padding:18px}.context span{font-size:12px}h1 small{padding-left:7px;margin-left:5px}.top .logo{width:29px}.bigtable th,.bigtable td{font-size:12px}aside .choices button{min-height:43px}}
+@media(max-width:370px){nav button{font-size:13px}nav{letter-spacing:-.08em}.bigtable .tip{width:18px}.bigtable td,.bigtable th{padding-left:1px;padding-right:1px}h1 small{display:none}.tip{width:20px}}
+</style><style>
+.context{align-items:center;gap:8px 15px}.context .period{display:flex;align-items:center;gap:6px;margin-left:auto}.act{padding:7px 13px;background:var(--teal);color:white;border:1px solid var(--teal);border-radius:6px;font-size:14px;font-weight:600}.act:hover{background:#074c46}.mild{background:white;color:var(--teal);border-color:#aac7c9}.mild:hover{background:#e2f4f2}.act:disabled{opacity:.6}
+#custom{width:min(690px,96%);max-width:96%;max-height:92dvh}#custom h2{font-size:21px}#custom p,#custom label{font-size:14px}#custom .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:12px 0}#custom label{display:block;color:#1b4054;font-weight:550}
+#custom input,#custom select{display:block;background:white;color:var(--ink);font:inherit;width:100%;height:41px;padding:7px 9px;border:1px solid #93b0bf;border-radius:6px;margin-top:4px}#custom summary{font-weight:600;color:var(--teal);cursor:pointer}#custom details{border-top:1px solid #dae4e8;padding:12px 0;margin-top:12px}#custom .runrow{display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:8px 0}#notice{color:#8c3913;font-weight:bold;flex:1}#custom progress{width:100%;accent-color:var(--teal)}
+#custom .muted{color:var(--mut);margin:9px 0;font-size:13px}#custom [hidden]{display:none}#custom .wide{grid-column:span 2}.info-btn{border:0;background:none;color:var(--teal);font-size:14px;padding:4px}
+#ctrl .descr{font-size:14px}#ctrl .asideText{font-size:14px;margin:12px 0}#ctrl select{width:100%}.sidehelp{line-height:1.75}
+@media(max-width:760px){.context .period{display:flex!important;width:100%;margin:1px 0 6px}.context{column-gap:10px}#custom .grid{grid-template-columns:1fr 1fr}#custom{padding:16px}.smalltable th,.smalltable td{font-size:12px!important;padding:6px 2px!important}}
+@media(max-width:430px){#custom .grid{gap:9px}#custom label{font-size:13px}#custom .runrow{flex-wrap:wrap}#custom .runrow #notice{flex-basis:100%}.context .act{font-size:13px;padding:7px 10px}}
+</style></head>
+<body>
+<header><div class="top"><div class="logo" aria-hidden="true"><b></b><b></b><b></b></div><h1>衡量<small>評選制度模擬器</small></h1><span class="stamp">合成資料　/　v2.0</span><button id="help-open" data-info="all">名詞說明</button></div>
+<nav id="pages" aria-label="分析問題"><button data-tab="compare">評選方式比較</button><button data-tab="enough">評分級數與排序深度</button><button data-tab="stress">敏感度分析</button></nav></header>
+<main><div class="context" id="summary"></div>
+<div class="layout"><aside id="ctrl" aria-label="評選條件"></aside><article id="res" aria-live="polite" aria-label="試算結果"></article></div></main><dialog id="help" aria-labelledby="help-title"><div class="row"><h2 id="help-title">名詞說明</h2><form method="dialog"><button autofocus>關閉</button></form></div><div id="help-text"></div></dialog>
+<dialog id="custom" aria-labelledby="customtitle"><form id="params" novalidate><div class="row"><h2 id="customtitle">自訂模擬</h2><button type="button" id="cancel" class="act mild">關閉</button></div><p class="muted">兩批評審獨立判斷，每輪的三種評法共用作品和觀察。分數型參數均使用 20–100 分量尺。</p>
+<div class="grid" id="mainfields"></div><details id="more"><summary>選票、作品分布與亂數設定</summary><div class="grid" id="morefields"></div><p class="muted">品質和觀察的範圍為 20–100。超界真值重抽，超界觀察截斷。面向相關係數為重抽前目標，誤差相關係數描述同一評審對同一件作品的四項判斷。</p></details>
+<p id="cost" class="muted"></p><progress id="bar" max="1" value="0" hidden></progress>
+<div class="runrow"><span role="alert" id="notice"></span><button type="button" class="act mild" id="reset">還原正式基準</button><button type="submit" class="act" id="run">重新模擬</button></div></form></dialog>
+<footer id="foot"></footer>
+<script type="application/json" id="src">{"config":{"kind":"peer","n":16,"judges":40,"sizes":[1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4],"weight":"group","mu":70,"sd":5,"rho":0.5,"shape":"normal","noise":4,"bias":4,"halo":0,"rankNoise":0,"rankInput":"raw","h":10,"a":5,"cols":4,"pair":"AB","reps":10000,"seed":17012027},"engine":"Python PCG64 + R","grid":{"2_0":{"acc":[95.0847083333333,96.1697291666667,97.3624583333333],"move":[0.7145625,0.7197,0.51050625],"tie":[0.134583333333333,0.302875,0.033],"aw":2,"mw":2,"tests":[[2,1,0,1.19272916666667,1.14946135680314,1.2359969765302,0.0128965168784582],[2,1,1,-0.20919375,-0.218586164104082,-0.199801335895918,0.00279952757962136],[2,0,0,2.27775,2.22147173960335,2.33402826039665,0.0167744458844771],[2,0,1,-0.20405625,-0.214150746711571,-0.193961753288429,0.0030087921628324],[0,1,0,-1.08502083333333,-1.1440044282118,-1.02603723845487,0.0175808049749106],[0,1,1,-0.0051375,-0.0160633964792695,0.00578839647926949,0.0032566013579521]]},"2_1":{"acc":[95.0847083333333,96.1697291666667,97.0803958333333],"move":[0.7145625,0.7197,0.56390625],"tie":[0.134583333333333,0.302875,0.034875],"aw":2,"mw":2,"tests":[[2,1,0,0.910666666666667,0.866087221201943,0.95524611213139,0.0132874664255355],[2,1,1,-0.15579375,-0.165516399393877,-0.146071100606123,0.00289795837614496],[2,0,0,1.9956875,1.93833984075917,2.05303515924083,0.0170931937084892],[2,0,1,-0.15065625,-0.160986421629048,-0.140326078370952,0.00307903804679694],[0,1,0,-1.08502083333333,-1.1440044282118,-1.02603723845487,0.0175808049749106],[0,1,1,-0.0051375,-0.0160633964792695,0.00578839647926949,0.0032566013579521]]},"2_2":{"acc":[95.0847083333333,96.1697291666667,96.34925],"move":[0.7145625,0.7197,0.69085625],"tie":[0.134583333333333,0.302875,0.0361666666666667],"aw":2,"mw":2,"tests":[[2,1,0,0.179520833333333,0.13101575399169,0.228025912674976,0.0144575511539288],[2,1,1,-0.02884375,-0.0392032364708354,-0.0184842635291646,0.00308777570541878],[2,0,0,1.26454166666667,1.20474871987955,1.32433461345378,0.0178220425273416],[2,0,1,-0.02370625,-0.0346078886328693,-0.0128046113671307,0.00324937100063747],[0,1,0,-1.08502083333333,-1.1440044282118,-1.02603723845487,0.0175808049749106],[0,1,1,-0.0051375,-0.0160633964792695,0.00578839647926949,0.0032566013579521]]},"2_3":{"acc":[95.0847083333333,96.1697291666667,95.4003125],"move":[0.7145625,0.7197,0.85543125],"tie":[0.134583333333333,0.302875,0.0397916666666667],"aw":1,"mw":"unclear","tests":[[2,1,0,-0.769416666666667,-0.823656681732984,-0.715176651600349,0.0161669211359874],[2,1,1,0.13573125,0.124429323576655,0.147033176423345,0.00336868182922793],[2,0,0,0.315604166666667,0.251744650750247,0.379463682583086,0.0190341347866661],[2,0,1,0.14086875,0.12907506451564,0.15266243548436,0.00351525682460017],[0,1,0,-1.08502083333333,-1.1440044282118,-1.02603723845487,0.0175808049749106],[0,1,1,-0.0051375,-0.0160633964792695,0.00578839647926949,0.0032566013579521]]},"2_4":{"acc":[95.0847083333333,96.1697291666667,94.352875],"move":[0.7145625,0.7197,1.02949375],"tie":[0.134583333333333,0.302875,0.04],"aw":1,"mw":"unclear","tests":[[2,1,0,-1.81685416666667,-1.87810958796741,-1.75559874536592,0.0182579515162377],[2,1,1,0.30979375,0.29744903456147,0.32213846543853,0.00367949825782493],[2,0,0,-0.731833333333333,-0.801104808027549,-0.662561858639118,0.0206472374129258],[2,0,1,0.31493125,0.302179029563746,0.327683470436254,0.00380096026613515],[0,1,0,-1.08502083333333,-1.1440044282118,-1.02603723845487,0.0175808049749106],[0,1,1,-0.0051375,-0.0160633964792695,0.00578839647926949,0.0032566013579521]]},"2_5":{"acc":[95.0847083333333,96.1697291666667,93.2456666666667],"move":[0.7145625,0.7197,1.21018125],"tie":[0.134583333333333,0.302875,0.0465],"aw":1,"mw":"unclear","tests":[[2,1,0,-2.9240625,-2.99308058167639,-2.85504441832361,0.0205717104255043],[2,1,1,0.49048125,0.476981699480205,0.503980800519795,0.00402371143072059],[2,0,0,-1.83904166666667,-1.9148194334927,-1.76326389984063,0.0225865199085918],[2,0,1,0.49561875,0.481791083366202,0.509446416633798,0.00412151058015019],[0,1,0,-1.08502083333333,-1.1440044282118,-1.02603723845487,0.0175808049749106],[0,1,1,-0.0051375,-0.0160633964792695,0.00578839647926949,0.0032566013579521]]},"2_6":{"acc":[95.0847083333333,96.1697291666667,92.1499166666667],"move":[0.7145625,0.7197,1.3827125],"tie":[0.134583333333333,0.302875,0.0546666666666667],"aw":1,"mw":"unclear","tests":[[2,1,0,-4.0198125,-4.09683775149876,-3.94278724850124,0.0229583484616939],[2,1,1,0.6630125,0.64833551599244,0.67768948400756,0.00437466034392242],[2,0,0,-2.93479166666667,-3.01723833298444,-2.85234500034889,0.0245742695803973],[2,0,1,0.66815,0.653156412553887,0.683143587446113,0.00446902799511506],[0,1,0,-1.08502083333333,-1.1440044282118,-1.02603723845487,0.0175808049749106],[0,1,1,-0.0051375,-0.0160633964792695,0.00578839647926949,0.0032566013579521]]},"4_0":{"acc":[95.5415416666667,96.0407291666667,97.3622916666667],"move":[0.76840625,0.74381875,0.51051875],"tie":[0.14225,0.283375,0.033],"aw":2,"mw":2,"tests":[[2,1,0,1.3215625,1.27729028283475,1.36583471716525,0.0131958931528835],[2,1,1,-0.2333,-0.24289926741942,-0.22370073258058,0.00286118282126705],[2,0,0,1.82075,1.77075669181498,1.87074330818502,0.01490113654589],[2,0,1,-0.2578875,-0.26806562519602,-0.24770937480398,0.00303371868822456],[0,1,0,-0.4991875,-0.55156919750568,-0.446805802494319,0.0156130261303959],[0,1,1,0.0245875,0.0136916703555953,0.0354833296444047,0.00324763955830155]]},"4_1":{"acc":[95.5415416666667,96.0407291666667,97.0804583333333],"move":[0.76840625,0.74381875,0.5638875],"tie":[0.14225,0.283375,0.0348333333333333],"aw":2,"mw":2,"tests":[[2,1,0,1.03972916666667,0.994455006774047,1.08500332655929,0.0134945348298142],[2,1,1,-0.17993125,-0.189831489279839,-0.170031010720161,0.00295089128328719],[2,0,0,1.53891666666667,1.48786748048953,1.5899658528438,0.0152158543092764],[2,0,1,-0.20451875,-0.214937711637816,-0.194099788362184,0.00310550302966371],[0,1,0,-0.4991875,-0.55156919750568,-0.446805802494319,0.0156130261303959],[0,1,1,0.0245875,0.0136916703555953,0.0354833296444047,0.00324763955830155]]},"4_2":{"acc":[95.5415416666667,96.0407291666667,96.3493333333333],"move":[0.76840625,0.74381875,0.6908],"tie":[0.14225,0.283375,0.0360833333333333],"aw":2,"mw":2,"tests":[[2,1,0,0.308604166666667,0.259823128222637,0.357385205110696,0.0145398042476934],[2,1,1,-0.05301875,-0.0635658878747691,-0.0424716121252309,0.00314370757499413],[2,0,0,0.807791666666667,0.75387360757414,0.861709725759193,0.0160709580941045],[2,0,1,-0.07760625,-0.0885097136194928,-0.0667027863805072,0.00324991496093653],[0,1,0,-0.4991875,-0.55156919750568,-0.446805802494319,0.0156130261303959],[0,1,1,0.0245875,0.0136916703555953,0.0354833296444047,0.00324763955830155]]},"4_3":{"acc":[95.5415416666667,96.0407291666667,95.4005],"move":[0.76840625,0.74381875,0.85543125],"tie":[0.14225,0.283375,0.03975],"aw":1,"mw":1,"tests":[[2,1,0,-0.640229166666667,-0.694319480340569,-0.586138852992764,0.0161223007463699],[2,1,1,0.1116125,0.100249556021312,0.122975443978688,0.00338686888179292],[2,0,0,-0.141041666666667,-0.199620914301946,-0.0824624190313878,0.0174602841751999],[2,0,1,0.087025,0.0752157790727561,0.0988342209272439,0.00351988735944807],[0,1,0,-0.4991875,-0.55156919750568,-0.446805802494319,0.0156130261303959],[0,1,1,0.0245875,0.0136916703555953,0.0354833296444047,0.00324763955830155]]},"4_4":{"acc":[95.5415416666667,96.0407291666667,94.3526041666667],"move":[0.76840625,0.74381875,1.02956875],"tie":[0.14225,0.283375,0.0399583333333333],"aw":1,"mw":1,"tests":[[2,1,0,-1.688125,-1.74899506578321,-1.62725493421679,0.0181430914400796],[2,1,1,0.28575,0.273292984948761,0.298207015051239,0.00371297057489674],[2,0,0,-1.1889375,-1.25342893096626,-1.12444606903374,0.0192224850436279],[2,0,1,0.2611625,0.248433625924628,0.273891374075372,0.00379400158858433],[0,1,0,-0.4991875,-0.55156919750568,-0.446805802494319,0.0156130261303959],[0,1,1,0.0245875,0.0136916703555953,0.0354833296444047,0.00324763955830155]]},"4_5":{"acc":[95.5415416666667,96.0407291666667,93.2453125],"move":[0.76840625,0.74381875,1.21030625],"tie":[0.14225,0.283375,0.0464583333333333],"aw":1,"mw":1,"tests":[[2,1,0,-2.79541666666667,-2.86331113952819,-2.72752219380514,0.0202368046354646],[2,1,1,0.4664875,0.452949277030327,0.480025722969673,0.00403523824255055],[2,0,0,-2.29622916666667,-2.36761784038865,-2.22484049294468,0.021278295307531],[2,0,1,0.4419,0.428113982480113,0.455686017519887,0.00410909653603249],[0,1,0,-0.4991875,-0.55156919750568,-0.446805802494319,0.0156130261303959],[0,1,1,0.0245875,0.0136916703555953,0.0354833296444047,0.00324763955830155]]},"4_6":{"acc":[95.5415416666667,96.0407291666667,92.1494791666667],"move":[0.76840625,0.74381875,1.38283125],"tie":[0.14225,0.283375,0.054375],"aw":1,"mw":1,"tests":[[2,1,0,-3.89125,-3.96686637265687,-3.81563362734313,0.0225384143392733],[2,1,1,0.6390125,0.624379528062168,0.653645471937832,0.00436154199099687],[2,0,0,-3.3920625,-3.47064887204247,-3.31347612795753,0.0234236601450174],[2,0,1,0.614425,0.599482497573356,0.629367502426644,0.00445380146024098],[0,1,0,-0.4991875,-0.55156919750568,-0.446805802494319,0.0156130261303959],[0,1,1,0.0245875,0.0136916703555953,0.0354833296444047,0.00324763955830155]]},"8_0":{"acc":[95.3026666666667,95.4973125,97.3605416666667],"move":[0.87034375,0.83400625,0.5109375],"tie":[0.15025,0.282208333333333,0.0328333333333333],"aw":2,"mw":2,"tests":[[2,1,0,1.86322916666667,1.81382369144984,1.91263464188349,0.0147259255097875],[2,1,1,-0.32306875,-0.333480946612303,-0.312656553387697,0.00310348662841795],[2,0,0,2.057875,2.00632735820718,2.10942264179282,0.0153644252972961],[2,0,1,-0.35940625,-0.370159043444822,-0.348653456555178,0.00320500581353923],[0,1,0,-0.194645833333333,-0.245741512298745,-0.143550154367921,0.0152297120716789],[0,1,1,0.0363375,0.0254127041490427,0.0472622958509573,0.00325627330179096]]},"8_1":{"acc":[95.3026666666667,95.4973125,97.078875],"move":[0.87034375,0.83400625,0.56411875],"tie":[0.15025,0.282208333333333,0.0363333333333333],"aw":2,"mw":2,"tests":[[2,1,0,1.5815625,1.5315967421085,1.6315282578915,0.0148929248331528],[2,1,1,-0.2698875,-0.280517542334726,-0.259257457665274,0.00316841829574706],[2,0,0,1.77620833333333,1.72399408554077,1.8284225811259,0.0155631156297646],[2,0,1,-0.306225,-0.317170655222192,-0.295279344777808,0.00326249070068517],[0,1,0,-0.194645833333333,-0.245741512298745,-0.143550154367921,0.0152297120716789],[0,1,1,0.0363375,0.0254127041490427,0.0472622958509573,0.00325627330179096]]},"8_2":{"acc":[95.3026666666667,95.4973125,96.3450833333333],"move":[0.87034375,0.83400625,0.69165],"tie":[0.15025,0.282208333333333,0.0369166666666667],"aw":2,"mw":2,"tests":[[2,1,0,0.847770833333333,0.795035374882131,0.900506291784536,0.0157184690455619],[2,1,1,-0.14235625,-0.153361694383325,-0.131350805616675,0.00328031161485046],[2,0,0,1.04241666666667,0.987880506902693,1.09695282643064,0.0162551908012151],[2,0,1,-0.17869375,-0.190025989268656,-0.167361510731345,0.00337771695539707],[0,1,0,-0.194645833333333,-0.245741512298745,-0.143550154367921,0.0152297120716789],[0,1,1,0.0363375,0.0254127041490427,0.0472622958509573,0.00325627330179096]]},"8_3":{"acc":[95.3026666666667,95.4973125,95.392875],"move":[0.87034375,0.83400625,0.85630625],"tie":[0.15025,0.282208333333333,0.0385],"aw":1,"mw":1,"tests":[[2,1,0,-0.1044375,-0.16157830280105,-0.0472966971989502,0.0170315375355646],[2,1,1,0.0223,0.0104764012758641,0.0341235987241359,0.00352417284329571],[2,0,0,0.0902083333333333,0.031690488697817,0.14872617796885,0.0174419822360603],[2,0,1,-0.0140375,-0.0260945229664341,-0.00198047703356589,0.00359374788511398],[0,1,0,-0.194645833333333,-0.245741512298745,-0.143550154367921,0.0152297120716789],[0,1,1,0.0363375,0.0254127041490427,0.0472622958509573,0.00325627330179096]]},"8_4":{"acc":[95.3026666666667,95.4973125,94.3442291666667],"move":[0.87034375,0.83400625,1.030425],"tie":[0.15025,0.282208333333333,0.0414583333333333],"aw":1,"mw":1,"tests":[[2,1,0,-1.15308333333333,-1.21661285320518,-1.08955381346148,0.0189357753002018],[2,1,1,0.19641875,0.183678474844355,0.209159025155645,0.00379739982447022],[2,0,0,-0.9584375,-1.02276458883006,-0.894110411169936,0.0191735007955246],[2,0,1,0.16008125,0.147143337229016,0.173019162770984,0.00385630821040605],[0,1,0,-0.194645833333333,-0.245741512298745,-0.143550154367921,0.0152297120716789],[0,1,1,0.0363375,0.0254127041490427,0.0472622958509573,0.00325627330179096]]},"8_5":{"acc":[95.3026666666667,95.4973125,93.2351666666667],"move":[0.87034375,0.83400625,1.21185625],"tie":[0.15025,0.282208333333333,0.0465833333333333],"aw":1,"mw":1,"tests":[[2,1,0,-2.26214583333333,-2.33201838564432,-2.19227328102235,0.0208263961837151],[2,1,1,0.37785,0.364042679506499,0.391657320493501,0.0041154461562152],[2,0,0,-2.0675,-2.13813326402899,-1.99686673597101,0.0210531359133625],[2,0,1,0.3415125,0.327574237627357,0.355450762372643,0.00415447503610956],[0,1,0,-0.194645833333333,-0.245741512298745,-0.143550154367921,0.0152297120716789],[0,1,1,0.0363375,0.0254127041490427,0.0472622958509573,0.00325627330179096]]},"8_6":{"acc":[95.3026666666667,95.4973125,92.1370625],"move":[0.87034375,0.83400625,1.3851125],"tie":[0.15025,0.282208333333333,0.055125],"aw":1,"mw":1,"tests":[[2,1,0,-3.36025,-3.43727483644835,-3.28322516355164,0.0229582247506817],[2,1,1,0.55110625,0.536270587066536,0.565941912933465,0.00442195660071553],[2,0,0,-3.16560416666667,-3.24328993232556,-3.08791840100778,0.0231552230444719],[2,0,1,0.51476875,0.499820114364266,0.529717385635734,0.00445562954062656],[0,1,0,-0.194645833333333,-0.245741512298745,-0.143550154367921,0.0152297120716789],[0,1,1,0.0363375,0.0254127041490427,0.0472622958509573,0.00325627330179096]]}},"levels":{"within":{"H2":[80.7037083333333,1.6240125,31.8141666666667,19.92445,0.0714969083285428,20.1527334525974,25.1126781522403],"H3":[80.5832708333333,1.6339625,32.0434583333333,20.068975,0.0715095359466878,20.2972987714914,7.6137673848856],"H4":[84.5788541666667,1.696925,23.203125,15.274275,0.0612142766534419,15.4697268978427,3.0340377422456],"H5":[94.8306041666667,0.9498,0.866958333333333,2.972175,0.0179507778377428,3.02949028309977,1.891708943672],"H6":[94.3947291666667,1.01389375,1.00520833333333,3.495225,0.0215518512700607,3.56403819951888,1.1213766503434],"H7":[95.1796666666667,0.887325,0.486083333333333,2.5533,0.0181269831950045,2.6111778915854,0.9171846040499],"H8":[95.5773125,0.8237125,0.373208333333333,2.076125,0.0165015409438892,2.12881299487858,0.8332306214608],"H9":[95.8079791666667,0.7814,0.324375,1.799325,0.0157294571114073,1.84954779789183,0.7925954797576],"H10":[96.0407291666667,0.74381875,0.283375,1.520025,0.0146084946434968,1.56666866155728,0.7670474267634],"H11":[96.2126041666667,0.7129625,0.248125,1.313775,0.0137726311383972,1.35774982158496,0.7468644191205],"H12":[96.3673333333333,0.68790625,0.230583333333333,1.1281,0.0133732727274345,1.17079970467418,0.7346321920004],"H13":[96.4942708333333,0.66540625,0.209875,0.975775,0.0126284554766714,1.01609656752765,0.7228691365487],"H14":[96.5912291666667,0.64675625,0.192625,0.859425,0.0120323613521815,0.897843290477031,0.7144347063959],"H15":[96.6927291666667,0.62951875,0.178625,0.737625,0.0115153624039641,0.774392557492243,0.708428324844],"H16":[96.7477291666667,0.61806875,0.169708333333333,0.671625,0.0112555110763776,0.707562874648464,0.7031425349569],"H17":[96.8172708333333,0.60908125,0.151708333333333,0.588175,0.0107762936480025,0.622582774793074,0.6988491280642],"H18":[96.864875,0.60054375,0.145916666666667,0.53105,0.0103879440067835,0.564217807933177,0.6941789253615],"H19":[96.9154791666667,0.5897625,0.137375,0.470325,0.0102650183388852,0.503100316893541,0.6911844938527],"H20":[96.9475625,0.5842625,0.134375,0.431825,0.0098432987860066,0.463253802788112,0.6889511475924],"B2":[86.7651458333333,1.50325,12.646375,12.650725,0.0486812803769931,12.8061601232959,23.5049282990914],"B3":[86.7665833333333,1.4981375,12.735,12.649,0.0486686810387482,12.8043948946972,6.8112686216453],"B4":[90.4452708333333,1.39364375,4.30470833333333,8.234575,0.0364662832068007,8.35100869242751,2.4433155047375],"B5":[95.0441458333333,0.8463625,0.273541666666667,2.715925,0.018514826337747,2.77504124123941,1.3690675932366],"B6":[95.2202291666667,0.85225,0.274625,2.504625,0.0184482728138566,2.56352874158633,0.8859611643128],"B7":[95.8463958333333,0.77256875,0.208041666666667,1.753225,0.01575216328008,1.80352029672711,0.7877702051702],"B8":[96.171375,0.7159375,0.178666666666667,1.36325,0.0141831787694438,1.40853566470898,0.750718859874],"B9":[96.3874166666667,0.6815375,0.15825,1.104,0.0132390871038276,1.14627126156857,0.7302276622868],"B10":[96.5575833333333,0.65418125,0.134333333333333,0.8998,0.0120662465344673,0.938326482937166,0.7173575131288],"B11":[96.6885,0.63086875,0.12975,0.7427,0.0114817944660413,0.779360377965957,0.7071371470826],"B12":[96.7925208333333,0.61234375,0.117041666666667,0.617875,0.0109811534918105,0.652936874579153,0.7005222973175],"B13":[96.8726458333333,0.59905,0.106875,0.521725,0.0102996497860884,0.554610892113097,0.6942960735684],"B14":[96.9305,0.58718125,0.0955,0.4523,0.0098466195514836,0.483739405705442,0.6902782762398],"B15":[96.9785416666667,0.58170625,0.09075,0.39465,0.0094939007349517,0.424963204991084,0.686066195093],"B16":[97.0218541666667,0.57096875,0.0864583333333333,0.342675,0.00923358193449509,0.372157029546809,0.684189372126],"B17":[97.0593958333333,0.56494375,0.079375,0.297625,0.00888301478849795,0.325987698930614,0.6820088653682],"B18":[97.0742708333333,0.5617875,0.075375,0.279775,0.00854666744935996,0.307063770929454,0.679500350736],"B19":[97.1053333333333,0.5561375,0.0688333333333333,0.2425,0.00835636630873663,0.269181155825105,0.677710832148],"B20":[97.1157916666667,0.55421875,0.0700833333333333,0.22995,0.00809614751041821,0.255800299679019,0.6766301010834],"A2":[90.6333125,1.1955,1.75779166666667,8.008925,0.0357040458117317,8.12292493426491,20.7601626765921],"A3":[90.7404375,1.20016875,1.57020833333333,7.880375,0.0350491790978483,7.99228400141297,5.4467875209458],"A4":[93.036875,1.010025,0.3275,5.12465,0.027755261180582,5.21327015153062,1.5842713122118],"A5":[95.5415416666667,0.76840625,0.14225,2.11905,0.0168457290613604,2.17283695780769,0.9223947879787],"A6":[96.0594166666667,0.721475,0.127833333333333,1.4976,0.0150951055054618,1.5457973680075,0.7561302510464],"A7":[96.4794583333333,0.6639375,0.103083333333333,0.99355,0.0129246390425202,1.03481725606992,0.7239273796699],"A8":[96.6760416666667,0.634975,0.085,0.75765,0.0116910357018349,0.794978467158195,0.7081159214964],"A9":[96.8197291666667,0.60945,0.0752916666666667,0.585225,0.0108387519019387,0.619832198602929,0.6986109693046],"A10":[96.9128541666667,0.59005625,0.066875,0.473475,0.0101295620951907,0.505817816807742,0.6916077696911],"A11":[96.9826458333333,0.57695,0.061125,0.389725,0.0093953922098536,0.419723675779327,0.6860421784744],"A12":[97.0466875,0.56938125,0.0565416666666667,0.312875,0.00898920903224541,0.341576767978149,0.6830444241146],"A13":[97.0849791666667,0.5604125,0.0527083333333333,0.266925,0.00873002581740611,0.294799218360661,0.6792722124297],"A14":[97.10875,0.55755,0.0474166666666667,0.2384,0.00837301049387095,0.265134299270562,0.6775172994893],"A15":[97.1425208333333,0.5497875,0.045125,0.197875,0.00787917391454571,0.223032521728948,0.6754236999135],"A16":[97.1564791666667,0.54859375,0.0427083333333333,0.181125,0.00774716078880055,0.205861015221355,0.674305749635],"A17":[97.1788125,0.54269375,0.037125,0.154325,0.00737771627993722,0.1778814108161,0.6725551841209],"A18":[97.1995,0.53995625,0.03575,0.1295,0.00716296766784418,0.152370737047049,0.6721485073431],"A19":[97.19575,0.5396,0.0339166666666667,0.134,0.00699021003286957,0.156319136840879,0.671204926267],"A20":[97.2284583333333,0.53691875,0.03325,0.0947500000000001,0.00675772228128998,0.116326823531703,0.6704722825087],"R1":[71.9202916666667,0.93589375,53.172,30.5304,0.0690880228367403,30.7509920892946,null],"R2":[80.4346875,0.96989375,34.6680416666667,20.313125,0.0573016404323395,20.4960841883509,null],"R3":[85.7217708333333,0.93364375,23.1712916666667,13.968625,0.04671735959048,14.1177894938623,null],"R4":[89.3360208333333,0.886875,15.410875,9.631525,0.0371057903352717,9.75000058344995,null],"R5":[91.8687708333333,0.82313125,10.060625,6.592225,0.02890499316382,6.68451614644258,null],"R6":[93.6444166666667,0.7626875,6.461,4.46145,0.022763775141568,4.53413276775814,null],"R7":[94.941,0.7060125,3.93591666666667,2.90555,0.0175400238025351,2.9615537809451,null],"R8":[95.8368958333333,0.655225,2.30204166666667,1.830475,0.0135091636376098,1.8736085926125,null],"R9":[96.4509791666667,0.60820625,1.23629166666667,1.093575,0.0105797537805237,1.12735523997276,null],"R10":[96.861375,0.57446875,0.614666666666667,0.6011,0.00802445126982638,0.626721379775723,null],"R11":[97.1184791666667,0.5465875,0.240791666666667,0.292575,0.00602343258545418,0.311807299958714,null],"R12":[97.2642083333333,0.52714375,0.09625,0.1177,0.00437339498083192,0.131663872412619,null],"R13":[97.3391041666667,0.515525,0.0345416666666667,0.027825,0.00264861349631185,0.0362817941141699,null],"R14":[97.3622916666667,0.51051875,0.033,0.0,0.0,0.0,null],"R15":[97.3622916666667,0.51051875,0.033,0.0,0.0,0.0,null]},"all_R15":{"H2":[80.7037083333333,1.6240125,31.8141666666667,19.9903,0.0716414952481042,20.2190451061426,25.1126781522403],"H3":[80.5832708333333,1.6339625,32.0434583333333,20.134825,0.0716183252763498,20.3634961264241,7.6137673848856],"H4":[84.5788541666667,1.696925,23.203125,15.340125,0.0614400896149956,15.5362978991239,3.0340377422456],"H5":[94.8306041666667,0.9498,0.866958333333333,3.038025,0.0188702581752837,3.0982761043955,1.891708943672],"H6":[94.3947291666667,1.01389375,1.00520833333333,3.561075,0.0223572436599843,3.63245974785245,1.1213766503434],"H7":[95.1796666666667,0.887325,0.486083333333333,2.61915,0.0189992809079055,2.67981306283615,0.9171846040499],"H8":[95.5773125,0.8237125,0.373208333333333,2.141975,0.0177663375295085,2.198701381127,0.8332306214608],"H9":[95.8079791666667,0.7814,0.324375,1.865175,0.0167936312196753,1.91879561389925,0.7925954797576],"H10":[96.0407291666667,0.74381875,0.283375,1.585875,0.0158350717834602,1.636435016417,0.7670474267634],"H11":[96.2126041666667,0.7129625,0.248125,1.379625,0.0152235356123719,1.42823243424544,0.7468644191205],"H12":[96.3673333333333,0.68790625,0.230583333333333,1.19395,0.0147966291354949,1.24119435873972,0.7346321920004],"H13":[96.4942708333333,0.66540625,0.209875,1.041625,0.0141810162209768,1.08690375987852,0.7228691365487],"H14":[96.5912291666667,0.64675625,0.192625,0.925275,0.013736715843815,0.969135147151618,0.7144347063959],"H15":[96.6927291666667,0.62951875,0.178625,0.803475,0.0134890831035248,0.846544477201669,0.708428324844],"H16":[96.7477291666667,0.61806875,0.169708333333333,0.737475,0.0131141006325649,0.779347190561793,0.7031425349569],"H17":[96.8172708333333,0.60908125,0.151708333333333,0.654025,0.012857285324519,0.695077201466164,0.6988491280642],"H18":[96.864875,0.60054375,0.145916666666667,0.5969,0.0126928976189441,0.637427325721597,0.6941789253615],"H19":[96.9154791666667,0.5897625,0.137375,0.536175,0.0124066576664686,0.57578838627792,0.6911844938527],"H20":[96.9475625,0.5842625,0.134375,0.497675,0.0123406468061386,0.537077619302713,0.6889511475924],"B2":[86.7651458333333,1.50325,12.646375,12.716575,0.0487378465846253,12.8721907343108,23.5049282990914],"B3":[86.7665833333333,1.4981375,12.735,12.71485,0.0488309573323051,12.8707630288855,6.8112686216453],"B4":[90.4452708333333,1.39364375,4.30470833333333,8.300425,0.0367884043634276,8.41788719745673,2.4433155047375],"B5":[95.0441458333333,0.8463625,0.273541666666667,2.781775,0.0193539625793855,2.84357053077681,1.3690675932366],"B6":[95.2202291666667,0.85225,0.274625,2.570475,0.019319938624135,2.63216189522659,0.8859611643128],"B7":[95.8463958333333,0.77256875,0.208041666666667,1.819075,0.0166973087487009,1.87238806456949,0.7877702051702],"B8":[96.171375,0.7159375,0.178666666666667,1.4291,0.0155935606874598,1.4788888923485,0.750718859874],"B9":[96.3874166666667,0.6815375,0.15825,1.16985,0.0145816703522273,1.21640801391226,0.7302276622868],"B10":[96.5575833333333,0.65418125,0.134333333333333,0.96565,0.0139056227614745,1.01004945235001,0.7173575131288],"B11":[96.6885,0.63086875,0.12975,0.80855,0.0133510304752658,0.851178687084224,0.7071371470826],"B12":[96.7925208333333,0.61234375,0.117041666666667,0.683725,0.0130216490419561,0.725302000618679,0.7005222973175],"B13":[96.8726458333333,0.59905,0.106875,0.587575,0.0127303237606828,0.628221824159407,0.6942960735684],"B14":[96.9305,0.58718125,0.0955,0.51815,0.0121837248846651,0.557051581161908,0.6902782762398],"B15":[96.9785416666667,0.58170625,0.09075,0.4605,0.0121005110320483,0.499135886518274,0.686066195093],"B16":[97.0218541666667,0.57096875,0.0864583333333333,0.408525,0.0118489091102181,0.446357543314515,0.684189372126],"B17":[97.0593958333333,0.56494375,0.079375,0.363475,0.0117892691089869,0.401117117942114,0.6820088653682],"B18":[97.0742708333333,0.5617875,0.075375,0.345625,0.0116000395270535,0.382662924232103,0.679500350736],"B19":[97.1053333333333,0.5561375,0.0688333333333333,0.30835,0.0114020295727488,0.344755695551534,0.677710832148],"B20":[97.1157916666667,0.55421875,0.0700833333333333,0.2958,0.0112984734168008,0.331875049690473,0.6766301010834],"A2":[90.6333125,1.1955,1.75779166666667,8.074775,0.0360060569703398,8.1897392298075,20.7601626765921],"A3":[90.7404375,1.20016875,1.57020833333333,7.946225,0.0353780173320741,8.05918395349076,5.4467875209458],"A4":[93.036875,1.010025,0.3275,5.1905,0.0281864404021199,5.28049686954098,1.5842713122118],"A5":[95.5415416666667,0.76840625,0.14225,2.1849,0.017881363855068,2.24199365024887,0.9223947879787],"A6":[96.0594166666667,0.721475,0.127833333333333,1.56345,0.0162623447305613,1.6153742620305,0.7561302510464],"A7":[96.4794583333333,0.6639375,0.103083333333333,1.0594,0.0144795331308702,1.10563189858678,0.7239273796699],"A8":[96.6760416666667,0.634975,0.085,0.8235,0.0136200523340609,0.866987650642029,0.7081159214964],"A9":[96.8197291666667,0.60945,0.0752916666666667,0.651075,0.0127631128312185,0.691826516829402,0.6986109693046],"A10":[96.9128541666667,0.59005625,0.066875,0.539325,0.0125823511711285,0.579499360462403,0.6916077696911],"A11":[96.9826458333333,0.57695,0.061125,0.455575,0.0120702251831147,0.494114186418633,0.6860421784744],"A12":[97.0466875,0.56938125,0.0565416666666667,0.378725,0.0117795368409084,0.416336043650784,0.6830444241146],"A13":[97.0849791666667,0.5604125,0.0527083333333333,0.332775,0.0117072802554051,0.370155334614587,0.6792722124297],"A14":[97.10875,0.55755,0.0474166666666667,0.30425,0.0114237688176626,0.340725107082771,0.6775172994893],"A15":[97.1425208333333,0.5497875,0.045125,0.263725,0.011422229824816,0.300195193211546,0.6754236999135],"A16":[97.1564791666667,0.54859375,0.0427083333333333,0.246975,0.0113093987544661,0.283084933349939,0.674305749635],"A17":[97.1788125,0.54269375,0.037125,0.220175,0.0111559565916262,0.25579500577788,0.6725551841209],"A18":[97.1995,0.53995625,0.03575,0.19535,0.0110836533907935,0.230739147902962,0.6721485073431],"A19":[97.19575,0.5396,0.0339166666666667,0.19985,0.0109545309312993,0.234826871043021,0.671204926267],"A20":[97.2284583333333,0.53691875,0.03325,0.1606,0.0110947881202096,0.196024700132202,0.6704722825087],"R1":[71.9202916666667,0.93589375,53.172,30.5304,0.0690880228367403,30.7509920892946,null],"R2":[80.4346875,0.96989375,34.6680416666667,20.313125,0.0573016404323395,20.4960841883509,null],"R3":[85.7217708333333,0.93364375,23.1712916666667,13.968625,0.04671735959048,14.1177894938623,null],"R4":[89.3360208333333,0.886875,15.410875,9.631525,0.0371057903352717,9.75000058344995,null],"R5":[91.8687708333333,0.82313125,10.060625,6.592225,0.02890499316382,6.68451614644258,null],"R6":[93.6444166666667,0.7626875,6.461,4.46145,0.022763775141568,4.53413276775814,null],"R7":[94.941,0.7060125,3.93591666666667,2.90555,0.0175400238025351,2.9615537809451,null],"R8":[95.8368958333333,0.655225,2.30204166666667,1.830475,0.0135091636376098,1.8736085926125,null],"R9":[96.4509791666667,0.60820625,1.23629166666667,1.093575,0.0105797537805237,1.12735523997276,null],"R10":[96.861375,0.57446875,0.614666666666667,0.6011,0.00802445126982638,0.626721379775723,null],"R11":[97.1184791666667,0.5465875,0.240791666666667,0.292575,0.00602343258545418,0.311807299958714,null],"R12":[97.2642083333333,0.52714375,0.09625,0.1177,0.00437339498083192,0.131663872412619,null],"R13":[97.3391041666667,0.515525,0.0345416666666667,0.027825,0.00264861349631185,0.0362817941141699,null],"R14":[97.3622916666667,0.51051875,0.033,0.0,0.0,0.0,null],"R15":[97.3622916666667,0.51051875,0.033,0.0,0.0,0.0,null]}},"interact":[[0.7109375,0.669711408074124,0.752163591925876,0.0172207350826441],[0.872125,0.841108947195063,0.903141052804937,0.012955854016516],[0.1611875,0.112045067857802,0.210329932142198,0.0205275049296254]],"refs":{"raw":[97.3074166666667,0.5197625,0.0,0.6643109560989]}}</script>
+<script type="text/plain" id="worker">// Source version 2.0. Same engine in Node and the local Web Worker. No network or storage.
 'use strict';
 const Lab=(()=>{
 const defaults={kind:'external',n:12,judges:8,sizes:[],weight:'person',shape:'normal',mu:70,sd:5,rho:.5,bias:4,noise:4,halo:0,a:5,h:10,rankInput:'raw',rankNoise:0,reps:5000,seed:314159265};
 const fields={sd:'作品標準差',mu:'平均品質',rho:'面向相關',noise:'單項誤差',bias:'寬嚴差異',halo:'誤差相關',rankNoise:'排序額外誤差',a:'分項級數',h:'整體級數',judges:'評審人數'};
-const limits={n:[3,40,1,'作品數'],judges:[1,200,1],mu:[45,85],sd:[.5,12],rho:[0,.95],bias:[0,20],noise:[0,20],halo:[0,1],rankNoise:[0,20],a:[2,100,1],h:[2,100,1],reps:[100,20000,1,'模擬輪數'],seed:[0,4294967295,1,'種子']};
+const limits={n:[3,40,1,'作品數'],judges:[1,200,1],mu:[45,85],sd:[.5,12],rho:[0,.95],bias:[0,20],noise:[0,20],halo:[0,1],rankNoise:[0,6,1],a:[2,20,1],h:[2,20,1],reps:[100,10000,1,'模擬輪數'],seed:[0,4294967295,1,'種子']};
 const keys=['acc','move','tie'], contrasts=[[2,1],[2,0],[0,1]];
 function validate(x){
  if(!x||typeof x!=='object')throw Error('設定格式無效。');
@@ -421,34 +167,6 @@ function ballot(raw,k){
  const s=Array.from({length:m+2},()=>new Float64Array(m));
  give(raw.map((_,i)=>i),raw,m,1,s);return Array.from(s[k+1])
 }
-function panel(c,Q,people,norm,diag){
- const m=ballotSize(c),n=c.n,raw=new Float64Array(n),den=new Float64Array(n);
- const scores=Array.from({length:m+2},()=>new Float64Array(n));
- const common=Math.sqrt(c.halo)*c.noise,ind=Math.sqrt(1-c.halo)*c.noise;
- for(const voter of people){
-  const bias=norm()*c.bias,w=voter.w;
-  for(let j=0;j<m;j++){
-   const i=voter.items[j],halo=norm()*common;
-   let total=0,qa=0;
-   for(let f=0;f<4;f++){
-    const y=Q[4*i+f]+bias+halo+ind*norm(),x=Math.max(20,Math.min(100,y));
-    if(x!==y)diag.clip++;
-    total+=x;qa+=grade(x,c.a)
-   }
-   const avg=total/4,h=grade(avg,c.h),additional=norm()*c.rankNoise;
-   den[i]+=w;scores[0][i]+=w*qa;scores[1][i]+=w*h;
-   raw[i]=c.rankInput==='grade'?h:avg+additional
-  }
-  give(voter.items.slice(),raw,m,w,scores)
- }
- for(let i=0;i<n;i++){
-  scores[0][i]=round(20+80*scores[0][i]/(4*(c.a-1)*den[i]));
-  scores[1][i]=round(20+80*scores[1][i]/((c.h-1)*den[i]));
-  for(let k=2;k<m+2;k++)scores[k][i]=round(scores[k][i]/den[i])
- }
- return scores
-}
-// Order of fields: percent correct, mean absolute shift, tied percentage, absolute score error.
 function metrics(T,a,b,numeric=false){
  let points=0,tied=0,pairs=0,shift=0,error=0,n=T.length;
  let delta=new Int32Array(n);
@@ -469,379 +187,363 @@ function stat(x){
  for(const v of x){const e=v-mean;mean+=e/++n;s+=e*(v-mean);if(v<0)neg++;if(v===0)eq++}
  return {avg:mean,se:Math.sqrt(Math.max(s,0)/(n*(n-1))),lt:neg/n,eq:eq/n}
 }
-function quantiles(x){
- const v=x.slice().sort(),at=p=>{let u=p*(v.length-1),i=Math.floor(u);return v[i]+(v[i+1]-v[i])*(u-i)};
- return [at(.1),at(.9)]
-}
-async function run(input,opts={}){
- let tick=performance.now();
- const cfg=validate(input),c=cfg,N=c.reps,n=c.n,m=ballotSize(c),P=n*(n-1)/2;
- const people=roster(c),diag={sum:0,ss:0,reject:0,clip:0};
- const x=Array.from({length:m+2},()=>Array.from({length:4},()=>new Float64Array(N)));
+
+function run(input,progress=()=>{}){
+ const c=validate(input),N=c.reps,n=c.n,m=ballotSize(c),P=n*(n-1)/2,J=roster(c),D={sum:0,ss:0,reject:0,clip:0},full="R"+m;
+ if(![2,4].includes(input.cols)||!['AB','AC','AD'].includes(input.pair)||c.rankInput!=='raw')throw Error('請確認選票格式');
+ c.cols=input.cols;c.pair=input.pair;
+ const ids=['raw',...["H","B","A"].flatMap(k=>Array.from({length:19},(_,j)=>k+(j+2))),...Array.from({length:m},(_,i)=>'R'+(i+1)),...Array.from({length:7},(_,i)=>'S'+i)];
+ const pos=Object.fromEntries(ids.map((k,i)=>[k,i])),L=ids.length,all=ids.map(()=>Array.from({length:4},()=>new Float64Array(N)));
+ const panel=()=>Array.from({length:L},()=>new Float64Array(n)),p1=panel(),p2=panel();
+ const common=Math.sqrt(c.halo)*c.noise,ind=Math.sqrt(1-c.halo)*c.noise,raw=new Float64Array(n),pert=new Float64Array(n),temp=new Float64Array(n),q=new Float64Array(4);
+ const den=new Float64Array(n);
+ for(const v of J)for(let i of v.items)den[i]+=v.w;
+ const u='BCD'.indexOf(c.pair[1])+1,u2=u===1?2:1,u3=u===3?2:3;
+ function scores(S,Q,norm){
+  for(let row of S)row.fill(0);
+  for(let voter of J){
+   let w=voter.w,b=norm()*c.bias,o=voter.items.slice();
+   for(let i of voter.items){
+    let e=norm()*common;
+    for(let l=0;l<4;l++){
+     let obs=Q[i*4+l]+b+e+ind*norm();
+     if(obs<20||obs>100)D.clip++;
+     q[l]=Math.max(20,Math.min(100,obs))
+    }
+    let x=(q[0]+q[1]+q[2]+q[3])/4,x1=(q[0]+q[u])/2,x2=(q[u2]+q[u3])/2;
+    raw[i]=x;pert[i]=norm();S[0][i]+=w*x;
+    for(let d=2;d<=20;d++){
+     S[d-1][i]+=w*grade(x,d);
+     S[d+18][i]+=w*(grade(x1,d)+grade(x2,d));
+     S[d+37][i]+=w*(grade(q[0],d)+grade(q[1],d)+grade(q[2],d)+grade(q[3],d))
+    }
+   }
+   for(let t=0;t<=6;t++){
+    for(let i of o)temp[i]=raw[i]+t*pert[i];
+    o.sort((a,b)=>temp[b]-temp[a]);
+    for(let a=0;a<m;){
+     let b=a+1;
+     while(b<m && temp[o[a]]===temp[o[b]])b++;
+     let size=b-a;
+     for(let j=a;j<b;j++)S[58+m+t][o[j]]+=w*(m-1-(a+b-1)/2);
+     if(t===c.rankNoise){
+      for(let k=1;k<=m;k++){
+       let z=Math.max(0,Math.min(k,b)-a);
+       let points=w*(z*(m-1-a-(z-1)/2)+(size-z)*(m-1-k)/2)/size;
+       for(let j=a;j<b;j++)S[57+k][o[j]]+=points
+      }
+     }
+     a=b
+    }
+   }
+  }
+  for(let j=0;j<L;j++){
+   let scale=j<1||j>=58?0:((((j-1)%19)+1)*(j<20?1:j<39?2:4));
+   for(let i=0;i<n;i++){
+    let y=S[j][i]/den[i];S[j][i]=round(scale?20+80*y/scale:y)
+   }
+  }
+ }
  for(let r=0;r<N;r++){
-  const key=mix(c.seed+Math.imul(r,0x9e3779b9));
-  const {Q,T}=generate(c,random(key),diag);
-  const left=panel(c,Q,people,random(mix(key^0x5297a4e1)).normal,diag);
-  const right=panel(c,Q,people,random(mix(key^0xb1c07fa2)).normal,diag);
-  for(let j=0;j<m+2;j++){
-   const v=metrics(T,left[j],right[j],j<2);
-   if(v[0]===null)throw Error('所有作品的參考分相同，無可比較對。');
-   for(let l=0;l<4;l++)x[j][l][r]=v[l];
-   if(opts.audit)opts.audit(r,j,T,left[j],right[j],v,Q)
+  const rng=random(mix(c.seed+Math.imul(r,0x9e3779b9)));
+  let {T,Q}=generate(c,rng,D);
+  scores(p1,Q,rng.normal);scores(p2,Q,rng.normal);
+  for(let k=0;k<L;k++){
+   const v=metrics(T,p1[k],p2[k],k<58);
+   for(let j=0;j<4;j++)all[k][j][r]=v[j]
   }
-  if(opts.progress&&((r+1)%50===0||r===N-1))opts.progress((r+1)/N);
-  if((r+1)%50===0 && performance.now()-tick>24){await new Promise(done=>setTimeout(done,0));tick=performance.now()}
+  if(r%Math.max(1,Math.floor(N/100))===0)progress((r+1)/N)
  }
- const core=[x[0],x[1],x[m+1]];
- const methods=core.map((row,i)=>{
-  const a=stat(row[0]),b=stat(row[1]),t=stat(row[2]),[alo,ahi]=quantiles(row[0]),[mlo,mhi]=quantiles(row[1]);
-  return {acc:a.avg,ase:a.se,move:b.avg,mse:b.se,tie:t.avg,tse:t.se,mae:i<2?stat(row[3]).avg:null,alo,ahi,mlo,mhi}
- });
- const pairs=[];
- for(const [i,j] of contrasts)keys.forEach((metric,h)=>{
-  const d=stat(core[i][h].map((v,r)=>v-core[j][h][r]));
-  const half=qnorm(.975)*d.se,corr=qnorm(1-.025/3)*d.se;
-  pairs.push({i,j,metric,...d,lo:d.avg-half,hi:d.avg+half,half,low:d.avg-corr,high:d.avg+corr})
- });
- const depths=[];
- for(let k=1;k<=m;k++){
-  const t=x[k+1],loss=stat(core[2][0].map((v,r)=>P*(v-t[0][r])/100));
-  depths.push({k,extra:loss.avg,se:loss.se,up:loss.avg+qnorm(1-.05/(m-1))*loss.se,acc:stat(t[0]).avg,move:stat(t[1]).avg,tie:stat(t[2]).avg})
+ const series=(k,i)=>all[pos[k]][i],avg=Object.fromEntries(ids.map((k,j)=>[k,all[j].map(x=>stat(x).avg)]));
+ const diff=(a,b,i,coef=1)=>stat(series(a,i).map((x,j)=>coef*(x-series(b,i)[j])));
+ const levels={within:{},all_R15:{}};
+ for(let k of ids)if(k!=='raw'&&k[0]!=='S'){
+  for(let ref of Object.keys(levels)){
+   let comp=ref==='within'&&k[0]!=='R'?'raw':full;
+   let {avg:z,se}=diff(comp,k,0,P/100);
+   levels[ref][k]=[...avg[k].slice(0,3),z,se,z+qnorm(1-.05/(56+m))*se,k[0]==='R'?null:avg[k][3]]
+  }
  }
- const count=n*N;
- const mean=diag.sum/count;
- return {cfg,methods,pairs,depths,diagnostics:{clip:diag.clip,reject:diag.reject,actualMean:mean,actualSd:Math.sqrt(Math.max(0,diag.ss/count-mean*mean))},arch:false}
+ let grid={};
+ for(let t=0;t<=6;t++){
+  let k=[(c.cols===4?'A':'B')+c.a,'H'+c.h,'S'+t];
+  let tests=[],aw='unclear',mw='unclear',precise=[];
+  for(let [a,b] of contrasts)for(let i=0;i<2;i++){
+   let {avg:z,se}=diff(k[a],k[b],i),hw=se*qnorm(1-.025/21);
+   tests.push([a,b,i,z,z-hw,z+hw,se])
+  }
+  for(let i=0;i<2;i++){
+   let list=tests.filter(x=>x[2]===i);
+   let ok=list.every(x=>1.95996398454*x[6]<=(i?.02:.1));
+   let win=[0,1,2].find(j=>list.filter(x=>x[0]===j||x[1]===j).every(x=>((x[0]===j)===(i===0))?x[4]>0:x[5]<0));
+   let result=ok?(win===undefined?'unclear':win):'precision';
+   if(i)mw=result;else aw=result
+  }
+  grid[t]={aw,mw,acc:k.map(z=>avg[z][0]),move:k.map(z=>avg[z][1]),tie:k.map(z=>avg[z][2]),tests}
+ }
+ if(all[pos[full]][0].some((v,i)=>v!==series('S'+c.rankNoise,0)[i]))throw Error('完整排序的一致性檢查失敗');
+ return {config:c,levels,grid,diagnostic:{mean:D.sum/(N*n),redraw:D.reject,clipped:D.clip,observations:N*2*m*J.length*4},engine:'Web Worker / xoshiro128**',refs:{raw:avg.raw}}
 }
-function precise(model){
- return model.pairs.every(z=>z.metric==='tie'||z.half<=(z.metric==='acc'?.1:.02))
-}
-// Compare the leading scheme to both alternatives. Never pool replications from a sweep.
-function decision(model,metric,multiple=1){
- const sign=metric==='acc'?1:-1;
- const leading=model.methods.map((v,i)=>[i,sign*v[metric]]).sort((a,b)=>b[1]-a[1])[0][0];
- const checks=model.pairs.filter(p=>p.metric===metric&&(p.i===leading||p.j===leading));
- const clear=checks.length===2&&checks.every(p=>sign*(p.i===leading?1:-1)*p.avg>qnorm(1-.025/(3*multiple))*p.se);
- return {leading,clear,precise:precise(model)}
-}
-function shortest(models,limit){
- if(!models.length||!Number.isFinite(limit)||limit<0)throw Error('請檢查容許差距。');
- const m=models[0].depths.length;
- if(models.some(z=>z.depths.length!==m||z.cfg.n!==models[0].cfg.n))throw Error('共同長度需要相同的作品數與每票件數。');
- const q=qnorm(1-.05/((m-1)*models.length));
- const curve=models[0].depths.map((d,i)=>({k:d.k,up:Math.max(...models.map(t=>models.length===1?t.depths[i].up:t.depths[i].extra+q*t.depths[i].se))}));
- return {curve,first:curve.find(d=>d.up<=limit)||curve.at(-1)}
-}
-return {defaults,fields,limits,validate,plan,ballotSize,roster,random,qnorm,generate,grade,ballot,metrics,stat,run,precise,decision,shortest}
+return {run,validate,grade,metrics,ballot,qnorm}
 })();
-
-const root=document.getElementById('hm-one-review');
-const el=id=>root.querySelector('#hc-'+id),all=q=>Array.from(root.querySelectorAll(q));
-const names=['分項五級','整體十級','完整排序'];
-const f=(x,d=2)=>Math.abs(x)<.5*10**(-d)?(0).toFixed(d):x.toFixed(d).replace('-','−');
-const signed=(x,d=3)=>(x>=.5*10**(-d)?'+':'')+f(x,d);
-const int=x=>x.toLocaleString('en-US');
-const pct=x=>f(x)+'%';
-const options={kind:['external','peer'],n:[6,9,12,15],judges:[4,6,8,10,12],sd:[2,5,8],bias:[2,4,8],noise:[2,4,8],rankNoise:[0,1,2,3,4],reps:[1000,5000,10000]};
-const initial={kind:'external',n:12,judges:8,rankNoise:2,sd:5,bias:4,noise:4,reps:5000};
-const clean=obj=>Object.fromEntries(Object.keys(initial).map(k=>[k,options[k].includes(obj?.[k])?obj[k]:initial[k]]));
-const toCfg=d=>Lab.validate({...Lab.defaults,...d,sizes:d.kind==='peer'?Array(d.n).fill(1):[]});
-const key=c=>[c.kind,c.n,c.judges,c.rankNoise,c.sd,c.bias,c.noise,c.reps].join('/');
-const bank=new Map();
-const remember=r=>{if(bank.size>=32)bank.delete(bank.keys().next().value);bank.set(key(r.cfg),r);return r};
-const start=remember({"cfg":{"kind":"external","n":12,"judges":8,"sizes":[],"weight":"person","shape":"normal","mu":70,"sd":5,"rho":0.5,"bias":4,"noise":4,"halo":0,"a":5,"h":10,"rankInput":"raw","rankNoise":2,"reps":5000,"seed":314159265},"methods":[{"acc":92.37424242424233,"ase":0.04355177632484527,"move":0.9644999999999996,"mse":0.005398189025554575,"tie":3.160000000000002,"tse":0.02368407173787468,"mae":1.6354765035390364,"alo":88.25757575757575,"ahi":95.83333333333333,"mlo":0.5,"mhi":1.5},{"acc":92.538484848485,"ase":0.041818465141344005,"move":0.9155666666666674,"mse":0.0050149010250355565,"tie":6.464545454545452,"tse":0.03860083627832569,"mae":1.4650538512475852,"alo":88.63636363636364,"ahi":95.83333333333333,"mlo":0.5,"mhi":1.4166666666666667},{"acc":93.13121212121216,"ase":0.04124956868809223,"move":0.9206833333333319,"mse":0.005307271325811899,"tie":0.9590909090909093,"tse":0.012078990003307062,"mae":null,"alo":89.39393939393939,"ahi":96.5909090909091,"mlo":0.5,"mhi":1.4166666666666667}],"pairs":[{"i":2,"j":1,"metric":"acc","avg":0.5927272727272727,"se":0.035707418331087946,"lt":0.3802,"eq":0.0602,"lo":0.522742018817365,"hi":0.6627125266371803,"half":0.06998525390990756,"low":0.5072444345383598,"high":0.6782101109161855},{"i":2,"j":1,"metric":"move","avg":0.005116666666666663,"se":0.005490695578565269,"lt":0.4432,"eq":0.093,"lo":-0.005644898917405323,"hi":0.015878232250738648,"half":0.010761565584071986,"low":-0.00802794763546661,"high":0.018261280968799937},{"i":2,"j":1,"metric":"tie","avg":-5.505454545454562,"se":0.039063390261803076,"lt":0.9924,"eq":0.0058,"lo":-5.582017383481805,"hi":-5.428891707427319,"half":0.07656283802724313,"low":-5.598971512654423,"high":-5.411937578254701},{"i":2,"j":0,"metric":"acc","avg":0.7569696969696957,"se":0.03820261922636999,"lt":0.366,"eq":0.0574,"lo":0.6820939391708384,"hi":0.8318454547685531,"half":0.07487575779885736,"low":0.6655133982409452,"high":0.8484259956984462},{"i":2,"j":0,"metric":"move","avg":-0.04381666666666673,"se":0.0057331477069633655,"lt":0.4958,"eq":0.0842,"lo":-0.05505342969037454,"hi":-0.03257990364295892,"half":0.01123676302370781,"low":-0.05754170646661226,"high":-0.03009162686672121},{"i":2,"j":0,"metric":"tie","avg":-2.200909090909095,"se":0.025558390157020976,"lt":0.8656,"eq":0.0802,"lo":-2.251002615119729,"hi":-2.150815566698461,"half":0.05009352421063414,"low":-2.262095360661327,"high":-2.1397228211568633},{"i":0,"j":1,"metric":"acc","avg":-0.1642424242424248,"se":0.03674898543443462,"lt":0.498,"eq":0.056,"lo":-0.2362691121623756,"hi":-0.09221573632247401,"half":0.07202668791995079,"low":-0.2522187530369232,"high":-0.07626609544792642},{"i":0,"j":1,"metric":"move","avg":0.048933333333333356,"se":0.005453882334819843,"lt":0.4136,"eq":0.08,"lo":0.03824392038115657,"hi":0.05962274628551014,"half":0.010689412952176784,"low":0.035876849193093065,"high":0.06198981747357365},{"i":0,"j":1,"metric":"tie","avg":-3.3045454545454485,"se":0.0382381493743768,"lt":0.8854,"eq":0.0526,"lo":-3.3794908501547645,"hi":-3.2296000589361324,"half":0.07494539560931615,"low":-3.3960868117308123,"high":-3.2130040973600846}],"depths":[{"k":1,"extra":15.950649999999984,"se":0.05097244406059704,"up":16.083617552882167,"acc":68.96356060606035,"move":1.0475333333333285,"tie":57.42500000000004},{"k":2,"extra":10.062150000000003,"se":0.041953211913964124,"up":10.171589836102736,"acc":77.88553030303045,"move":1.1952500000000026,"tie":35.7798484848485},{"k":3,"extra":6.471749999999992,"se":0.03419914916866751,"up":6.560962460956436,"acc":83.3255303030304,"move":1.2057166666666668,"tie":22.458939393939406},{"k":4,"extra":4.146549999999992,"se":0.027551024142239405,"up":4.218420053067027,"acc":86.84856060606056,"move":1.1781999999999977,"tie":13.730454545454524},{"k":5,"extra":2.58765,"se":0.02164219657138541,"up":2.644106188635398,"acc":89.21053030303057,"move":1.1245999999999952,"tie":8.261060606060601},{"k":6,"extra":1.5476000000000019,"se":0.017484507130540436,"up":1.593210371826301,"acc":90.7863636363637,"move":1.078216666666667,"tie":4.543030303030295},{"k":7,"extra":0.8645000000000014,"se":0.01363451979447774,"up":0.900067231770174,"acc":91.82136363636393,"move":1.0286166666666663,"tie":2.796363636363631},{"k":8,"extra":0.4087999999999999,"se":0.010475612616546039,"up":0.43612685473955176,"acc":92.51181818181827,"move":0.9823333333333331,"tie":1.3693939393939374},{"k":9,"extra":0.17670000000000002,"se":0.00711375731302535,"up":0.195257063902728,"acc":92.86348484848482,"move":0.9488333333333366,"tie":1.1869696969697},{"k":10,"extra":0.04134999999999983,"se":0.004306302863114693,"up":0.052583492217818356,"acc":93.06856060606022,"move":0.9283166666666663,"tie":0.7325757575757572},{"k":11,"extra":0,"se":0,"up":0,"acc":93.13121212121216,"move":0.9206833333333319,"tie":0.9590909090909093},{"k":12,"extra":0,"se":0,"up":0,"acc":93.13121212121216,"move":0.9206833333333319,"tie":0.9590909090909093}],"diagnostics":{"clip":583,"reject":0,"actualMean":70.01162185004625,"actualSd":4.964177756483497},"arch":false});
-let model=start,applied={...initial},draft={...initial},view='main',goal='acc',limit=2,guide=false,details=false,adv=false,noiseHelp=false,fold=false;
-let job=0,working=false,series=null;
-const ui={corners:12,density:'18'};
-function theme(){
- const app=root.querySelector('.hc');
- app.style.setProperty('--soft',ui.corners+'px');app.style.setProperty('--pad',ui.density+'px');
-}
-const isAcc=()=>goal==='acc';
-const metricTitle=()=>isAcc()?'配對準確率':'平均名次變動';
-const metricUnit=()=>isAcc()?'百分點':'名';
-const display=v=>isAcc()?pct(v):f(v,3)+' 名';
-function order(r){
- const b=isAcc()?1:-1;
- return [0,1,2].sort((i,j)=>b*(r.methods[j][goal]-r.methods[i][goal]));
-}
-function compare(r,i,j,points=1){
- const p=r.pairs.find(a=>a.metric===goal&&((a.i===i&&a.j===j)||(a.i===j&&a.j===i)));
- const v=p.avg*(i===p.i?1:-1);
- const half=p.se*Lab.qnorm(1-.025/(3*points));
- return {v,se:p.se,lo:v-half,hi:v+half,unclear:Math.abs(v)<=half};
-}
-function decision(r,m=1){const o=Lab.decision(r,goal,m);return o.precise&&o.clear?o.leading:-1}
-const describe=r=>r.cfg.n+' 件作品 · '+(r.cfg.kind==='external'?r.cfg.judges+' 位評審':r.cfg.n+' 組互評');
-function stateText(){
- const c=model.cfg;
- const setting=describe(model)+' · '+(view==='scan'?'排序誤差 0–4 分':'排序誤差 '+c.rankNoise+' 分')+' · '+int(c.reps)+' 輪';
- el('config').textContent=setting;
-}
-function pressed(attr,value){
- all('['+attr+']').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(value))));
-}
-function toggle(id,block,on){
- el(id).setAttribute('aria-expanded',String(on));
- el(block).hidden=!on;
-}
-function sync(){
- const peer=draft.kind==='peer';
- el('judgesbox').hidden=peer;el('peer').hidden=!peer;el('peerhelp').hidden=!peer;
- el('mini').textContent=draft.n+' 件作品 · '+(peer?draft.n+' 組互評':draft.judges+' 位評審');
- el('form').classList.toggle('show-fields',fold);
- el('mobile').setAttribute('aria-expanded',String(fold));
- toggle('advanced','advbox',adv);toggle('errorbtn','errorhelp',noiseHelp);
- toggle('how','guide',guide);toggle('explain','stats',details);
- el('howlabel').textContent=guide?'收起解讀':'如何解讀？';
- el('expandtext').textContent=details?'收起明細':'統計明細';
- pressed('data-rank',draft.rankNoise);pressed('data-goal',goal);pressed('data-view',view);
- for(const k of Object.keys(initial))if(k!=='rankNoise')el(k).value=String(draft[k]);
- el('limit').value=String(limit);
- el('levels').hidden=view==='scan';el('alllevels').hidden=view!=='scan';
- el('goals').hidden=view==='depth';el('limitbox').hidden=view!=='depth';
- el('title').textContent=view==='main'?'評分方式比較':view==='scan'?'排序誤差的影響':'最少要排幾名？';
- const dirty=key(toCfg(draft))!==key(toCfg(applied));
- el('status').classList.toggle('waiting',dirty);
- el('runtext').textContent=working?'計算中…':'執行模擬';
- el('status').textContent=working?'正在計算模擬結果':dirty?'設定已更動，執行後更新結果':'每種評法模擬 '+int(draft.reps)+' 輪';
- el('form').disabled=working;
- el('busy').hidden=!working;el('results').hidden=working;
- el('results').setAttribute('aria-busy',String(working));
- el('notice').hidden=!dirty||working;
- if(dirty&&!working) el('notice').textContent='下方仍是上次結果。請按「執行模擬」套用新設定。';
- syncExports();
-}
-function heading(title,desc,value='',unit='',label=''){
- el('verdict').textContent=title;
- el('meaning').textContent=desc;
- el('score').hidden=!value;
- el('score').innerHTML=value+'<span>'+unit+'</span><small>'+label+'</small>';
-}
-function bottom(line,caption,number,sub,weak=false){
- el('contrast').innerHTML='<div><strong>'+line+'</strong><span>'+caption+'</span></div><div class="hc-lower"><div class="hc-pos'+(weak?' hc-null':'')+'">'+number+'</div><span>'+sub+'</span></div>';
-}
-const table=(label,head,body)=>'<table class="hc-table" aria-label="'+label+'"><thead><tr>'+head.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
-function commonStats(){
- const c=model.cfg,d=model.diagnostics;
- return '<h3 style="margin-top:16px">本次模擬設定</h3><p>'+describe(model)+'，'+(c.kind==='external'?'每位評審評全部作品':'每組一位代表，不評自己的作品')+'。每輪對同一批作品產生兩組評審，三種評法共用同一組判斷。模擬 '+int(c.reps)+' 輪，亂數種子 '+c.seed+'。</p><p>作品品質採常態分布，平均 70 分，標準差 '+c.sd+' 分。四面向等權、目標相關 0.5。評審寬嚴與單項判斷誤差的標準差分別為 '+c.bias+'、'+c.noise+' 分，面向間的判斷誤差獨立。排序另加標準差 '+(view==='scan'?'0 至 4':c.rankNoise)+' 分的常態誤差。</p><p>分項五級逐項給分，整體十級每件給一個等級。完整排序依分級前的四項平均加上排序誤差決定，依名次計點。'+(view==='main'?'模擬出的品質平均為 '+f(d.actualMean)+' 分，標準差為 '+f(d.actualSd)+' 分。':'')+'區間僅反映模擬的隨機誤差，結論限於以上假設。</p>';
-}
-function plotMethods(r,win){
- const acc=isAcc(),se=acc?'ase':'mse';
- const values=r.methods.map(a=>({mu:a[goal],half:a[se]*Lab.qnorm(.975)}));
- const low=Math.min(...values.map(x=>x.mu-x.half)),high=Math.max(...values.map(x=>x.mu+x.half));
- const span=Math.max(high-low,acc?.05:.005),u=10**Math.floor(Math.log10(span));
- const step=[.1,.2,.25,.5,1,2,2.5,5,10].map(x=>x*u).find(x=>x>=span/2);
- let mid=Math.round(((low+high)/2)/(step/2))*step/2;
- let x0=mid-step,x1=mid+step;
- if(x0>low){x0=low;x1=x0+2*step}
- if(x1<high){x1=high;x0=x1-2*step}
- if(x0<0){x0=0;x1=step*2}
- if(acc&&x1>100){x1=100;x0=100-2*step}
- mid=(x1+x0)/2;
- const axis=[x0,mid,x1],loc=x=>((x-x0)/(x1-x0)*100).toFixed(4)+'%';
- const decimals=Math.max(0,Math.min(4,Math.ceil(-Math.log10(step))+2));
- const ticks=x=>Number(x.toFixed(decimals)).toString()+(acc?'%':'');
- const marks=axis.map(x=>'<i class="hc-grid" style="--x:'+loc(x)+'"></i>').join('');
- let b='<div class="hc-plot" role="group" aria-label="'+metricTitle()+'平均值與各法 95% 信賴區間"><div class="hc-plotrow hc-toprow"><div>評分方式</div><div class="hc-interval"><i></i>95% 信賴區間</div><div class="hc-right">'+(acc?'準確率':'變動名次')+'</div><div class="hc-right hc-secondary">'+(acc?'名次變動':'準確率')+'</div></div>';
- for(const [i,x] of values.entries()){
-  const a=r.methods[i],v=display(x.mu),alt=acc?f(a.move,3)+' 名':pct(a.acc);
-  b+='<div class="hc-plotrow'+(i===win?' hc-leading':'')+'"><div class="hc-name">'+names[i]+'</div><div class="hc-track" role="img" aria-label="95% 信賴區間 '+f(x.mu-x.half,3)+' 至 '+f(x.mu+x.half,3)+(acc?'%':' 名')+'">'+marks+'<div class="hc-whisk" style="--a:'+loc(x.mu-x.half)+';--b:'+loc(x.mu+x.half)+'"><i></i></div></div><div class="hc-right hc-val">'+v+'</div><div class="hc-right hc-aux">'+alt+'</div></div>';
- }
- return b+'<div class="hc-scale" aria-hidden="true"><div>'+axis.map(x=>'<span style="--x:'+loc(x)+'">'+ticks(x)+'</span>').join('')+'</div></div></div>';
-}
-function mainPanel(){
- const r=model,a=r.methods,c=r.cfg,acc=isAcc(),t=Lab.decision(r,goal),[first,next,last]=order(r);
- const win=decision(r),p=compare(r,first,next),v=a[first][goal],pairs=c.n*(c.n-1)/2;
- const uncertain=!t.clear,rank=c.kind==='peer'?c.n-1:c.n;
- const load=['每位評審要填 '+rank*4+' 格分數。','每位評審要打 '+rank+' 個分數。','每位評審要排完 '+rank+' 件作品。'];
- const rival=uncertain&&!p.unclear?last:next;
- const pair=compare(r,first,rival);
- if(!t.precise){
-  heading('模擬精度不足，暫不推薦','目前的隨機波動偏大。'+(c.reps<10000?'可在進階參數增加模擬輪數，再檢查結果。':'可使用完整參數版增加模擬輪數。'));
- }else if(uncertain){
-  const gap=Math.abs(pair.v);
-  heading(acc?'還不能確定哪種評法更準':'還不能確定哪種評法更穩',names[first]+'和'+names[rival]+(acc?'的準確率只差 ':'的平均名次變動只差 ')+f(gap,3)+' '+metricUnit()+'，可能是模擬的隨機波動。');
- }else if(!acc&&a[first].tie>=50){
-  heading(names[first]+'變動最小，但多數同分','有 '+pct(a[first].tie)+' 的作品配對同分，名次少變動也可能是因為分不出高下。');
- }else{
-  const diff=Math.abs(p.v);
-  const text=acc?'每 '+pairs+' 對作品，平均比'+names[next]+'多排對 '+f(pairs*diff/100)+' 對。':'換評審後，每件作品平均比'+names[next]+'少移動 '+f(diff,3)+' 名。';
-  heading(names[first]+(acc?'最準':'最穩定'),text+load[first],f(v,acc?2:3),acc?'%':' 名',metricTitle());
- }
- el('metric').innerHTML=metricTitle()+' <span>・'+(acc?'越高越好':'越小越穩')+'</span>';
- el('chart').innerHTML=plotMethods(r,win);
- if(!acc && win>=0){
-  const risk=r.methods[win];
-  el('meaning').textContent+=' 配對準確率 '+pct(risk.acc)+'，同分率 '+pct(risk.tie)+'。';
- }
- el('guide').innerHTML='<p><b>配對準確率</b>　把作品兩兩比較，看評選結果有多少符合模擬設定的品質高低。排對算 1 對，同分算半對。這裡共有 '+pairs+' 對。</p><p><b>名次變動</b>　同一批作品換一組評審，每件作品的名次平均移動多少。數值越小，結果越穩定。</p><p>圓點是各法的平均值，橫線是各自的 95% 信賴區間。判斷誰領先要看下方的<b>配對差</b>。差值區間含 0 時，無法確認誰更好，也不能認定兩者一樣。</p>';
- const caption='95% 同時信賴區間 ['+f(pair.lo,3)+', '+f(pair.hi,3)+']';
- bottom(names[first]+' − '+names[rival],caption,signed(pair.v)+' '+metricUnit(),pair.unclear?'區間包含 0':!t.precise?'需提高模擬精度':'區間未包含 0',pair.unclear||!t.precise);
- const units=metricUnit();
- const comp=[[first,next],[first,last],[next,last]].map(([i,j])=>{
-  const d=compare(r,i,j);
-  return '<tr><th scope="row">'+names[i]+' − '+names[j]+'</th><td>'+signed(d.v,4)+'</td><td>'+f(d.se,4)+'</td><td>['+f(d.lo,4)+', '+f(d.hi,4)+']</td></tr>';
- }).join('');
- const row=a.map((m,i)=>'<tr><th scope="row">'+names[i]+'</th><td>'+pct(m.acc)+'</td><td>'+f(m.move,3)+' 名</td><td>'+pct(m.tie)+'</td></tr>').join('');
- const half=g=>Math.max(...r.pairs.filter(z=>z.metric===g).map(z=>z.half));
- el('stats').innerHTML='<h3>'+metricTitle()+'的逐輪配對差（'+units+'）</h3>'+table('三組配對差與校正後的區間',['前者 − 後者','平均差','標準誤','95% 同時區間'],comp)+'<p>同一輪內相減，再跨輪取平均。此指標的三組比較採 Bonferroni 校正。'+(acc?'正值表示前者較準。':'負值表示前者較穩。')+'必須優於其他兩法且符合模擬精度要求，才推薦單一方法。</p><p>未校正的 95% 配對差區間最大半寬為 '+f(half('acc'),4)+' 百分點與 '+f(half('move'),4)+' 名。預設上限分別為 0.10 百分點與 0.02 名。</p><h3 style="margin-top:16px">三種方法的平均表現</h3>'+table('三種方法的平均表現',['評法','配對準確率','名次變動','同分率'],row)+commonStats();
-}
-
-function scanPanel(){
- const rr=series,acc=isAcc(),wins=rr.map(r=>decision(r,rr.length));
- let first=wins.findIndex((w,i)=>i&&w>=0&&wins[i-1]>=0&&w!==wins[i-1]);
- const unique=new Set(wins.filter(w=>w!==-1));
- const missing=wins.filter(w=>w===-1).length;
- if(first>0){
-  heading('排序誤差會改變建議','從 '+(first-1)+' 分調到 '+first+' 分，'+(acc?'準確率最高':'名次變動最小')+'的評法從'+names[wins[first-1]]+'變成'+names[wins[first]]+'。');
- }else if(!missing&&unique.size===1){
-  heading(names[wins[0]]+'在五個設定都領先','在測試的 0 到 4 分之間，'+metricTitle()+'的比較結果一致。');
- }else if(unique.size>1){
-  heading('不同誤差下，領先的評法不同','有 '+missing+' 個設定尚無法推薦單一評法，無法確定轉折發生在哪一點。');
- }else{
-  heading('還不能確定哪一種評法全程領先','五個誤差設定中，有 '+missing+' 個未能區分評法或未達模擬精度。');
- }
- el('metric').innerHTML=metricTitle()+' <span>・'+(acc?'越高越好':'越小越穩')+'</span>';
- const vals=rr.map((r,i)=>{
-  const w=wins[i],state=w<0?(Lab.precise(r)?'待釐清':'精度不足'):names[w];
-  return '<tr><th scope="row">'+i+' 分</th>'+r.methods.map((a,j)=>'<td'+(w===j?' class="hc-hit"':'')+'>'+(w===j?'✓ ':'')+(acc?pct(a.acc):f(a.move,3))+'</td>').join('')+'<td class="hc-slim">'+state+'</td></tr>';
- }).join('');
- el('chart').innerHTML='<table class="hc-table" aria-label="不同排序誤差下的三法比較"><thead><tr><th scope="col">誤差</th>'+names.map(n=>'<th scope="col">'+n+'</th>').join('')+'<th scope="col" class="hc-slim">領先評法</th></tr></thead><tbody>'+vals+'</tbody></table>';
- el('guide').innerHTML='<p>每列只改變排序額外誤差，其他設定和亂數種子相同。這項誤差僅加在完整排序，因此兩種打分法的數值會保持相同。</p><p>✓ 標示在該誤差下有足夠依據推薦的評法。'+(acc?'百分比是作品兩兩比較時排對的比例。':'數字代表換評審後平均移動的名次。')+'沒有勾選時，請展開統計明細查看原因。</p>';
- bottom('固定其他條件，逐一比較 0 到 4 分','每個設定模擬 '+int(model.cfg.reps)+' 輪',5-missing+' / 5 個設定','可區分領先方法',missing>0);
- let contrast=rr.map((r,i)=>{
-  const [a,b]=order(r),p=compare(r,a,b,5);
-  return '<tr><th scope="row">'+i+' 分</th><td>'+names[a]+' − '+names[b]+'</td><td>['+f(p.lo,3)+', '+f(p.hi,3)+']</td><td>'+(wins[i]>=0?'通過':Lab.precise(r)?'難區分':'精度不足')+'</td></tr>';
- }).join('');
- el('stats').innerHTML='<h3>各設定下前兩名的差值（'+metricUnit()+'）</h3>'+table('各設定下前兩名的配對差區間',['誤差','前者 − 後者','95% 同時區間','判定'],contrast)+'<p>本頁對 5 個設定、每個設定 3 組配對共 15 組比較採 Bonferroni 校正，判準比只看一個設定更嚴格。每列都需通過模擬精度檢查，且領先方法相對另外兩法的差異都要明確。</p>'+commonStats();
-}
-function depthPanel(){
- const rows=model.depths,m=rows.length,sel=Lab.shortest([model],limit).first,k=sel.k;
- const item=rows[k-1],cut=model.cfg.n*(model.cfg.n-1)/2;
- const peak=Math.max(...rows.map(x=>x.up),.000001);
- heading('至少排出前 '+k+' 名','和排完 '+m+' 名相比，每 '+cut+' 對作品平均多排錯 '+f(item.extra,2)+' 對。未排到的作品平分剩餘名次的點數。',f(item.acc),'%','配對準確率');
- el('metric').innerHTML='多排錯幾對 <span>・95% 同時上限</span>';
- el('guide').innerHTML='<p>這裡只比較不同長度的排序。容許值指平均可比完整排序多排錯幾對，並非每輪保證。柱子愈低，額外損失的上限愈小。</p><p>從左到右找第一個不超過容許值的上限，作為最少要排名的件數。所有作品仍須看完。需要獨立分數時仍要另外打分。</p>';
- el('chart').innerHTML='<div class="hc-bars" aria-label="各排序深度的額外錯序上限" style="--n:'+m+'">'+rows.map(row=>'<div class="hc-col'+(row.up<=limit?' hc-ok':'')+(row.k===k?' hc-active':'')+'" aria-label="前 '+row.k+' 名，額外錯序上限 '+f(row.up,3)+' 對"><span>'+(row.k===k||row.k===1||row.k===m?f(row.up,1):'')+'</span><b style="height:'+Math.max(.7,100*row.up/peak)+'px"></b><span>'+row.k+'</span></div>').join('')+'</div><div style="text-align:center;font-size:12px;color:var(--quiet);margin:-3px 0 13px">每位評審排出的名次數</div>';
- const prev=rows[k-2];
- bottom('前 '+k+' 名的上限符合條件',prev?'只排前 '+(k-1)+' 名，上限為 '+f(prev.up,3)+' 對。':'最短排序已符合條件。',f(item.up,3)+' ≤ '+limit+' 對','比完整排序少排 '+(m-k)+' 名');
- const tr=rows.map(x=>'<tr'+(x.k===k?' class="hc-hit"':'')+'><th scope="row">'+x.k+'</th><td>'+pct(x.acc)+'</td><td>'+f(x.extra,3)+'</td><td>'+f(x.up,3)+'</td></tr>').join('');
- el('stats').innerHTML='<h3>各排序長度與完整排序的差距</h3>'+table('排序深度的額外錯序對數',['前幾名','準確率','平均多錯（對）','上限（對）'],tr)+'<p>對 '+(m-1)+' 個縮短排序的方案，使用相對於完整排序的逐輪配對差，計算 Bonferroni 校正後的單側 95% 同時上限。此處假設縮短排序不改變判斷誤差。</p>'+commonStats();
-}
-function paint(){
- sync();stateText();
- if(working)return;
- if(view==='depth')depthPanel();
- else if(view==='scan'&&series)scanPanel();
- else mainPanel();
- el('live').textContent=el('verdict').textContent+'。'+el('meaning').textContent;
-}
-function save(){
-  if(typeof history!=='undefined')try{history.replaceState({ratingC:{settings:applied,view,goal,limit},privateContent:{draft,guide,details,adv,noiseHelp,fold}},'')}catch(e){}
-  syncExports();
-}
-function progress(fraction,title){
- el('progress').value=fraction;el('busymsg').textContent=title+'　'+Math.round(fraction*100)+'%';
-}
-const cancelled=Symbol();
-async function calculate(config,extra={}){
- const ticket=++job;
- const dest={...config},c=toCfg(dest),wantScan=view==='scan';pending=dest;
- const jobs=wantScan?[0,1,2,3,4].map(rankNoise=>({...c,rankNoise})):[c];
- const res=[];
- try{
-  for(const [index,plan] of jobs.entries()){
-   if(ticket!==job)return;
-   const found=bank.get(key(plan));
-   if(found&&!extra.fresh){res.push(found);continue}
-   if(!working){
-    working=true;sync();progress(0,'準備模擬');
-    await new Promise(resolve=>setTimeout(resolve,12));
-   }
-   const title=wantScan?'敏感度分析 '+(index+1)+' / 5':'模擬 '+int(c.reps)+' 輪';
-   const answer=await Lab.run(plan,{progress:x=>{
-    if(ticket!==job)throw cancelled;
-    progress((x+index)/jobs.length,title);
-   }});
-   if(ticket!==job)return;
-   res.push(remember(answer));
-  }
-  if(ticket!==job)return;
-  series=wantScan?res:null;model=wantScan?res[c.rankNoise]:res[0];applied=dest;
-  working=false;paint();
-  if(extra.save)save();
- }catch(e){
-  if(ticket!==job||e===cancelled)return;
-  working=false;view='main';paint();
-  el('notice').textContent='試算未完成，保留原先結果。'+(e?.message||'請再試一次。');
-  el('notice').hidden=false;
- }
-}
-function restore(state){
- const v=state?.modelContent?.ratingC||state?.ratingC||{},p=state?.privateContent||{};
- ++job;working=false;
- const target=clean(v.settings);pending={...target};
- draft=clean(p.draft||target);
- view=['main','scan','depth'].includes(v.view)?v.view:'main';goal=v.goal==='move'?'move':'acc';
- limit=[0,.5,1,2,3,5].includes(v.limit)?v.limit:2;
- guide=p.guide===true;details=p.details===true;adv=p.adv===true;noiseHelp=p.noiseHelp===true;fold=p.fold===true;
- sync();calculate(target);
-}
-for(const k of Object.keys(initial)){
- if(k!=='rankNoise')el(k).addEventListener('change',e=>{
-  draft[k]=k==='kind'?e.target.value:Number(e.target.value);sync();save();
- });
-}
-all('[data-rank]').forEach(b=>b.addEventListener('click',()=>{draft.rankNoise=Number(b.dataset.rank);sync();save()}));
-all('[data-goal]').forEach(b=>b.addEventListener('click',()=>{goal=b.dataset.goal;paint();save()}));
-all('[data-view]').forEach(b=>b.addEventListener('click',()=>{
- if(view===b.dataset.view)return;
- const target=working?pending:applied;
- view=b.dataset.view;guide=false;details=false;
- pending={...target};working=false;sync();calculate(target,{save:true});
-}));
-let pending={...initial};
-el('run').addEventListener('click',()=>{
- pending={...draft};
- calculate(draft,{save:true,fresh:key(toCfg(draft))===key(model.cfg)&&view!=='scan'});
-});
-el('mobile').addEventListener('click',()=>{fold=!fold;sync();save()});
-el('errorbtn').addEventListener('click',()=>{noiseHelp=!noiseHelp;sync();save()});
-el('advanced').addEventListener('click',()=>{adv=!adv;sync();save()});
-el('how').addEventListener('click',()=>{guide=!guide;sync();save()});
-el('explain').addEventListener('click',()=>{details=!details;sync();save()});
-el('limit').addEventListener('change',e=>{limit=Number(e.target.value);paint();save()});
-
-function syncExports(){
- const can=!working && key(toCfg(draft))===key(toCfg(applied));
- el('export').disabled=!can;
- el('export').textContent=can?'下載結果 CSV':'執行後可下載';
-}
-el('export').addEventListener('click',()=>{
- if(working||key(toCfg(draft))!==key(toCfg(applied)))return;
- const fields=['type','kind','n','judges','seed','reps','mu','sd','bias','noise','rankNoise','metric','method','reference','estimate','mcse','simul_low','simul_high','tie_pct','winner','family','k','loss_upper','tolerance'];
- const data=[fields];
- for(const r of (view==='scan'?series:[model])){
-  const c=r.cfg,points=view==='scan'?series.length:1;
-  const head=[c.kind,c.n,c.judges,c.seed,c.reps,c.mu,c.sd,c.bias,c.noise,c.rankNoise];
-  if(view==='depth'){
-   for(const d of r.depths)data.push(['depth',...head,'extra_pairs','R'+d.k,'full',d.extra,d.se,'','',d.tie,'',r.depths.length-1,d.k,d.up,limit]);
-  }else for(const metric of ['acc','move']){
-   const choice=Lab.decision(r,metric,points);
-   const winner=choice.precise&&choice.clear?names[choice.leading]:'未能區分';
-   for(const [j,v] of r.methods.entries())data.push(['method',...head,metric,names[j],'',v[metric],metric==='acc'?v.ase:v.mse,'','',v.tie,winner,3*points,'','','']);
-   for(const p of r.pairs.filter(s=>s.metric===metric)){
-    const w=p.se*Lab.qnorm(1-.025/(3*points));
-    data.push(['paired',...head,metric,names[p.i],names[p.j],p.avg,p.se,p.avg-w,p.avg+w,'',winner,3*points,'','','']);
-   }
-  }
- }
- const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(v=>v.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
- a.download='HengLiang_'+view+'_'+model.cfg.n+'_'+model.cfg.seed+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-});
-theme();restore(history.state);syncExports();
-})();
+if(typeof module!=='undefined')module.exports=Lab;
+if(typeof self!=='undefined'&&typeof document==='undefined')self.onmessage=e=>{
+ try{self.postMessage({result:Lab.run(e.data,p=>self.postMessage({progress:p}))})}
+ catch(err){self.postMessage({error:err.message})}
+};
 </script>
-</div>
-<aside class="bottom"><b>如何開始</b>　先看 12 件作品、8 位獨立評審的情境。把排序額外誤差改為 3 分，按「執行模擬」，比較建議是否改變。準確與穩定兩個目標可以分開查看。<br>本頁為合成資料，四面向等權。16 組、40 人的研究資料可由完整參數版的固定複驗載入。多人團隊、更多量尺及設定檔重載可在<a href="stage5_v1_3_2/simulator.html">完整參數版</a>操作。</aside></div></body></html>
+<script>
+
+const original=JSON.parse(document.getElementById('src').textContent);
+const id=s=>document.getElementById(s),ct=id('ctrl'),res=id('res');
+let src=original,custom=false,tab='compare',st={pair:0,method:'H',tol:2,ref:'within',bias:4,noise:2,goal:'acc'};
+let labs={H:'整體給分',A:'四欄給分',B:'兩欄給分',R:'直接排序',H10:'整體十級',A5:'四欄五級',R15:'完整排序'};
+const choices=(key,label,options,hint='')=>'<div class="field"><span>'+label+hint+'</span><div role="group" class="choices" aria-label="'+label+'">'+options.map(([val,caption])=>'<button data-set="'+key+'" data-val="'+val+'" aria-pressed="'+(String(st[key])===String(val))+'">'+caption+'</button>').join('')+'</div></div>';
+const select=(key,label,options,help='')=>'<div class="field"><div class="lbl"><label for="'+key+'">'+label+'</label>'+help+'</div><select id="'+key+'">'+options.map(([val,caption])=>'<option value="'+val+'" '+(String(st[key])===String(val)?'selected':'')+'>'+caption+'</option>').join('')+'</select></div>';
+const h=(label,title,note,stat,unit)=>'<div class="hero"><div><small>'+label+'</small><h2>'+title+'</h2><p>'+note+'</p></div>'+(stat?'<div class="num"><strong>'+stat+'</strong><span>'+unit+'</span></div>':'')+'</div>';
+const tbl=(header,body,small=false)=>'<table'+(small?' class="smalltable"':'')+'><thead><tr>'+header.map(k=>'<th scope="col">'+k+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+const terms={
+ acc:['配對準確率','任選兩件作品，看它們的評選先後與模擬品質是否一致。排對得 1 分，同分得半分，排反得 0 分。例如 16 件作品共有 120 對。','畫面上的百分比指所有配對的平均得分率，不能解讀成整張名單完全正確的機率。'],
+ move:['平均絕對名次變動','同一件作品換一批評審後，名次差的絕對值，再對所有作品和模擬輪次取平均。越小通常越穩。','由第 2 名變成第 5 名，記為變動 3 名。若所有作品都同分，變動也會是 0，因此須一起讀同分率。'],
+ tie:['配對同分率','彙整完所有評審意見後，兩件作品同分的配對占比。','同分多時，名次可能看起來很穩，但評審其實分不出先後。'],
+ ci:['95% 同時信賴區間','以同一輪中兩種方法的差，估計平均差的不確定性。因為同時查看多組比較，區間經過 Bonferroni 校正。','若差值區間跨過 0，資料還不足以確定高下。區間只反映有限輪次產生的波動，沒有包含模型與真人評選的差異。'],
+ pp:['百分點','兩個百分比直接相減所得的差。','從 95% 增加到 96%，提高了 1 個百分點。'],
+ method:['分項與整體給分','四個品質面向等權。整體法先取四項平均再分級。兩欄法將四項分成兩組，各自平均後分級，預設為 AB 及 CD。四欄法逐一分級再平均。','直接排序只交回相對名次，由主辦人依名次計點。它不提供每件作品在原量尺上的分數。'],
+ depth:['排序深度','每位評審看完所有可評作品後，依序列出前幾名。例如每人評 15 件時，完整排序從 14 點遞減至 0 點，未列名的作品均分剩餘點數。','排前八名仍要看完 15 件作品。它減少要列的名次，沒有測量可節省的時間。'],
+ loss:['平均額外錯序','相較參考規則，每輪的所有配對平均多排錯幾對。同分算半對損失。容許值由主辦人決定。','以 120 對為例，容許平均多錯 2 對，約等於可接受配對準確率少 1.67 個百分點。它不是每一輪都不超過 2 對的保證。'],
+ upper:['單側 95% 同時上限','用模擬結果估計平均額外錯序的上界，並校正同時檢查多個候選方案的影響。','若上限是 1.9 對，低於容許值 2 對，這個方案即可按準確率判為達標。'],
+ ref:['比較基準','和未分級的平均分相比，可估計分級帶來的損失。和完整排序相比，可觀察相對於全排的差距。','若改變參考規則，原本同一個候選方案的準確率維持原值，改變的是它與基準的差。'],
+ bias:['評審寬嚴差異','有人普遍給高分，有人普遍給低分。本模型用評審固定加減分的標準差描述彼此的寬嚴差距。','數值越大，評審間的差距越明顯。它與同一位評審對單件作品的判斷誤差不同。'],
+ noise:['排序額外誤差','用額外的隨機波動模擬評審比較多件作品時可能記錯先後。只在排序前加入，數值為誤差的標準差。','設定 3 分不會固定扣掉 3 分。它代表一種假設情境，尚未拿真人疲勞資料校準。'],
+ sens:['敏感度分析','改變假設或參數，觀察原本的建議是否跟著改變。','每次選定評審寬嚴差異後，圖上比較七種排序誤差設定。折線只連接測到的點。'],
+ mcse:['蒙地卡羅標準誤','描述模擬只跑有限輪次，導致平均估計值的隨機波動。此處用每輪差值的樣本標準差除以輪數的平方根。','標準誤越小，這次模擬的數值越精確。增加輪次無法修正不切合現實的假設。']
+};
+const tip=k=>'<button type="button" class="tip" data-info="'+k+'" aria-label="說明'+terms[k][0]+'"></button>';
+const term=(k,tx)=>'<span class="term">'+tx+tip(k)+'</span>';
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-info]');if(!el)return;
+ const k=el.dataset.info,d=id('help');
+ id('help-title').textContent=k==='all'?'名詞說明':terms[k][0];
+ id('help-text').innerHTML=k==='all'?'<dl>'+Object.values(terms).map(a=>'<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>').join('')+'</dl>':'<p>'+terms[k][1]+'</p><div class="cue">'+terms[k][2]+'</div>';
+ d.showModal();d.scrollTop=0;
+});
+id('help').addEventListener('click',e=>{const r=id('help').getBoundingClientRect();if(e.target===id('help')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))id('help').close()});
+
+
+const paramList=[
+ ['kind','評選情境',[['peer','團隊互評'],['external','外部評審']]],
+ ['n','作品數',3,40],['judges','每批評審人數',1,200],['weight','評審權重',[['group','先組內平均，組間等權'],['person','每人等權']]],
+ ['sizes','各組人數（依作品順序，以逗號分隔）','text'],
+ ['reps','模擬輪數',100,10000],['bias','評審寬嚴標準差',0,20,'any'],['noise','單項判斷誤差標準差',0,20,'any'],['rankNoise','排序額外誤差標準差',0,6],
+ ['cols','分項欄數',[[4,'四欄'],[2,'兩欄']]],['pair','兩欄分組',[['AB','AB 和 CD'],['AC','AC 和 BD'],['AD','AD 和 BC']]],
+ ['a','分項每欄級數',2,20],['h','整體評分級數',2,20],
+ ['shape','品質分布',[['normal','常態'],['uniform','均勻']]],['mu','平均品質（分）',45,85,'any'],['sd','品質標準差',.5,12,'any'],['rho','面向相關係數',0,.95,'any'],['halo','誤差相關係數',0,1,'any'],['seed','亂數種子',0,4294967295]
+];
+const field=k=>id('par_'+k);
+for(let [i,[k,label,opt,hi,step=1]] of paramList.entries()){
+ let sel=Array.isArray(opt),outer=document.createElement('label');
+ if(k==='sizes')outer.className='wide';
+ outer.innerHTML=label+(sel?'<select>'+opt.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select>':'<input required '+(opt==='text'?'type="text" maxlength="160"':'type="number" min="'+opt+'" max="'+hi+'" step="'+step+'" placeholder="'+opt+'–'+hi+'"')+'>');
+ outer.lastElementChild.id='par_'+k;
+ id(i<9?'mainfields':'morefields').append(outer)
+}
+let wk=null;
+function updateForm(){
+ const peer=field('kind').value==='peer';
+ for(const [k,flag] of [['sizes',peer],['weight',peer],['judges',!peer],['pair',field('cols').value==='2']])field(k).parentElement.hidden=!flag;
+ id('cost').textContent=(peer?'每件作品對應一組，組員不評自組。每組 1 至 20 人，總數至多 200 人。':'外部評審評閱全部作品。')+' 自訂結果在此裝置計算，與正式分析使用不同亂數演算法。增加輪數可減少模擬波動。'
+}
+function formConfig(){
+ let c={...original.config};
+ for(let [k,l,o,hi,step=1] of paramList){
+  let el=field(k); if(el.parentElement.hidden)continue;
+  if(!el.checkValidity()){
+   if(id('more').contains(el))id('more').open=true;
+   el.focus();throw Error(k==='sizes'?'請填寫各組人數。':l+'應為 '+o+' 至 '+hi+(step===1?' 的整數。':'。'))
+  }
+  c[k]=k==='sizes'?el.value.trim().split(/[,，\s]+/).map(Number):typeof c[k]==='number'?Number(el.value):el.value
+ }
+ if(c.kind==='peer'){
+  if(c.sizes.length!==c.n||c.sizes.some(v=>!Number.isInteger(v)||v<1||v>20))throw Error('請對應 '+c.n+' 件作品，填入相同數量的各組人數（1 至 20）。');
+  c.judges=c.sizes.reduce((a,b)=>a+b,0);
+  if(c.judges>200)throw Error('總人數不可超過 200。');
+ }else{c.sizes=[];c.weight='person'}
+ return c
+}
+function openForm(){
+ let c=src.config;
+ for(let [k] of paramList)field(k).value=k==='sizes'?(c.sizes.length?c.sizes:Array(c.n).fill(1)).join(','):c[k];
+ id('more').open=false;id('notice').textContent='';updateForm();id('custom').showModal();id('custom').scrollTop=0
+}
+id('params').addEventListener('input',e=>{
+ if(e.target===field('n')&&field('kind').value==='peer'&&field('n').checkValidity()){
+  let q=+field('n').value;
+  field('sizes').value=(q===16?original.config.sizes:Array(q).fill(1)).join(',')
+ }
+ updateForm()
+});
+function stop(){
+ if(wk)wk.terminate();wk=null;
+ id('params').querySelectorAll('input,select,button:not(#cancel)').forEach(e=>e.disabled=false);
+ id('bar').hidden=true;id('cancel').textContent='關閉'
+}
+function apply(data){
+ src=data;custom=src!==original;
+ st={...st,goal:custom?st.goal:'acc',ref:'within',bias:src.config.bias,noise:tab==='stress'||custom?src.config.rankNoise:2};
+ if(!custom){st.noise=2;st.method='H';st.tol=2;tab='compare'}
+ res.innerHTML='';id('custom').close();render()
+}
+id('custom').oncancel=stop;id('cancel').onclick=()=>{stop();id('custom').close()};id('reset').onclick=()=>apply(original);
+id('params').onsubmit=e=>{
+ e.preventDefault();if(wk)return;
+ function fail(s){stop();id('notice').textContent=s}
+ try{
+  const c=formConfig(),file=URL.createObjectURL(new Blob([id('worker').textContent],{type:'text/javascript'}));
+  wk=new Worker(file);URL.revokeObjectURL(file);
+  id('params').querySelectorAll('input,select,button:not(#cancel)').forEach(e=>e.disabled=true);
+  id('notice').textContent='開始計算';id('bar').hidden=false;id('bar').value=0;id('cancel').textContent='停止計算';
+  wk.onmessage=ev=>{
+   let a=ev.data;
+   if(a.error)return fail(a.error);
+   if(a.result){stop();apply(a.result);return}
+   id('bar').value=a.progress;id('notice').textContent='模擬中 '+Math.floor(a.progress*100)+'%'
+  };
+  wk.onerror=()=>fail('瀏覽器未完成計算。可先還原基準，再減少輪數重試。');
+  wk.postMessage(c);
+ }catch(err){fail(err.message)}
+};
+const activeGrid=(bias,t)=>src.grid[custom?t:bias+'_'+t];
+function exportData(){
+ let blob=new Blob([JSON.stringify({version:'2.0',page:tab,view:st,units:{acc:'percent',move:'rank',tie:'percent',tests:'method indices [0=part,1=overall,2=rank], metric 0=accuracy pp or 1=move, estimate, lower, upper, mcse',levels:'accuracy, movement, tie, extra pair loss, mcse, simultaneous upper, score MAE (null for ranking)'},...src},null,2)],{type:'application/json'});
+ let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='G10_'+(custom?'custom':'base')+'_'+src.config.seed+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),8000)
+}
+const fmt=v=>v.toFixed(3);
+function controls(){
+ const c=src.config,peer=c.kind==='peer',m=c.n-(peer?1:0),P=c.n*(c.n-1)/2;
+ labs={H:'整體給分',B:'兩欄給分',A:'四欄給分',R:'直接排序',0:(c.cols===4?'四欄':'兩欄')+c.a+'級',1:'整體'+c.h+'級',2:'完整排序'};
+ if(c.cols===4&&c.a===5)labs[0]='四欄五級';if(c.h===10)labs[1]='整體十級';
+ id('summary').innerHTML='<b>'+(custom?'自訂結果':'正式基準')+' · '+(peer?'團隊互評':'外部評審')+'</b><span>'+c.n+' 件作品</span><span>兩批各 '+c.judges+' 位評審</span><span>每人評 '+m+' 件</span><span>'+c.reps.toLocaleString('en-US')+' 輪</span><div class="period"><button id="edit" class="act">自訂模擬</button><button id="export" class="act mild">匯出結果</button></div>';
+ id('edit').onclick=openForm;id('export').onclick=exportData;
+ id('foot').textContent='第 10 組　程毓庭　｜　合成資料　·　'+src.engine+'　·　種子 '+c.seed+'　·　'+(custom?'自訂分析，未修改正式資料':'2026 年 12 月核對結果，按「自訂模擬」可重新計算');
+ id('pages').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+ const metric=choices('goal','主要指標',[['acc','準確度'],['move','穩定性']]);
+ if(tab==='enough'){
+ ct.innerHTML='<h2>選票設定</h2>'+select('method','評選方式',[['H','整體給分（一欄）'],['B','分項給分（兩欄）'],['A','分項給分（四欄）'],['R','直接排序']],tip('method'))+
+ choices('tol','容許額外錯序',[[1,'1 對'],[2,'2 對'],[3,'3 對']],tip('loss'))+'<p class="choicehelp">每 '+P+' 對作品平均容許多錯幾對</p>'+(st.method==='R'?'<hr><p>比較基準　完整排序（'+m+' 名）'+tip('depth')+'</p>':select('ref','比較基準',[['within','未分級的平均分'],['all_R15','完整排序（'+m+' 名）']],tip('ref')))+'<hr><p>依準確率篩選。寬嚴標準差 '+c.bias+' 分，排序額外誤差 '+c.rankNoise+' 分。</p>';
+ }else if(tab==='stress'){
+ ct.innerHTML='<h2>敏感度分析'+tip('sens')+'</h2>'+metric+(custom?'<p class="asideText">寬嚴標準差固定為 '+c.bias+' 分。可透過自訂模擬更改。</p>':choices('bias','評審寬嚴差異',[[2,'2 分'],[4,'4 分'],[8,'8 分']],tip('bias')))+select('noise','排序額外誤差',Array.from({length:7},(_,i)=>[i,i+' 分']),tip('noise'))+'<p class="choicehelp">兩項參數均以標準差表示。</p><hr><p>此頁的比較不會改動前兩頁的設定。圖中追蹤完整排序與整體給分的差距。</p>';
+ }else{
+ ct.innerHTML='<h2>比較設定</h2>'+metric+'<hr><div class="field"><span>評選條件'+tip('method')+'</span></div><p>四面向等權。三種選票共用同一批作品與評審判斷。</p><p class="descr">作品品質標準差　'+c.sd+' 分<br>評審寬嚴差異　　　'+c.bias+' 分'+tip('bias')+'<br>單項判斷誤差　　　'+c.noise+' 分<br>排序額外誤差　　　'+c.rankNoise+' 分'+tip('noise')+'</p>';
+ }
+ if(custom)ct.innerHTML+='<hr><button class="info-btn" id="back">還原正式基準</button>';
+ if(custom)id('back').onclick=()=>apply(original)
+}
+
+
+const signed=(v,n=3)=>(v>0?'+':'')+v.toFixed(n);
+const plot='<div class="chart" id="plot"></div>';
+let drawing;
+function calc(){
+ const open=!!res.querySelector('details[open]');
+ const {method:m,goal,bias,noise,tol:t}=st,c=src.config,M=c.n-(c.kind==='peer'?1:0),P=c.n*(c.n-1)/2;
+ const g=goal==='acc',unit=g?'百分點':'名',what=g?'配對準確率':'平均名次變動';
+ let caption='',inside='';
+ if(tab==='enough'){
+  const r=m==='R',ref=r?'within':st.ref,source=src.levels[ref],xs=Object.keys(source).filter(k=>k[0]===m).map(k=>+k.slice(1)).sort((a,b)=>a-b);
+  const a=n=>source[m+n],good=xs.filter(k=>a(k)[5]<=t),best=good[0],stable=xs.find(n=>xs.every(k=>k<n||a(k)[5]<=t)),v=a(best);
+  const label=n=>r?'前 '+n+' 名':n+' 級',refname=r||ref==='all_R15'?'完整排序':'未分級平均分';
+  const burden=r?'看完 '+M+' 件作品，'+(best===M?'保留完整排序':'依序列出'+label(best)):'每人填 '+({H:M,B:2*M,A:4*M}[m])+' 格';
+  caption=v?h('最低達標設定',labs[m]+'　'+label(best),burden+'。與'+refname+'相比，平均'+(v[3]>=0?'多':'少')+'錯 '+fmt(Math.abs(v[3]))+' 對。',v[0].toFixed(2)+'%',term('acc','配對準確率')):h('容許平均多錯 '+t+' 對','未找到可確認的級數','2 至 20 級的錯序上限皆超過門檻。可更改比較基準或容許值。');
+  let names=[r?'排序深度':'評分級數','準確率','上限（對）','判斷'];
+  const verdict=n=>a(n)[5]<=t?'達標':2*a(n)[3]-a(n)[5]>t?'超標':'未確定';
+  const row=n=>'<tr class="'+(n===best?'sel':'')+'"><td>'+label(n)+'</td><td>'+a(n)[0].toFixed(2)+'%</td><td>'+fmt(a(n)[5])+'</td><td>'+verdict(n)+'</td></tr>';
+  const ns=xs.filter(n=>Math.abs(n-(best||xs.at(-1)))<=3);
+  drawing={type:'depth',xs:ns,vs:ns.map(n=>a(n)[5]),best,limit:t,caption:r?'列出的名次數（名）':'每欄級數（級）'};
+  const guide=v?((a(best-1)?label(best-1)+'的上限為 '+fmt(a(best-1)[5])+' 對，':'')+label(best)+'的上限為 <b>'+fmt(v[5])+' 對</b>。'+(best===xs.at(-1)?'僅最後一個設定達標。':best===stable?'其後受測設定也都達標。':stable?'自'+label(stable)+'起持續達標。':'之後有設定未達標，請查明細。')):'圖中顯示最後四級。所有級數的判斷見下表。';
+  inside='<div class="mini"><h3>額外錯序的單側 95% 同時上限（對）'+tip('upper')+'</h3><span class="legend">虛線為容許值 '+t+' 對</span></div>'+plot+
+  '<div class="guide">'+guide+'</div>'+(v?'<p class="note">平均名次變動 '+fmt(v[1])+' 名'+tip('move')+'　配對同分率 '+v[2].toFixed(2)+'%'+tip('tie')+'</p>':'')+
+  '<details><summary>統計明細與全部'+(r?'排序深度':'級數')+'</summary><p>每個比較基準分別對 57 種給分與 '+(M-1)+' 種縮短名單做單側 Bonferroni 校正。上限不高於門檻即達標，另以單側下限超過門檻標示超標，其他為未確定。'+(v?label(best)+'的蒙地卡羅標準誤'+tip('mcse')+'為 '+fmt(v[4])+' 對。':'')+(r?'未列名者均分剩餘點數。':'分級前四個面向等權，兩欄配法為 '+c.pair+' 與其餘兩項。')+'</p>'+tbl(names,xs.map(row).join(''),true)+'</details>';
+ }else{
+  const base=tab==='compare',v=activeGrid(base?c.bias:bias,base?c.rankNoise:noise),keys=[0,1,2],w=g?v.aw:v.mw,i=keys.indexOf(w);
+  const estimates=v.tests.filter(r=>r[2]===(g?0:1));
+  const disp=val=>g?val.toFixed(2)+'%':fmt(val)+' 名';
+  const table='<div class="bigtable">'+tbl(['評選方式',term('acc','準確率'),term('move','名次變動'),term('tie','同分率')],keys.map((k,j)=>'<tr class="'+(j===i?'sel':'')+'"><td>'+labs[k]+'</td><td>'+v.acc[j].toFixed(2)+'%</td><td>'+fmt(v.move[j])+' 名</td><td>'+v.tie[j].toFixed(2)+'%</td></tr>').join(''))+'</div>';
+  const tag=i<0?w==='precision'?'模擬精度不足，暫不推薦':'尚無法區分'+(g?'最準確':'最穩定')+'的方式':labs[w]+(g?'的配對準確率最高':'的平均名次變動最小');
+  const reason=w==='precision'?'增加輪數可降低模擬標準誤，未必能區分優劣。':i<0?'領先差距的區間包含 0。請查看統計明細。':'';
+  caption=h('',tag,reason||(base?(g?'每兩件作品比較先後，排對得 1 分，同分得半分。':'換一批評審後，同一件作品平均移動幾名。越小越穩。'):'寬嚴差異 '+bias+' 分，排序額外誤差 '+noise+' 分。'),i<0?'':disp(v[goal][i]),term(goal,what));
+  let details='<p>以 '+c.reps+' 輪配對差估計平均。每指標在 '+(custom?'7':'21')+' 個情境各比較三組，以 Bonferroni 校正。下表單位為'+unit+'，區間僅反映模擬波動。</p>'+tbl(['前者減後者','平均差','下限','上限'],estimates.map(t=>'<tr><td>'+labs[t[0]]+' − '+labs[t[1]]+'</td>'+t.slice(3,6).map(n=>'<td>'+signed(n)+'</td>').join('')+'</tr>').join(''),true)+'<p>三組差的個別 95% 半寬最大為 '+(1.959964*Math.max(...estimates.map(t=>t[6]))).toFixed(4)+' '+unit+'，目標 '+(g?'0.10':'0.02')+'。精度合格且同時優於兩法才判為領先。大量同分也可能使名次變動變小。</p>';
+  if(base){
+   drawing={type:'compare',tests:estimates,metric:goal};
+   let row=estimates[0],delta=row[3],pos=delta>=0;
+   let say='完整排序減'+labs[1]+'的差為 <b>'+signed(delta)+' '+unit+'</b>。'+(g?'相當於每 '+P+' 對平均'+(pos?'多':'少')+'排對 '+(Math.abs(delta)*P/100).toFixed(2)+' 對。':'數值為負時，完整排序的名次變動較小。');
+   let a=src.levels.within[(c.cols===4?'A':'B')+c.a],o=src.levels.within['H'+c.h];
+   inside='<div class="mini"><h3>'+what+'差（'+unit+'）'+(g?tip('pp'):'')+'</h3><span class="legend">點為平均差，橫線為 95% 同時信賴區間'+tip('ci')+'</span></div>'+plot+
+   '<p class="guide">'+say+'</p>'+table+'<details><summary>統計明細與模型限制</summary>'+details+'<p>若每件作品需要原量尺的分數，請比較兩種給分。分項與整體的平均絕對分數誤差分別為 '+fmt(a[6])+'、'+fmt(o[6])+' 分。直接排序只產生相對名次。'+(c.a!==c.h?'兩種給分的欄數、級數都不同，請勿將差距只歸因於分項。':'兩種給分的每欄級數相同，平均分可取的值仍可能不同。')+'</p></details>';
+  }else{
+   const list=Array.from({length:7},(_,j)=>activeGrid(bias,j).tests[g?0:1]),row=list[noise];
+   drawing={type:'stress',xs:[0,1,2,3,4,5,6],vs:list.map(t=>t[3]),ranges:list,best:noise,caption:'排序額外誤差的標準差（分）'};
+   inside='<div class="mini"><h3>完整排序減'+labs[1]+'（'+unit+'）</h3><span class="legend">'+(g?'正值表示完整排序較準':'負值表示完整排序較穩')+'</span></div>'+plot+
+   '<p class="guide">誤差 '+noise+' 分時，'+what+'差為 <b>'+signed(row[3])+' '+unit+'</b>，95% 同時信賴區間'+tip('ci')+'為 ['+signed(row[4])+', '+signed(row[5])+']。</p>'+
+   '<details><summary>三種評法與統計明細</summary>'+table+details+'<p>上圖只連接實際測點，短直線為信賴區間。</p>'+tbl(['誤差（分）','平均差','下限','上限'],list.map((ts,j)=>'<tr><td>'+j+'</td>'+ts.slice(3,6).map(q=>'<td>'+signed(q)+'</td>').join('')+'</tr>').join(''),true)+'</details>';
+  }
+ }
+ res.innerHTML=caption+'<div class="body">'+inside+'</div>';
+ if(open&&res.querySelector('details'))res.querySelector('details').open=true;
+ draw();
+}
+function ticks(t){
+ let lo=Math.min(0,...t.map(j=>j[4])),hi=Math.max(0,...t.map(j=>j[5])),range=hi-lo||.1;
+ const h=[.001,.002,.005,.01,.02,.05,.1,.2,.25,.5,1,2,3,5,10,15,20,30,50,100].find(z=>z>=range/4.1)||100;
+ return Array.from({length:Math.max(2,Math.ceil(hi/h)-Math.floor(lo/h)+1)},(_,i)=>+((Math.floor(lo/h)+i)*h).toFixed(4))
+}
+function draw(){
+ const el=id('plot');if(!el||!drawing)return;
+ const W=Math.floor(el.getBoundingClientRect().width);if(W<150)return;
+ const slim=W<500,a=drawing,comp=a.type==='compare',H=comp?(slim?211:174):221;
+ const teal='#006a60',clay='#a54621',ink='#17364c',low='#466074',line='#d7e3e8';
+ let s='';
+ const ln=(x,y,X,Y,c=line,w=1,d='')=>s+='<line x1="'+x+'" x2="'+X+'" y1="'+y+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" '+(d?'stroke-dasharray="'+d+'"':'')+'/>';
+ const tx=(x,y,t,align='start',c=low,sz=12,bold=400)=>s+='<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+c+'" font-size="'+sz+'" font-weight="'+bold+'">'+t+'</text>';
+ const dot=(x,y,r,color,diamond=false)=>s+=(diamond?'<path d="M'+x+' '+(y-r)+'l'+r+' '+r+' -'+r+' '+r+' -'+r+' -'+r+'z" fill="'+color+'"/>':'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>');
+ let alt='';
+ if(comp){
+  const g=a.metric==='acc',l=slim?21:161,r=slim?W-22:W-76,areas=ticks(a.tests),x=n=>l+(r-l)*(n-areas[0])/(areas.at(-1)-areas[0]),y=j=>slim?40+54*j:29+42*j;
+  for(let v of areas){if(!slim)ln(x(v),10,x(v),y(2)+16,v===0?ink:line,v===0?1.25:1);else for(let j=0;j<3;j++)ln(x(v),y(j)-9,x(v),y(j)+9,v===0?ink:line);tx(x(v),y(2)+32,v,'middle',low,12)}
+  for(let j=0;j<a.tests.length;j++){
+   const [p,q,m,v,lo,hi]=a.tests[j],yy=y(j),co=g?v>0?teal:clay:v<0?teal:clay,who=labs[p]+' − '+labs[q];
+   tx(0,slim?yy-18:yy+4,who,'start',ink,slim?12:13,500);
+   tx(W-1,slim?yy-18:yy+4,signed(v),'end',co,13,650);
+   if(slim)ln(l,yy,r,yy);
+   ln(x(lo),yy,x(hi),yy,co,2);for(const n of [lo,hi])ln(x(n),yy-6,x(n),yy+6,co,1.5);
+   dot(x(v),yy,4,co,co===clay);
+   alt+=who+'平均差'+signed(v)+'，區間'+signed(lo)+'至'+signed(hi)+'。';
+  }
+  tx((r+l)/2,H-6,g?'正值表示前者較準':'負值表示前者較穩','middle',low,12);
+ } else {
+  const d=a.type==='depth',l=42,r=W-21,b=166,t=24;
+  const mn=d?Math.min(0,...a.vs):Math.min(0,...a.ranges.map(row=>row[4])),mx=d?Math.max(a.limit,...a.vs):Math.max(0,...a.ranges.map(row=>row[5]));
+  let step=[.01,.02,.05,.1,.2,.25,.5,1,2,3,4,5,6,8,10,20,50,100,200,400].find(v=>v>=(mx-mn)/5.5)||500;
+  const bot=Math.floor(mn/step),top=Math.max(bot+1,Math.ceil(mx/step)),y=v=>b-(b-t)*(v/step-bot)/(top-bot),x=j=>l+(r-l)*j/(a.xs.length-1);
+  if(d)s+='<rect x="'+l+'" width="'+(r-l)+'" y="'+y(a.limit)+'" height="'+(b-y(a.limit))+'" fill="#e9f6f2"/>';
+  for(let v=bot;v<=top;v++){ln(l,y(v*step),r,y(v*step),v===0?low:line);tx(l-8,y(v*step)+4,Number((v*step).toFixed(2)),'end',low,11.5)}
+  if(d)ln(l,y(a.limit),r,y(a.limit),clay,1.6,'5 3');
+  for(let j=1;j<a.xs.length;j++)ln(x(j-1),y(a.vs[j-1]),x(j),y(a.vs[j]),d?teal:ink,2);
+  a.vs.forEach((v,j)=>{
+    const px=x(j),py=y(v),k=a.xs[j],chosen=k===a.best,co=(d?v<=a.limit:(st.goal==='acc'?v>0:v<0))?teal:clay;
+    if(chosen)s+='<circle cx="'+px+'" cy="'+py+'" r="8.5" fill="white" stroke="'+co+'" stroke-width="1.8"/>';
+    dot(px,py,4,co,co===clay);
+    if(!d){const a1=y(a.ranges[j][4]),a2=y(a.ranges[j][5]);ln(px,a1,px,a2,ink,1.25);for(let yy of [a1,a2])ln(px-3,yy,px+3,yy,ink,1.2)}
+    if(chosen)tx(px,py-(py>t+22?16:13),d?v.toFixed(3):signed(v),j===0?'start':j===a.vs.length-1?'end':'middle',ink,12.5,700);
+    tx(px,b+20,k,'middle',chosen?teal:low,12,chosen?700:400);
+    alt+=(d?String(k):k+' 分')+'，'+v.toFixed(3)+'。';
+  });tx((l+r)/2,H-8,a.caption,'middle',low,12);
+ }
+ el.innerHTML='<svg role="img" aria-label="'+alt+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+}
+window.addEventListener('resize',()=>requestAnimationFrame(draw));
+function render(){controls();calc()}
+id('pages').addEventListener('click',e=>{let b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;res.innerHTML='';render()});
+ct.addEventListener('click',e=>{let b=e.target.closest('[data-set]');if(!b)return;st[b.dataset.set]=b.dataset.set==='goal'?b.dataset.val:+b.dataset.val;b.parentElement.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',v===b));calc()});
+ct.addEventListener('change',e=>{let b=e.target;st[b.id]=b.id==='noise'?+b.value:b.value;if(b.id==='method'){controls();id(b.id).focus()}calc()});
+render();
+</script></body></html>

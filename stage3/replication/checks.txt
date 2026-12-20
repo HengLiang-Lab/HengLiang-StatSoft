@@ -1,9 +1,0 @@
-run replication
-unique rows 1205000
-matched cases 13
-audited class-methods 482
-largest numerical discrepancy 1.54321000422897e-14
-tolerance 1e-10
-PASS - full tie, tied reference, reversed second panel, 14 vs 15
-REJECTED as expected - duplicate, missing count, invalid pair count, empty, negative move
-precision met in 13 of 13 cases

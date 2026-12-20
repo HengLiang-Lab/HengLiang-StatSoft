@@ -1,41 +1,50 @@
-# 衡量｜三種評選制度的排名準確度與穩定性
+# 衡量　評選制度模擬器 v2.0
 
-主辦人要決定每位評審如何給分、排到第幾名。這份固定版本包含可離線重算的示範、Python 生成器、R 配對分析、實驗資料、查核紀錄。用瀏覽器直接開啟 HengLiang.html，完整設定及固定複驗在 stage5_v1_3_2/simulator.html。無須登入或付費 API。報告與影片由課程成果包管理。
+怎麼評、評到什麼程度才夠？  
+分項給分、整體給分與直接排序之模擬比較
 
-## 作者與責任
+115-1 程式設計與統計軟體｜第 10 組　程毓庭。作者選定假設、控制變因、介面與試用方向。Codex 協助實作、統計查核及文件整理。公開與使用範圍依作者授權及課程安排，原始試用與個人資料不在此處。本程式無需提交真實分數，無付費 API。過去工作依舊檔與修正紀錄保存，版本提交為實際本機封裝時間。
 
-G10　程毓庭 提出題目與寬嚴假設、決定四面向與情境、審查顯示方式、手算並列及整合成果。Codex 協助實作、重跑、圖表和整理。獨立使用者試用只作介面回饋。檔案組合與版本標記由本機整理，早期研究階段以原始版本檔和修正紀錄保存，Git 記錄起自本次本機封裝。未將過去的討論日期當成提交時間。
+## 直接操作
+
+下載固定版並完整解壓，在包含 run.py 的資料夾以現代瀏覽器直接開啟 HengLiang.html，不需登入、網路或伺服器。若從成果包進入，程式在 repro/code，另有相同的 demo/HengLiang.html。固定版在最上方顯示「正式基準」，其數值來自 R 查核表。
+
+1. 在「評選方式比較」查看三法與區間。基準準確率依四欄五級、整體十級、完整排序為 95.54%、96.04%、97.36%。切換穩定性看平均名次變動，並搭配同分率。
+2. 在「評分級數與排序深度」選容許 2 對及預設比較基準，依序得到整體 9 級、兩欄 7 級、四欄 6 級、前 8 名。給分比未分級平均，名次比全排。每個門檻只保證模型中估計的平均損失上限符合要求，不代表實際每輪都如此。
+3. 「敏感度分析」在寬嚴 4 分時，調整排序誤差 2 和 3 分可看到完整排序相對整體十級的準確率差由正轉負。該頁操作不影響另外兩頁。
+4. 點「自訂模擬」。例選外部評審、12 件、8 人、1,200 輪，排序誤差 2 分，進階改為兩欄 AD 與 BC、每欄 7 級、整體 9 級、種子 920。結果可能因精度不足暫不推薦，仍可檢視與下載 JSON。每次重新模擬皆由瀏覽器現算並覆蓋暫存畫面，關閉後不保存。每次自訂只在當次選定的寬嚴下計算 7 個排序誤差值。還原正式基準可回到原表。
+5. 作品 3–40 件、評審總數 1–200 人、團隊每組 1–20 人，輪數 100–10,000。改互評作品數後請檢查各組人數。模型假定每位評審看完可評作品，評審人數多或裝置較慢可先用少量輪數檢查，隨時停止。若網頁預覽禁用本機計算，下載後直接用 Chrome 開啟。固定結果亦收錄於 results。
 
 ## 建立環境
 
-實測 Windows x64，Python 3.12.14、NumPy 2.3.5、R 4.6.1、renv 1.3.1、Node.js 24.22.3。建議用這些版本，預留約 1 GB。先解壓整個版本，保留 .Rprofile 等隱藏檔。在有 run.py 的目錄開啟終端機。確定 Rscript、node 與 Python 能從終端機叫用。Windows PowerShell 範例如下。
+本機 Windows 11 x64，Python 3.12.14、NumPy 2.3.5、R 4.6.1、renv 1.3.1、Node.js 24.22.3。先安裝這些執行環境，把 Rscript 與 node 加入 PATH，保留 .Rprofile 及 renv。首次建置需要套件來源或快取。建議留 1 GB 可用空間。在解壓後含 run.py 的目錄執行下列 PowerShell 指令。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Rscript -e "renv::restore(prompt = FALSE)"
 Rscript -e "renv::status()"
-.\.venv\Scripts\python.exe -B run.py check
-.\.venv\Scripts\python.exe -B run.py quick
-.\.venv\Scripts\python.exe -B run.py full
-Rscript --vanilla plot.R
+.\.venv\Scripts\python.exe -B run.py --check
+.\.venv\Scripts\python.exe -B run.py --quick
+.\.venv\Scripts\python.exe -B run.py --full
 ```
 
-macOS 或 Linux 可改用 python3 和 .venv/bin/python。若未將 R 加入 PATH，可對 quick、full 加上 --rscript 並提供 Rscript 路徑。初次還原 renv 及安裝 NumPy 需要套件來源或本機快取，建置費用由環境決定。數值分析只使用 base R 與隨附標準套件，重建時使用 --vanilla 排除個人設定。若無網路，可先以原始表及瀏覽器核對；已備上述軟體與 NumPy 就能離線重跑。字型或不同 R 裝置會改變圖中中文寬度，必要時改用支援繁體中文的系統字型。無伺服器、憑證或雲端模型依賴。
+R 的計算只用標準套件，入口刻意以 --vanilla 排除個人設定。R 的工作目錄和引數採相對路徑。無需連線重跑。其他平台可使用 python3 和 .venv/bin/python，請自行驗證平台差異。Windows 若缺路徑，先確認 Get-Command Rscript,node。不得啟用 Python 的 -O 模式。
 
-## 如何驗收
+## 驗收輸出
 
-1. check 依 files.sha256 檢查檔案。若失敗請從原始 ZIP 再解壓至新目錄，避免試算表自行改動 CSV。Git 請保留原換行。完整性比對不能取代計算檢驗。
-2. quick 在全新工作目錄執行每情境 40 輪，約 7 秒。應見 unique rows 9640、audited class-methods 482、PASS quick。查看主控台 Output 指向的 stage3/quick/checks.txt。此項只驗流程。
-3. full 約 5 分半，實際依機器而異。記下 Output 的新工作目錄，可用 --work 指定另一個空資料夾。它重建 stage3/replication 與 stage5/evidence，執行 Python、R、Node 核對及失敗測試，最後應見 PASS full。快照保留原位。13 情境各 5,000 輪，含對照共 1,205,000 列，核心 195,000 列。基準 R15 準確率 97.43142%，變動 0.50194 名，容許平均多錯 2 對時，基準前 8 名，全情境前 10 名。輸出 CSV 整體比較絕對差小於 1e-9，獨立重算主表門檻 1e-10。方法排序或門檻判斷須相同。請保留首次差異而非放寬容差。先看 Python 及 NumPy 版本，再查排序、截斷、亂數設定及鍵順序。
-4. plot.R 讀取目前目錄內三份固定結果表，產生 figures/noise.png、depth.png。要畫新結果，將此檔複製到 full 列出的工作目錄後在那裡執行。寬嚴 4 分下，完整排序相對整體十級的準確率差由誤差 2 分的 +0.296 百分點，到 3 分的 −0.675 百分點。
-5. 單獨測試技能可執行 python stage4/tests/skill_cases.py。第一次 7,712 列 PASS，第二次加重複列必須 STOP 並指出第 2、7714 行。技能說明在 stage4/skills/peer-assessment-check/SKILL.md。node checks/verify_ui_data.cjs 另驗五件手算、同分與網頁引擎。
+- --check 驗證 files.sha256，並以 results 及範本重新組合瀏覽器檔，比對來源與結果。檔案若更動，先回到原始 ZIP 核對，勿自行覆蓋快照。
+- --quick 每情境 100 輪，共 180,100 列。預期通過手算、資料鍵、逐件首輪、Python 與 R 對照和 JS 小樣本檢查，數秒至一分鐘。錯誤測資預期 STOP，正常案例應 PASS。小樣本不拿來做正式結論。
+- --full 每情境 10,000 輪，共 18,010,000 列。四個工作程序預估 6–15 分鐘，依裝置而變，可加 --workers 1 降低記憶體需求。輸出目錄顯示於最後一行。draws 下為各情境 rounds.csv.gz、audit.csv、rules.csv，tables 下為彙整表、R 版本及每情境界線圖 bounds.pdf，另輸出重建的模擬器。結果表及逐件查核的絕對誤差容差 1e-9，跨亂數引擎以獨立差值標準誤平方和開根號的 5 倍作測試警戒，不保證逐筆相同。檔案所附資料只含基準逐輪範例、各情境首輪及結果。其餘逐輪資料可完整重建。
+- 非主要作者請自新資料夾獨立驗收，記錄日期、版本、軟體環境、輸入、輸出、秒數、失敗原因及重試。原始紀錄請交教師限制存取區，勿傳含個人帳號的完整路徑。
+  
+## 來源與流程
 
-## 檔案與方法
+2026 年 12 月本機合成，不包含真實成績。PLAN.md 記載事先固定的複驗設計。generate.py 以 PCG64 種子 17012027 及作品數分流，生成兩批觀察、選票與計數。相同設計共用亂數，按情境、種子、輪次、方法識別。analyze.R 比對鍵並按輪配對計算 MCSE、95% 區間、交互作用與達標界線。verify.py 以另一算法檢核。基準與壓力測試共用 0 分格，不能視為兩次獨立證據。
 
-- stage3/generate.py 以種子 314159265 生成 16 組同一批作品與兩批評審，先排除自組，再等權平均各組。Python random MT19937、NumPy PCG64 依程式各自使用。每輪兩批評選保存在 classes.csv.gz 的同一列，依 case_id、rep、method 區分。stage3/analyze.R 按輪配對，輸出 method_summary.csv、paired.csv、depth.csv 等。sessionInfo.txt 和 python_version.txt 記錄環境。
-- stage5/analysis/experiment.py 用新種子 20261215 生成探索表，crosscheck.R 按計數重算。每一格 10,000 輪。先讀 stage5/PLAN.md。兩個實驗不合併估計。rank-noise-guide 是獨立評審的固定範例。瀏覽器使用不同引擎，不能把相同種子視為逐筆相同。
-- stage5_v1_3_1 為核對修正前後所需的比較基準。stage5_v1_3_2 保留完整原型。HengLiang.html 把三種方法、解讀及區間放在同一畫面。載入原型後先選評選方式，再選比較目標和設定。瀏覽器無法執行時請讀取 stage3/replication/method_summary.csv。指標與限制詳見交件成果中的資料字典。
-- 檢驗證據收在 checks 與各階段 evidence。所有品質、評審、選票與班級皆為合成資料，2026 年 12 月建立。沒有真實評選紀錄或訓練集。等權、誤差及排序負擔是假設，時間和疲勞未測量。複驗只能支持指定模型內的結果。
-- 原創程式、圖表與合成資料依作者核准的課程展示和查核範圍使用，暫無一般再散布授權。renv/activate.R 保留上游授權說明，執行環境套件由原提供者散布。個別試用、同意書及反思不納入版本，無須取得這些資料即可重建統計結果。
-- 驗收人另在私人位置記錄自己的代碼、環境、日期、固定版本與 SHA、指令、預期與實際輸出、差異及修正。驗收紀錄只交教師限制存取位置。不要把個資加入 repo。
+summary.csv 含各情境與方法的準確率、名次變動、同分率及給分誤差。contrasts 校正跨主情境 39 或外評 9 項，single 校正同情境 3 項，factors 依情境校正同級數 3 項和其他 6 項。stress 跨 21 格、每指標 63 項，為模擬器正式比較頁及敏感度圖的依據。levels 的 upper 用 71 項單側校正，across 用 923 項，外評各為 68、204。minimum 依參考各列第一次與其後都達標的設定，NA 表示未找到。各表分開校正，沒有宣稱全研究都受同一錯誤率控制。試用者決定的容許值影響門檻，未測實際耗時。
+
+engine.cjs 為瀏覽器計算與 Node 共用引擎，亂數為 xoshiro128**。自訂模式逐指標校正 7×3 個比較，級數門檻以 57 加上縮短名單數校正。若要以標準結果表重組單檔，在專案根目錄執行 python -B assemble.py results rebuilt.html。除固定快照外，保留基本分級、Borda、相關和誤差之來源與版本。xoshiro128** 演算法依 Blackman 與 Vigna 公開範例自行移植，參閱 https://prng.di.unimi.it/ 。renv 啟動碼授權見 renv/LICENSE。研究方法與引用詳見報告。原型不應用於自動決定個人真實成績。
+
+技能文件見 skills/peer-assessment-check/SKILL.md。瀏覽器驗收另見 checks 與成果附錄。首次發現的問題、問題處置及外部試跑需求均另有紀錄。  
+舊版標記 final-v1.0 保留。新版 final-v2.0 整合量尺對照、兩欄分組、全深度門檻、統計複驗、單一介面及自訂重算。GitHub 正式網址由作者核准發布後連結。

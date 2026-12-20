@@ -1,0 +1,8 @@
+OK 21 42 expanded panels 21 glossary [
+  'depth', 'all',   'method',
+  'bias',  'noise', 'acc',
+  'pp',    'ci',    'move',
+  'tie',   'loss',  'ref',
+  'upper', 'mcse',  'sens'
+] overflow [] errors []
+PASS custom/ad/2 columns, signed ties, invalid, readonly, exported fields, repeat, 100 rounds, cancel, 3 works. Errors: []

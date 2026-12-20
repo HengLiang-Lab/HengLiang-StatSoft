@@ -1,7 +1,0 @@
-R version 4.6.1 (2026-06-24 ucrt)
-PASS raw 1205000 rows, analysed 195000. Unique (case_id, rep, method). 13 x 5000 x 3.
-PASS Web vs raw independent R. 26 method orders, 78 values, max absolute difference 6.382e-13 < 1e-9.
-PASS baseline gain 1.60800000 pairs, simultaneous 95% [1.55481722, 1.66118278].
-PASS thresholds 1, 1.6, 2 pairs: met, uncertain, short
-PASS equally weighted rank noise 0-3 R 93.564717%, 0-6 R 91.043497%, H 92.623706%. Worst H wins.
-PASS arithmetic tie: 92%, 94%, 94%. Not a simulation. 
