@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>衡量｜評選制度模擬器・第 10 組 v2.0.1</title>
+<title>衡量｜評選制度模擬器・第 10 組 v2.0.1-r1</title>
 <style>
 *{box-sizing:border-box}html{--ink:#14392F;--mut:#496158;--teal:#115846;--line:#D8DBCE;--wash:#E3EFE6;--paper:#F5F3EC;--copper:#805723;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft JhengHei",sans-serif;font-size:16px;font-variant-numeric:tabular-nums}
 body,p,h1,h2,h3{margin:0}body{line-height:1.65}button,select{font:inherit;color:inherit;cursor:pointer}header{background:#fff;border-bottom:1px solid var(--line)}
@@ -60,7 +60,7 @@ footer{padding-top:13px;font-size:13px}.field .lbl{font-weight:600;font-size:14p
 @media(max-width:430px){#custom .grid{gap:9px}#custom label{font-size:13px}#custom .runrow{flex-wrap:wrap}#custom .runrow #notice{flex-basis:100%}.context .act{font-size:13px;padding:7px 10px}}
 </style></head>
 <body>
-<header><div class="top"><div class="logo" aria-hidden="true"><b></b><b></b><b></b></div><h1>衡量<small>評選制度模擬器</small></h1><span class="stamp">合成資料　/　v2.0.1</span><button id="help-open" data-info="all">名詞說明</button></div>
+<header><div class="top"><div class="logo" aria-hidden="true"><b></b><b></b><b></b></div><h1>衡量<small>評選制度模擬器</small></h1><span class="stamp">合成資料　/　v2.0.1-r1</span><button id="help-open" data-info="all">名詞說明</button></div>
 <nav id="pages" aria-label="分析問題"><button data-tab="compare">評選方式比較</button><button data-tab="enough">評分級數與排序深度</button><button data-tab="stress">敏感度分析</button></nav></header>
 <main><div class="context" id="summary"></div>
 <div class="layout"><aside id="ctrl" aria-label="評選條件"></aside><article id="res" aria-live="polite" aria-label="試算結果"></article></div></main><dialog id="help" aria-labelledby="help-title"><div class="row"><h2 id="help-title">名詞說明</h2><form method="dialog"><button autofocus>關閉</button></form></div><div id="help-text"></div></dialog>
@@ -193,8 +193,8 @@ id('params').onsubmit=e=>{
 };
 const activeGrid=(bias,t)=>src.grid[custom?t:bias+'_'+t];
 function exportData(){
- let blob=new Blob([JSON.stringify({version:'2.0',page:tab,view:st,units:{acc:'percent',move:'rank',tie:'percent',tests:'method indices [0=part,1=overall,2=rank], metric 0=accuracy pp or 1=move, estimate, lower, upper, mcse',levels:'accuracy, movement, tie, extra pair loss, mcse, simultaneous upper, score MAE (null for ranking)'},...src},null,2)],{type:'application/json'});
- let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='G10_'+(custom?'custom':'base')+'_'+src.config.seed+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),8000)
+ let blob=new Blob([JSON.stringify({version:'2.0.1-r1',analysisVersion:'2.0',mode:custom?'custom':'fixed',page:tab,view:st,ballotLength:src.config.n-(src.config.kind==='peer'?1:0),comparisonReference:tab!=='enough'?null:st.method==='R'||st.ref!=='within'?'R'+(src.config.n-(src.config.kind==='peer'?1:0)):'raw',units:{acc:'percent',move:'rank',tie:'percent',tests:'method indices [0=part,1=overall,2=rank], metric 0=accuracy pp or 1=move, estimate, lower, upper, mcse',levels:'accuracy, movement, tie, extra pair loss, mcse, simultaneous upper, score MAE (null for ranking)'},...src},null,2)],{type:'application/json'});
+ let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='G10_R1_'+(custom?'custom':'base')+'_'+src.config.seed+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),8000)
 }
 const fmt=v=>v.toFixed(3);
 function controls(){

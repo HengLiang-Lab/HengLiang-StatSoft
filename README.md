@@ -1,4 +1,4 @@
-# 衡量　評選制度模擬器 v2.0.1
+# 衡量　評選制度模擬器 v2.0.1-r1
 
 怎麼評、評到什麼程度才夠？  
 分項給分、整體給分與直接排序之模擬比較
@@ -17,7 +17,7 @@
 
 ## 建立環境
 
-本機 Windows 11 x64，Python 3.12.14、NumPy 2.3.5、R 4.6.1、renv 1.3.1、Node.js 24.22.3。先安裝這些執行環境，把 Rscript 與 node 加入 PATH，保留 .Rprofile 及 renv。首次建置需要套件來源或快取。建議留 1 GB 可用空間。在解壓後含 run.py 的目錄執行下列 PowerShell 指令。
+請使用新的解壓目錄，確認能看到隱藏檔 .Rprofile。原測試環境為 Windows 11 x64，Python 3.12.14、NumPy 2.3.5、R 4.6.1、renv 1.3.1、Node.js 24.22.3。先安裝這些執行環境，把 Rscript 與 node 加入 PATH，保留 .Rprofile 及 renv。首次建置需要套件來源或快取。建議留 1 GB 可用空間。在解壓後含 run.py 的目錄執行下列 PowerShell 指令。
 
 ```powershell
 python -m venv .venv
@@ -48,3 +48,9 @@ engine.cjs 為瀏覽器計算與 Node 共用引擎，亂數為 xoshiro128**。�
 
 技能文件見 skills/peer-assessment-check/SKILL.md。瀏覽器驗收另見 checks 與成果附錄。首次發現的問題、問題處置及外部試跑需求均另有紀錄。  
 舊版標記 final-v1.0 保留。final-v2.0 整合量尺對照、兩欄分組、全深度門檻、統計複驗、單一介面及自訂重算。final-v2.0.1 統一墨綠與金色配色並更新顯示版本，保留 v2.0 的模型、資料、運算及門檻。GitHub 正式網址由作者核准發布後連結。
+
+## 內部驗收版 2.0.1-r1
+
+本次提供給非主要作者驗收，未取得公開或定稿核准。原始試用紀錄、簽名和個人反思不在程式庫中。程式由本機 review/internal-r1 分支打包。交付快照的 commit 和 ZIP 雜湊另見隨附的「版本與驗收.txt」。舊的 final 標籤指向先前快照。
+
+此版補正結果匯出欄位。version 為軟體版本 2.0.1-r1，analysisVersion 為模型版本 2.0，mode 區別 fixed 正式基準與 custom 自訂結果。ballotLength 是每位評審評的作品件數。比較級數或深度時，請用 comparisonReference 辨別 raw 或實際全排 R 加件數。其他分頁此欄為 null。為相容舊格式，資料物件中 all_R15 仍是通用的全排比較鍵，外部評審或自訂作品數不一定排十五名。

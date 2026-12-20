@@ -79,7 +79,7 @@ const fs=require('fs'),path=require('path'),assert=require('assert'),{pathToFile
  await p.locator('#custom').waitFor({state:'hidden',timeout:40000})
  assert((await read()).includes('兩欄7級'));await show('rerun')
  const download=async()=>{let [down]=await Promise.all([p.waitForEvent('download'),click('export')]);return JSON.parse(fs.readFileSync(await down.path(),'utf8'))}
- let t=await download();assert.equal(t.config.seed,920);assert.equal(t.config.n,12);assert.equal(t.config.pair,'AD');assert(t.grid[2].acc[0]===t.levels.within.B7[0]);assert(t.grid[2].acc[2]===t.levels.within.R12[0]);
+ let t=await download();assert.equal(t.version,'2.0.1-r1');assert.equal(t.mode,'custom');assert.equal(t.ballotLength,12);assert.equal(t.config.seed,920);assert.equal(t.config.n,12);assert.equal(t.config.pair,'AD');assert(t.grid[2].acc[0]===t.levels.within.B7[0]);assert(t.grid[2].acc[2]===t.levels.within.R12[0]);
  await switchTab('enough');await p.selectOption('#method','R');assert((await read()).includes('12 件作品'));await switchTab('stress');await p.selectOption('#noise','6');await show('customstress')
  await click('edit');await click('run');await p.locator('#custom').waitFor({state:'hidden',timeout:40000});const t2=await download();assert.deepStrictEqual(t.grid,t2.grid)
  await click('back');await switchTab('compare');await click('edit');await fill('reps',100);await click('run');await p.locator('#custom').waitFor({state:'hidden',timeout:20000})
