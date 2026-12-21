@@ -1,2 +1,0 @@
-PASS JS hand calculations, validation, external scenario, and embedded source.
-Cross-engine independent RNG checks 114 max standardised discrepancy 2.5272076444019644 limit 5 [ 95.5831250000001, 96.06808333333346, 97.39472916666678 ]

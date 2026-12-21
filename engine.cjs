@@ -1,4 +1,4 @@
-// Source version 2.0. Same engine in Node and the local Web Worker. No network or storage.
+// Source version 2.1. Same engine in Node and the local Web Worker. No network or storage.
 'use strict';
 const Lab=(()=>{
 const defaults={kind:'external',n:12,judges:8,sizes:[],weight:'person',shape:'normal',mu:70,sd:5,rho:.5,bias:4,noise:4,halo:0,a:5,h:10,rankInput:'raw',rankNoise:0,reps:5000,seed:314159265};
@@ -191,6 +191,7 @@ function run(input,progress=()=>{}){
  for(let r=0;r<N;r++){
   const rng=random(mix(c.seed+Math.imul(r,0x9e3779b9)));
   let {T,Q}=generate(c,rng,D);
+  if(new Set(T).size!==n)throw Error("模擬真值並列，請檢查資料。");
   scores(p1,Q,rng.normal);scores(p2,Q,rng.normal);
   for(let k=0;k<L;k++){
    const v=metrics(T,p1[k],p2[k],k<58);
@@ -205,8 +206,22 @@ function run(input,progress=()=>{}){
   for(let ref of Object.keys(levels)){
    let comp=ref==='within'&&k[0]!=='R'?'raw':full;
    let {avg:z,se}=diff(comp,k,0,P/100);
-   levels[ref][k]=[...avg[k].slice(0,3),z,se,z+qnorm(1-.05/(56+m))*se,k[0]==='R'?null:avg[k][3]]
+   levels[ref][k]=[...avg[k].slice(0,3),z,se,z+qnorm(1-.05/(56+m))*se,k[0]==='R'?null:avg[k][3],z-qnorm(1-.05/(56+m))*se]
   }
+ }
+ // Save paired variability before releasing the per-round arrays.
+ const paired={};
+ const methods=Object.keys(levels.within);
+ for(let j=0;j<methods.length;j++){
+   const x=methods[j];
+   for(let y of methods.slice(j+1)){
+    if(x[0].replace('B','A')===y[0].replace('B','A'))continue;
+    paired[x+'/'+y]=[0,1].map(i=>{
+     const X=series(x,i),Y=series(y,i);let avg=0,ss=0;
+     for(let t=0;t<N;t++){const v=X[t]-Y[t],u=v-avg;avg+=u/(t+1);ss+=u*(v-avg)}
+     return Math.sqrt(Math.max(0,ss)/N/(N-1))
+    })
+   }
  }
  let grid={};
  for(let t=0;t<=6;t++){
@@ -226,7 +241,7 @@ function run(input,progress=()=>{}){
   grid[t]={aw,mw,acc:k.map(z=>avg[z][0]),move:k.map(z=>avg[z][1]),tie:k.map(z=>avg[z][2]),tests}
  }
  if(all[pos[full]][0].some((v,i)=>v!==series('S'+c.rankNoise,0)[i]))throw Error('完整排序的一致性檢查失敗');
- return {config:c,levels,grid,diagnostic:{mean:D.sum/(N*n),redraw:D.reject,clipped:D.clip,observations:N*2*m*J.length*4},engine:'Web Worker / xoshiro128**',refs:{raw:avg.raw}}
+ return {config:c,levels,paired,grid,diagnostic:{sd:Math.sqrt(Math.max(0,D.ss-D.sum*D.sum/(N*n))/(N*n-1)),mean:D.sum/(N*n),redraw:D.reject,clipped:D.clip,observations:N*2*m*J.length*4},engine:'Web Worker / xoshiro128**',refs:{raw:avg.raw}}
 }
 return {run,validate,grade,metrics,ballot,qnorm}
 })();
@@ -235,3 +250,4 @@ if(typeof self!=='undefined'&&typeof document==='undefined')self.onmessage=e=>{
  try{self.postMessage({result:Lab.run(e.data,p=>self.postMessage({progress:p}))})}
  catch(err){self.postMessage({error:err.message})}
 };
+

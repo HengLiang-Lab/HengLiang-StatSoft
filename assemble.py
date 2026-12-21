@@ -10,7 +10,7 @@ def assemble(out):
     for r in table('levels'):
         if r['scenario']!='base':continue
         x=summary['base',r['method']]
-        levels[r['design']][r['method']]=vals(x,'acc move tie')+vals(r,'loss se upper')+vals(x,'mae')
+        levels[r['design']][r['method']]=vals(x,'acc move tie')+vals(r,'loss se upper')+vals(x,'mae')+vals(r,'one_lower')
     grid={}
     stress=table('stress')
     for b,case in [(2,'bias2'),(4,'base'),(8,'bias8')]:
@@ -28,12 +28,19 @@ def assemble(out):
             grid[f'{b}_{j}']=vs
     interact=[vals(r,'mean lower upper mcse') for r in table('factors') if r['scenario']=='base' and r['metric']=='acc'][:3]
     conf=dict(kind='peer',n=16,judges=40,sizes=[1,2,3,4]*4,weight='group',mu=70,sd=5,rho=.5,shape='normal',noise=4,bias=4,halo=0,rankNoise=0,rankInput='raw',h=10,a=5,cols=4,pair='AB',reps=10000,seed=17012027)
-    return dict(config=conf,engine='Python PCG64 + R',grid=grid,levels=levels,interact=interact,refs={'raw':vals(summary['base','raw'],'acc move tie mae')})
+    paired={r['left']+'/'+r['right']:vals(r,'se_acc se_move') for r in table('paired')}
+    assert len(paired)==1577
+    return dict(paired=paired,diagnostic={},config=conf,engine='Python PCG64 + R',grid=grid,levels=levels,interact=interact,refs={'raw':vals(summary['base','raw'],'acc move tie mae')})
 def build(out,root):
     data=assemble(out)
     f=lambda name:(root/name).read_text('utf8')
-    return f('app.template').replace('PLACEJSON',json.dumps(data,ensure_ascii=False,separators=(',',':'))).replace('ENGINE_SOURCE',f('engine.cjs'))
+    scenario=(out/'scenarios.csv')
+    if scenario.exists():
+        row=next(t for t in rows(scenario) if t['scenario']=='base')
+        data['diagnostic']=dict(mean=float(row['mean']),sd=float(row['actual_sd']),redraw=int(row['redrawn']),clipped=int(row['clipped']),observations=int(row['observations']))
+    return f('app.template').replace("DECISIONS_SOURCE",f('decision.cjs')).replace("CLIENT_SOURCE",f('ui.js')).replace("STYLE_SOURCE",f('style.css')).replace('PLACEJSON',json.dumps(data,ensure_ascii=False,separators=(',',':'))).replace('ENGINE_SOURCE',f('engine.cjs'))
 if __name__=='__main__':
     root=Path(__file__).resolve().parent
     dest=Path(sys.argv[2])
     dest.write_text(build(Path(sys.argv[1]),root),encoding='utf8',newline='\n')
+

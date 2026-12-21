@@ -31,6 +31,17 @@ for (i in seq_len(nrow(S))){
  tab=function(x)matrix(x[ord],N,nrow(rules),dimnames=list(NULL,rules$method))
  X=list(acc=tab((d$right1+d$right2+(d$tie1+d$tie2)/2)*50/s$pairs),move=tab(d$move2/(2*s$n)),tie=tab((d$tie1+d$tie2)*50/s$pairs),mae=tab(d$mae))
  stopifnot(all(is.finite(X$acc)),all(X$acc>=0 & X$acc<=100),all(X$acc[,r]==X$acc[,paste0('R',m-1)]))
+ if(case=="base"){
+   # A single candidate per family. Save paired standard errors for preselected pairs.
+   pairs=utils::combn(grep("^[ABHR][0-9]",rules$method,value=TRUE),2)
+   group=matrix(substr(pairs,1,1),2)
+   group[group=="B"]="A"
+   pairs=pairs[,group[1,]!=group[2,],drop=FALSE]
+   pairSE=function(M) apply(M[,pairs[1,],drop=FALSE]-M[,pairs[2,],drop=FALSE],2,sd)/sqrt(N)
+   pp=data.frame(left=pairs[1,],right=pairs[2,],se_acc=pairSE(X$acc),se_move=pairSE(X$move),row.names=NULL)
+   stopifnot(nrow(pp)==1577,all(is.finite(pp$se_acc)),all(is.finite(pp$se_move)))
+   saveTable(pp,'paired')
+ }
  mu=sapply(X,colMeans)
  M[[case]]=data.frame(scenario=case,rules,mu,acc_se=apply(X$acc,2,sd)/sqrt(N),move_se=apply(X$move,2,sd)/sqrt(N))
  C[[case]]=data.frame(scenario=case,compare(X,k,if(s$n==16)39 else 9))
@@ -84,3 +95,4 @@ for(case in S$scenario){
 invisible(dev.off())
 capture.output(sessionInfo(),file=file.path(out,'sessionInfo.txt'))
 cat('PASS',sum(S$rows),'round-rule rows;',nrow(lv),'loss rows and',j,'minimum rows\n')
+

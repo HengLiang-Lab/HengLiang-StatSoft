@@ -84,6 +84,12 @@ def test(rootdata,res,quick):
             x=1.2*(acc[row['reference']]-acc[row['method']]);avg=x.mean();se=x.std(ddof=1)/math.sqrt(reps)
             check(row['loss'],avg);check(row['se'],se)
             for col,fam in [('upper',71),('across',923)]:check(row[col],avg+NormalDist().inv_cdf(1-.05/fam)*se)
+    pairs=rows(res/'paired.csv')
+    assert len(pairs)==1577
+    for row in pairs:
+        for w,k in [(acc,'se_acc'),(move,'se_move')]:
+            check(row[k],(w[row['left']]-w[row['right']]).std(ddof=1)/math.sqrt(reps))
+    print('PASS paired SE (both metrics):',len(pairs)*2)
     assert max(errors)<1e-9
     print('PASS Python against R:',len(errors),'checks, max error',max(errors))
     print('PASS row count',sum(int(r['rows']) for r in scenarios))
@@ -96,3 +102,4 @@ def test(rootdata,res,quick):
         assert info['grid']['4_2']['aw']==2 and info['grid']['4_3']['aw']==1
         print('PASS H9 B7 A6 R8, ranking crossover between SD 2 and 3')
 if __name__=='__main__':test(Path(sys.argv[1]),Path(sys.argv[2]),'--quick' in sys.argv)
+

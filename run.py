@@ -48,13 +48,16 @@ def main():
     run([r,'--vanilla','analyze.R','draws','tables'],work)
     run(py+['verify.py','draws','tables']+flags,work)
     run([node,'engine.test.cjs']+flags,ROOT)
+    run([node,'decision.test.cjs'],ROOT)
     if not p.quick:
-        for f in ('summary','stress','levels','contrasts','minimum','single','factors'):
+        for f in ('summary','stress','levels','contrasts','minimum','single','factors','paired'):
             compare(work/'tables'/(f+'.csv'),ROOT/'results'/(f+'.csv'))
         compare(work/'draws/scenarios.csv',ROOT/'results/scenarios.csv')
         for a in (ROOT/'audit').glob('*.csv'):
             if not a.stem.startswith('rules_'):compare(work/'draws'/a.stem/'audit.csv',a)
+        shutil.copyfile(work/'draws/scenarios.csv',work/'tables/scenarios.csv')
         (work/'HengLiang.html').write_text(build(work/'tables',ROOT),encoding='utf8',newline='\n')
     print('PASS',('quick' if p.quick else 'full'),'runtime',round(time.time()-t,1),'s')
     print('Local reconstruction folder:',work)
 if __name__=='__main__':main()
+

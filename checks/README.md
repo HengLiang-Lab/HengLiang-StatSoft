@@ -1,7 +1,11 @@
-# 瀏覽器重測
-三個瀏覽器腳本需在另有 playwright 和 Chrome 的測試環境執行。CHROME_PATH 指到 chrome.exe，NODE_PATH 指到已安裝的 playwright 所在 node_modules。另開空白工作資料夾，使用 node 加上檢查腳本和 HengLiang.html 的完整路徑，依序執行 qc.cjs、eligibility.cjs 及 extended.cjs。截圖寫入當時目錄。正式統計重跑與 Node 測試不需 Playwright。
-qc 驗證 21 組門檻、42 種敏感度顯示和 7 種寬度，確認頁面內容與內嵌資料相符，再實跑外評、重複與匯出。extended 測試無級數達標及萬輪自訂。時間限制為測試機設定，慢速機須區分運算逾時與數值差異。網頁資料與 R 及手算值的獨立查核另見 verify.py、engine.test.cjs。
-2026 年 12 月。首次測試找不到唯一的展開按鈕，改以結果區限定。另一次建立 Worker 後停在開始計算，確認啟動訊息遺漏，補上 wk.postMessage(c)，再測外部 1200 輪與團隊 10000 輪。R 的絕對路徑在中文資料夾無法開檔，改用相對引數並顯式關閉 gz 連線。
+# 重跑與裝置測試
 
-R2 增加 eligibility.cjs，檢查三種交付需求、門檻及填答量清單、兩種比較基準與不可推薦的情形。另以暫時改動的記憶體測例驗證首次與持續達標分開判斷，不改正式結果。新版多一處展開按鈕，舊測試選取不唯一，已限定目標並另檢查新增區域。
-在根目錄執行 python -B checks/crossverify.py 做補充驗算。qc、extended、eligibility 的 txt 為本版紀錄。其餘 txt 保留早期開發過程，並非本次驗收。
+標準重跑按頂層 README，在終端執行 Python 的 run.py --check、--quick 或 --full。完整重跑包含程式根目錄的 engine.test.cjs、decision.test.cjs。可另外執行 python -B checks/crossverify.py，查核單一情境與跨情境的配對標準誤、上下界及最低設定。終端輸出內的 STOP 是檢驗異常輸入時預期的防護，最後仍須看結束碼。
+
+額外的操作測試使用本機 Chrome 與 Playwright 1.62.1。需讓 Node.js 可載入 playwright，將環境變數 CHROME 設為 Chrome 執行檔的路徑，從根目錄執行下列指令。
+
+- node checks/browser.cjs --full　用合成資料驗證七種選法、七種寬度、下載、取消、錯誤及瀏覽器重算。
+- node checks/trial-test.cjs ../trial.html　參數改成同版試用檔路徑。只使用自動測試字串，畫面會另存 trial_view.png，建議在新解壓目錄執行。此程序無法取代真人測試。
+- 選用的研究圖冊可在有微軟正黑體的 Windows 環境重建。另用已安裝 requirements-figures.txt 所列套件的 Python 執行 python -B figures.py chart-output。圖冊由固定結果重繪。原型及統計驗證不依賴製圖套件。
+
+基準頁的研究三法和任選比較使用不同的校正範圍。固定研究圖以圖註為準，自選比較每個指標在同一次比較的 1 組或 3 組配對差內校正。臨界點使用未四捨五入的數字。
