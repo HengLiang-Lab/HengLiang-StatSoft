@@ -49,7 +49,7 @@
 <section id="result" hidden></section>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="flex"><h2 id="modalTitle"></h2><button id="close" aria-label="關閉說明">×</button></div><div id="modalBody"></div></dialog>
 </main>
-<footer class="wrap"><span>第 10 組　程毓庭　 ·　衡量 2.1.1</span><span>合成資料　 ·　不收集真實成績</span></footer>
+<footer class="wrap"><span>第 10 組　程毓庭　 ·　衡量 2.1.2</span><span>合成資料　 ·　不收集真實成績</span></footer>
 <script type="application/json" id="src">PLACEJSON</script>
 <script type="text/plain" id="worker">ENGINE_SOURCE</script>
 <script>DECISIONS_SOURCE</script>

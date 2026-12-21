@@ -24,6 +24,19 @@ await edit();await set('need','four');await run();check.equal((await down()).sel
 await edit();await hit('pickA');await run();check.equal((await down()).selection.choice.status,'empty');
 await edit();await set('need','all');await run();r=await down();check.equal(r.selection.F,1);check.equal(r.selection.tests.length,2);
 await edit();await hit('pickH');await run();check.equal((await down()).selection.first,null);
+await hit('changeNeed');await fill('tol',2);
+for(const [need,txt] of [['score','原始分數'],['detail','至少兩欄分項回饋'],['four','四項分數']]){
+ await set('need',need);await run();check.equal(await tx('conclusion'),'直接排序無法提供'+txt);
+ const z=await down();check.equal(z.settings.need,need);check.equal(z.selection.first,null);check.match(await tx('reason'),/名次即可/);
+ if(need==='four')await p.screenshot({path:'../conflict.png',fullPage:true});
+ await hit('changeNeed')
+}
+await set('need','all');await run();check.equal((await down()).selection.first,8);
+await p.screenshot({path:'../fixed.png',fullPage:true});
+await hit('changeNeed');await set('need','four');await hit('pickA');await hit('pickR');await run();check.equal((await down()).selection.first,6);
+await hit('changeNeed');await set('need','all');await hit('pickR');await hit('pickA');await fill('tol','');await run();
+console.log('PASS rank constraints score/detail/four, no silent reset, recovery R8, four-column A6');
+
 for(let [t,v]of [[1,10],[2,8],[3,7]]){await p.click('[data-tol="'+t+'"]');r=await down();check.equal(r.selection.first,v);check.equal(r.selection.sustained,v)}
 await fill('newTol',0);await hit('applyTol');check.equal((await down()).selection.first,14);
 await edit();await hit('pickR');check(await p.isDisabled('#run'));await hit('pickA');await set('cols',2);await fill('tol',1);

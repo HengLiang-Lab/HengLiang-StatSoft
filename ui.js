@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id),all=(s,r=document)=>Array.from(r.querySelectorAll(s)),show=(id,b)=>$(id).hidden=!b,val=id=>$(id).value,check=id=>$(id).checked;
-const base=JSON.parse($('src').textContent),b=base.config,version='2.1.1-r4',cols=Policy.columns;
+const base=JSON.parse($('src').textContent),b=base.config,version='2.1.2-r4.1',cols=Policy.columns;
 const fm=(x,n=3)=>x==null?'—':(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n),sg=(x,n=3)=>(x>0?'+':'')+fm(x,n);
 const pct=x=>fm(x,2)+'%',diffU=i=>i?'名':'個百分點',metric=i=>['配對準確率','平均名次變動'][i],short=i=>i?'穩定性':'準確度';
 const help=(k,name)=>`<button type="button" class="help" aria-label="${name}說明" data-term="${k}">?</button>`;
@@ -229,7 +229,16 @@ function minimum({o,a,c,data}){
  const state={pass:'確認達標',fail:'確認超標',uncertain:'尚無法確認',excluded:'不符合需求',unset:'未設定'};
  const hit=a.rows.find(r=>r.level===a.first),idx=a.rows.indexOf(hit);
  let title,sub;
- if(a.rows.every(r=>r.reasons.length)){title='沒有符合交付限制的設定';sub='請檢查限制。'+[...new Set(a.rows.flatMap(r=>r.reasons))].join('、')+'。'}
+ if(a.rows.every(r=>r.reasons.length)){
+  const incompatible=a.rank&&o.need!=='all'||o.need==='four'&&a.type!=='A'||o.need==='detail'&&a.type==='H';
+  if(incompatible){
+   const req={score:'原始分數',detail:'至少兩欄分項回饋',four:'四項分數'}[o.need];
+   const alt={score:'整體或分項給分',detail:'分項給分',four:'四欄分項給分'}[o.need];
+   title=description+'無法提供'+req;
+   sub=(a.rank?'直接排序只提供名次。':'目前的評分欄數不足。')+'若只需排名，請按「更改交付要求」，選「名次即可」後重算。若需保留這項要求，請改用'+alt+'。';
+   if(a.rows.some(r=>r.reasons.includes('同分率高於限制')))sub+=' 部分設定也超過同分率上限。';
+  }else{title='所有設定都超過同分率上限';sub='請核對同分率限制，或改用其他評選方案。'}
+ }
  else if(a.tol==null){title='你願意平均多排錯幾對？';sub='先比較下表。選擇容許值後才會指出最低可確認達標的設定。'}
  else if(hit){
   title=(a.rank?(a.first===m?'需完整排序':'至少列出前 '+a.first+' 名'):'每欄至少 '+a.first+' 級')+(a.rank?'，仍須看完 '+m+' 件':'');
@@ -287,7 +296,7 @@ $('research').onclick=()=>{
  <h3>固定研究 · 控制給分級數</h3><p>固定 16 組、兩批各 40 人、10,000 輪。四欄五級比整體十級低 0.499 個百分點。兩者都用五級時，四欄反而高 0.711 個百分點。不能從前一組推論所有整體法都較準。</p>
  <h3>排序干擾會改變結論嗎？</h3><p>固定研究，獨立於目前設定，固定比較四欄五級、整體十級、全排。寬嚴標準差 4 分，額外誤差以分為單位。每一指標校正 63 組比較。</p>${stress()}${tab(['額外誤差','四欄五級','整體十級','全排'],rng(0,6).map(i=>[[i+' 分',...base.grid['4_'+i].acc.map(pct)],i===2||i===3?'selected':'']),'compact')}
  </details><p>這是模型假設的壓力測試，沒有實測人類疲勞。可回設定頁展開「進階參數」自行改變假設。</p>
- <p class="source">第 10 組 · 程毓庭 · 2.1.1-r4 · 2026 年 12 月合成資料。Python 生成、R 配對分析，瀏覽器另可自訂重算。Codex 協助程式及測試。</p>`)
+ <p class="source">第 10 組 · 程毓庭 · 2.1.2-r4.1 · 2026 年 12 月合成資料。Python 生成、R 配對分析，瀏覽器另可自訂重算。Codex 協助程式及測試。</p>`)
 };
 loadBase();
 })();

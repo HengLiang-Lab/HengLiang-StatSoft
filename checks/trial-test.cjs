@@ -14,7 +14,7 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),path=
  await hit('changeNeed');await set('need','score');await hit('run');await hit('toTask');await hit('guided');await fill('reply','test3');await hit('next');
  assert(!/只保留|僅勾/.test(await p.innerText('#trial')));await hit('edit');await set('need','all');await hit('pickA');await hit('pickH');await hit('exampleTol');await hit('run');await answer('test4');
  const [f]=await Promise.all([p.waitForEvent('download'),hit('save')]);
- const j=JSON.parse(fs.readFileSync(await f.path(),'utf8'));assert.equal(j.protocol,'T5');assert.equal(j.version,'2.1.1-r4');assert.equal(j.tasks.length,4);assert(j.consent);assert(j.tasks[1].hint);assert.equal(j.tasks[1].initial,'test');assert.deepEqual(j.tasks[1].terms,['acc']);assert(j.tasks[2].guided);
+ const j=JSON.parse(fs.readFileSync(await f.path(),'utf8'));assert.equal(j.protocol,'T5');assert.equal(j.version,'2.1.2-r4.1');assert.equal(j.tasks.length,4);assert(j.consent);assert(j.tasks[1].hint);assert.equal(j.tasks[1].initial,'test');assert.deepEqual(j.tasks[1].terms,['acc']);assert(j.tasks[2].guided);
  assert.deepEqual(j.tasks[0].observed.settings.ids,['A7','H7','R8']);assert.equal(j.tasks[1].observed.choice.pick,'A7');assert.deepEqual(j.tasks[2].observed.eligible,['A7','H7']);assert.equal(j.tasks[3].observed.first,8);
  await hit('exit');assert(!await vis('save'));assert(!await vis('setup'));
  await p.reload();await p.setViewportSize({width:360,height:800});await hit('agree');await hit('skip');await hit('answerOpen');await hit('next');assert(await p.innerText('#warn'));assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await hit('exit');
