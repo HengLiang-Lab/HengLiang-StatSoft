@@ -28,11 +28,11 @@ await hit('changeNeed');await fill('tol',2);
 for(const [need,txt] of [['score','原始分數'],['detail','至少兩欄分項回饋'],['four','四項分數']]){
  await set('need',need);await run();check.equal(await tx('conclusion'),'直接排序無法提供'+txt);
  const z=await down();check.equal(z.settings.need,need);check.equal(z.selection.first,null);check.match(await tx('reason'),/名次即可/);
- if(need==='four')await p.screenshot({path:'../conflict.png',fullPage:true});
+ check(!await vis('applyTol'));if(need==='four')await p.screenshot({path:'../conflict.png',fullPage:true});
  await hit('changeNeed')
 }
 await set('need','all');await run();check.equal((await down()).selection.first,8);
-await p.screenshot({path:'../fixed.png',fullPage:true});
+check(await vis('applyTol'));await p.screenshot({path:'../fixed.png',fullPage:true});
 await hit('changeNeed');await set('need','four');await hit('pickA');await hit('pickR');await run();check.equal((await down()).selection.first,6);
 await hit('changeNeed');await set('need','all');await hit('pickR');await hit('pickA');await fill('tol','');await run();
 console.log('PASS rank constraints score/detail/four, no silent reset, recovery R8, four-column A6');

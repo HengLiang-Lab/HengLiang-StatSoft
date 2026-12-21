@@ -746,7 +746,7 @@ function minimum({o,a,c,data}){
  <p>上限不高於容許值才確認達標。下限超過容許值才能確認超標。若抽樣標準誤為零但沒有恆等關係，保留不確定性。平均損失可為負，代表這組條件下估計更準。</p>`+
  tab(['設定','判定','平均多錯','標準誤','下限','上限','準確率','變動','同分率','每人需填'],a.rows.map(r=>[[lab(r.level),r.reasons.length?r.reasons.join('、'):state[r.state],fm(r.avg,4),fm(r.se,5),fm(r.lower,5),fm(r.upper,5),pct(r.acc),fm(r.move)+' 名',pct(r.tie),amount(r.id,c)],r.level===a.first?'selected':'']))+
  '<p>損失、標準誤與兩個界限皆以對計。判定採原精度。單一方法搜尋以準確率損失為準，同時列出穩定性與負擔供權衡。</p>';
- return {title,sub,big:'',body,detail,eyebrow:description+'　·　對照'+ref+'　·　每 '+P+' 對'+(a.tol==null?'尚未選容許值':'容許平均多錯 '+a.tol+' 對')}
+ return {title,sub,big:'',body,detail,blocked:a.rows.every(r=>r.reasons.some(t=>t!=='同分率高於限制')),eyebrow:description+'　·　對照'+ref+'　·　每 '+P+' 對'+(a.tol==null?'尚未選容許值':'容許平均多錯 '+a.tol+' 對')}
 }
 function snapshot(){
  const {a,c,data,o,mode}=active,ballotLength=Policy.m(c),P=count(c);
@@ -765,7 +765,7 @@ function paint(){
  const tie=a.tieCheck?'<h3>同分上限敏感度</h3><p>依同分率的估計值篩選，並未檢驗其上限。</p>'+tab(['上限',one?'首次達標':'仍符合限制的方案'],a.tieCheck.map(x=>[[fm(x.ties,3)+'%',one?x.first?(a.rank?'前 '+x.first+' 名':x.first+' 級'):'未確認':x.eligible.map(k=>name(k,c)).join('、')||'無'],x.ties===o.ties?'selected':''])):'';
  const details=`<details id="stats"><summary>統計明細與計算範例</summary><div class="more">${v.detail}${tie}${md}</div></details>`;
  $('result').innerHTML=`<div class="footline"><span>${st}</span><button id="edit" class="link">修改設定</button></div><div class="deliver4"><span>交付要求　<strong>${needLabel(o.need)}</strong></span><button id="changeNeed" class="link">更改交付要求</button></div><section class="hero"><div><div class="eyebrow">${v.eyebrow||short(o.goal)+'優先'}　·　${type}</div><h1 tabindex="-1" id="conclusion">${v.title}</h1><p id="reason">${v.sub}</p></div>${v.big?'<strong class="big">'+v.big+'</strong>':''}</section>
- <section class="chartbox">${v.body}${o.ties!=null?'<p class="note">同分率限制依點估計套用。展開明細可比較較嚴與較寬的限制。</p>':''}</section>
+ <section class="chartbox" ${v.blocked?"hidden":""}>${v.body}${o.ties!=null?'<p class="note">同分率限制依點估計套用。展開明細可比較較嚴與較寬的限制。</p>':''}</section>
  <div class="below">${details}<button class="link" id="export">匯出設定與結果 ↓</button></div>`;
  $('edit').onclick=()=>{editing=true;active=null;$('result').replaceChildren();panel('setup');sync();$('title').focus({preventScroll:true});window.dispatchEvent(new Event('hledit'))};
  $('changeNeed').onclick=()=>{$('edit').click();$('needs').open=true;$('need').focus({preventScroll:true});$('need').scrollIntoView({block:'center'})};
