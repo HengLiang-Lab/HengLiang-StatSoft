@@ -34,7 +34,7 @@
 <div id="single" hidden><p id="rangeNote"></p><div id="refBox"><label for="ref">參考規則</label><select id="ref"><option value="within">未分級平均分</option><option value="all_R15">完整排序</option></select></div>
 <label for="tol"><span id="tolLabel"></span> <button type="button" class="help" data-term="loss" aria-label="平均額外錯序說明">?</button></label>
 <div class="tolrow"><input id="tol" type="number" min="0" step="any" placeholder="先看對照表"><span>對</span><button type="button" class="link" id="exampleTol">試用 2 對</button></div><small id="tolHint"></small></div>
-<details id="needs"><summary>決策需求 <small id="needSummary">未設額外限制</small></summary>
+<details id="needs"><summary>交付與限制 <small id="needSummary">名次即可</small></summary>
 <label for="need">每件作品必須交付</label><select id="need"><option value="all">名次即可</option><option value="score">原始分數</option><option value="detail">至少兩欄分項回饋</option><option value="four">四項回饋</option></select>
 <label for="ties">同分率上限（%） <button type="button" class="help" data-term="tie" aria-label="同分率說明">?</button></label><input id="ties" type="number" min="0" max="100" step="any" placeholder="選填，不限制">
 <div id="extra"><label id="effectLabel" for="effect"></label><input type="number" min="0" step="any" id="effect" placeholder="選填，先顯示差距">
@@ -49,7 +49,7 @@
 <section id="result" hidden></section>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="flex"><h2 id="modalTitle"></h2><button id="close" aria-label="關閉說明">×</button></div><div id="modalBody"></div></dialog>
 </main>
-<footer class="wrap"><span>第 10 組　程毓庭　 ·　衡量 2.1</span><span>合成資料　 ·　不收集真實成績</span></footer>
+<footer class="wrap"><span>第 10 組　程毓庭　 ·　衡量 2.1.1</span><span>合成資料　 ·　不收集真實成績</span></footer>
 <script type="application/json" id="src">PLACEJSON</script>
 <script type="text/plain" id="worker">ENGINE_SOURCE</script>
 <script>DECISIONS_SOURCE</script>

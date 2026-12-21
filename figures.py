@@ -84,7 +84,7 @@ def start(n,kind,tag,title,sub):
     global pn
     pn=n
     c.bookmarkPage('P'+str(n));c.addOutlineEntry(str(n)+'  '+kind,'P'+str(n),0,False)
-    rect(0,0,W,4,ink);rect(0,4,W,1.6,'#BD9651');text(X,21,'衡量    /    第 10 組  程毓庭      /      合成資料    v2.1.0-r3',10.8,'#78551E',True)
+    rect(0,0,W,4,ink);rect(0,4,W,1.6,'#BD9651');text(X,21,'衡量    /    第 10 組  程毓庭      /      合成資料    v2.1.1-r4',10.8,'#78551E',True)
     text(R,21,'圖 %02d    /    '%pn+kind+'     ·     '+tag,10.8,mid,True,'r')
     rule(X,45,R,45)
     text(X,59,title,23.3,ink,True,lim=L)

@@ -1,14 +1,14 @@
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id),all=(s,r=document)=>Array.from(r.querySelectorAll(s)),show=(id,b)=>$(id).hidden=!b,val=id=>$(id).value,check=id=>$(id).checked;
-const base=JSON.parse($('src').textContent),b=base.config,version='2.1.0-r3',cols=Policy.columns;
+const base=JSON.parse($('src').textContent),b=base.config,version='2.1.1-r4',cols=Policy.columns;
 const fm=(x,n=3)=>x==null?'—':(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n),sg=(x,n=3)=>(x>0?'+':'')+fm(x,n);
 const pct=x=>fm(x,2)+'%',diffU=i=>i?'名':'個百分點',metric=i=>['配對準確率','平均名次變動'][i],short=i=>i?'穩定性':'準確度';
 const help=(k,name)=>`<button type="button" class="help" aria-label="${name}說明" data-term="${k}">?</button>`;
 const count=c=>c.n*(c.n-1)/2,rng=(l,u)=>Array.from({length:u-l+1},(_,j)=>l+j),options=(l,u,text)=>rng(l,u).map(x=>`<option value="${x}">${text(x)}</option>`).join('');
 const CN=['零','一','二','三','四','五','六','七','八','九','十'],cn=n=>CN[n]||String(n);
 function name(k,c){let j=Policy.num(k);if(k[0]==='R')return j===Policy.m(c)?'完整排序':'前'+(j>10?' '+j+' ':cn(j))+'名';return ({H:'整體',B:'兩欄',A:'四欄'})[k[0]]+(j>10?' '+j+' ':cn(j))+'級'}
-function amount(k,c){return cols(k)?cols(k)*Policy.m(c)+' 格':'列 '+Policy.num(k)+' 名'}
+function amount(k,c){return cols(k)?cols(k)*Policy.m(c)+' 格':'列出 '+Policy.num(k)+' 名'}
 const terms={
  reps:['模擬輪數','一輪會生成一批作品，讓兩批獨立評審各評一次。重複更多輪能降低模擬抽樣誤差，無法消除模型假設的偏差。','16 組、每批 40 人、10,000 輪，指 10,000 次情境重複，每次比較都使用當輪相同的作品。'],
  mu:['平均品質','生成作品前設定的中心。每件作品有四個面向，等權平均即為模擬真值。','預設平均 70 分。若面向超出 20 至 100 會重抽，實際平均可能略有差異。'],
@@ -57,6 +57,7 @@ function changeM(refill=false){
 function clean(){
  $('problem').hidden=true;all('.fieldError').forEach(el=>el.remove());all('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'))
 }
+const needLabel=k=>({all:'名次即可',score:'須有原始分數',detail:'至少兩欄回饋',four:'四項回饋'})[k];
 function sync(){
  clean();const items=many(),one=items.length===1,peer=val('kind')==='peer',p=count(geo()),m=Policy.m(geo());
  const a=check('pickA'),h=check('pickH'),r=check('pickR'),s=sizeList();
@@ -70,7 +71,7 @@ function sync(){
  $('tol').max=p;$('tolHint').textContent=val('tol')&&p>0?'相當於 '+fm(+val('tol')*100/p,2)+' 個百分點。':'不確定時可留白，先比較不同容許值。';
  $('effectLabel').textContent=goal?'最少希望減少的變動（名）':'最少希望提高的準確率（百分點）';
  $('effect').max=goal?Math.max(1,+val('n')-1):100;
- $('needSummary').textContent=(val('need')!=='all'||val('ties')||!one&&(val('effect')||val('fallback')!=='none'))?'已設定':'未設額外限制';
+ $('needSummary').textContent=needLabel(val('need'))+(val('ties')||!one&&(val('effect')||val('fallback')!=='none')?' · 另有限制':'');
  $('run').disabled=!items.length;$('run').textContent=one?'找最低細度':items.length?'比較 '+items.length+' 套方案':'請選擇評選方式';
  let auto=matchBase(readConfig())&&!check('force');
  $('hint').textContent=(editing?'設定待更新。':'')+(items.length?(auto?'使用研究基準的 10,000 輪合成資料。':'將以這組設定在本機重新模擬。'):'至少勾選一種評選方式。')+(a&&h&&val('a')!==val('h')?' 兩種給分法的欄數與級數同時改變。':'');
@@ -144,6 +145,34 @@ function bars(tests,c){
  return `<span class="pairname">${tit}</span><svg role="img" aria-label="${label}"><title>${label}</title><g stroke="#dde6df">${[3,26.5,50,73.5,97].map(v=>vert(v,0,37)).join('')}</g><g stroke="#5c8075">${vert(xx(0),0,37)}</g><g stroke="#155647" stroke-width="2.5">${vert(xx(t.lo),12,25)+vert(xx(t.hi),12,25)}<line x1="${xx(t.lo)}%" x2="${xx(t.hi)}%" y1="18.5" y2="18.5"/></g><circle cx="${xx(t.diff)}%" cy="18.5" r="5" fill="#b38335" stroke="#fff"/></svg><b>${sg(t.diff)}</b>`
  }).join('')+'<div class="scale">'+rng(0,4).map(i=>'<span>'+Number(fm(lo+(hi-lo)*i/4,maxDigits))+'</span>').join('')+'</div></div>'
 }
+function trade(ids,d,c){
+ const range=v=>{let l=Math.min(...v),h=Math.max(...v),pad=Math.max(.005,(h-l)*.16);return [l-pad,h+pad]};
+ const [x0,x1]=range(ids.map(k=>d[k][0])),[y0,y1]=range(ids.map(k=>d[k][1]));
+ const marks=[];
+ ids.forEach((k,i)=>{
+  let x=(d[k][0]-x0)/(x1-x0)*100,y=(d[k][1]-y0)/(y1-y0)*100;
+  const prev=marks.find(v=>Math.abs(v.x-x)<13&&Math.abs(v.y-y)<17);
+  if(prev)prev.s.push(i+1);else marks.push({x,y,s:[i+1]})
+ });
+ return `<div class="chartTop"><h2>準確度與穩定性</h2><small>越靠右上，越準且越穩 · 同分率請見下表</small></div>
+ <div class="xy" role="img" aria-label="配對準確率向右增加，名次變動向下增加。依表格順序標號，精確值見下表。"><div>名次變動（名）↓</div><div class="plane">
+ ${rng(0,2).map(i=>`<span class="yt" style="top:${i*50}%">${fm(y0+i*(y1-y0)/2)}</span><span class="xt" style="left:${i*50}%">${fm(x0+i*(x1-x0)/2,2)}%</span>`).join('')}
+ ${marks.map(t=>`<b style="left:${t.x}%;top:${t.y}%" title="${t.s.map(i=>name(ids[i-1],c)).join('、')}">${t.s.join('·')}</b>`).join('')}</div><center>配對準確率 →</center></div>
+ <div class="xykey">${ids.map((k,i)=>`<span><b>${i+1}</b> ${name(k,c)} · 同分 ${pct(d[k][2])}</span>`).join('')}</div>
+ <div class="explain">座標依本次數值縮放，僅比較平均表現。${marks.length<ids.length?'相近點合併標號，位置以第一點為準。':''}判斷差距請看「配對差與區間」。</div>`
+}
+function stress(){
+ const a=rng(0,6).map(i=>base.grid['4_'+i].tests[0].slice(3,6));
+ const lo=Math.floor(Math.min(0,...a.map(t=>t[1]))),hi=Math.ceil(Math.max(0,...a.map(t=>t[2])));
+ const y=t=>(hi-t)/(hi-lo)*100;
+ return `<p><strong>完整排序 − 整體十級</strong>　配對準確率差（百分點）</p>
+ <div id="stress" class="plane" role="img" aria-label="排序額外誤差標準差從二增至三分，完整排序由領先變成落後。精確差值與區間見下表。">
+ ${[hi,0,lo].map(v=>`<span class="yt" style="top:${y(v)}%">${v}</span>`).join('')}
+ <div class="zero4" style="top:${y(0)}%"></div>
+ ${a.map(([d,l,h],i)=>`<span class="xt" style="left:${(i+.5)/7*100}%">${i}</span><i title="${sg(d)} [${sg(l)}, ${sg(h)}]" style="left:${(i+.5)/7*100}%;top:${y(h)}%;height:${y(l)-y(h)}%"></i>`).join('')}</div>
+ <center>排序額外誤差標準差（分）</center><p>點為平均差，細線為 95% 同時區間，區間較窄時會被點遮住，可展開下表查值。高於零有利完整排序。從 2 分到 3 分，差值由 ${sg(a[2][0])} 轉為 ${sg(a[3][0])} 個百分點。這只表示兩個測試點的方向不同。</p>
+ <details><summary>檢視固定研究數值</summary>${tab(['誤差','差值','下限','上限'],a.map(([d,l,h],i)=>[[i+' 分',sg(d,4),sg(l,4),sg(h,4)],'']),'compact')}`
+}
 function comparison({o,a,data,c}){
  const metricID=o.goal,{status,pick,leader}=a.choice,rows=data.levels.within,tag=k=>name(k,c),unit=diffU(metricID),P=count(c);
  const tests=a.tests.filter(t=>t.metric===metricID),v=k=>rows[k][metricID],seq=a.eligible.slice().sort((x,y)=>metricID?v(x)-v(y):v(y)-v(x));
@@ -166,8 +195,8 @@ function comparison({o,a,data,c}){
  }else [title,sub]=explain[status];
  if(a.alternate)sub+=' 依事先選定的'+(a.alternate.basis==='tie'?'低同分率偏好':short(1-o.goal)+'偏好')+'可考慮'+tag(a.alternate.id)+'，主指標仍保留判斷。';
  const selected=a.ids;const caveat=selected.includes('H'+c.h)&&selected.some(k=>cols(k)>1)?(c.a===c.h?'兩種給分的每欄級數相同。':'欄數和級數同時改變，只能比較這兩套設計。'):'';
- const table=tab(['方案','準確率 '+help('acc','配對準確率'),'名次變動 '+help('move','名次變動'),'同分率 '+help('tie','同分率'),'每人填答'],selected.map(k=>[[tag(k)+(a.exclusions[k].length?'<small>僅對照 · '+a.exclusions[k].join('、')+'</small>':''),pct(rows[k][0]),fm(rows[k][1])+' 名',pct(rows[k][2]),amount(k,c)],pick===k?'selected':a.exclusions[k].length?'dim':'']),'responsive');
- const body=`<div class="chartTop"><h2>${metric(metricID)}差（${unit}） ${help('ci','差值區間')}</h2><small>左減右 · ${metricID?'負值':'正值'}有利於左方 · 95% 同時區間</small></div>${bars(tests,c)}${table}<div class="explain">${caveat}每人均評閱 ${Policy.m(c)} 件。填答格數與名次數不能直接換算時間。${selected.some(k=>k.startsWith('R'))?' 排序僅提供相對名次。':''}</div>`;
+ const table=tab(['方案','準確率 '+help('acc','配對準確率'),'名次變動 '+help('move','名次變動'),'同分率 '+help('tie','同分率'),'每人需填'],selected.map(k=>[[tag(k)+(a.exclusions[k].length?'<small>僅供對照，'+a.exclusions[k].join('、').replace('未提供原始評分','沒有原始分數')+'</small>':''),pct(rows[k][0]),fm(rows[k][1])+' 名',pct(rows[k][2]),amount(k,c)],pick===k?'selected':a.exclusions[k].length?'dim':'']),'responsive');
+ const body=`<div class="switch4"><button id="ciBtn" aria-pressed="true" aria-controls="ciView">配對差與區間</button><button id="xyBtn" aria-pressed="false" aria-controls="xyView">準確度與穩定性</button></div><div id="ciView"><div class="chartTop"><h2>${metric(metricID)}差（${unit}） ${help('ci','差值區間')}</h2><small>左減右 · ${metricID?'負值':'正值'}有利於左方 · 95% 同時區間</small></div>${bars(tests,c)}</div><div id="xyView" hidden>${trade(selected,rows,c)}</div><div class="load4">每人均看 ${Policy.m(c)} 件<span>填答量見「每人需填」</span></div>${table}<div class="explain">${caveat}填答格數與名次數不能直接換算時間。${selected.some(k=>k.startsWith('R'))?' 排序僅提供相對名次。':''}</div>`;
  const detail=`<h3>逐輪相減後取平均</h3><p>每個指標各校正 ${a.F} 組差，包含僅供對照的方案。個別 95% 半寬須不超過準確率 0.10 個百分點、變動 0.02 名。區間來自配對差，未對反覆嘗試設定作整體校正。</p>`+
  tab(['比較（左減右）','單位','平均差','模擬標準誤','95% 同時區間','個別半寬'],a.tests.map(t=>[[tag(t.a)+' − '+tag(t.b),diffU(t.metric),sg(t.diff,4),fm(t.se,5),interval(t.lo,t.hi),fm(t.hw,5)]]))+
  '<p>例　每輪算左減右。以第一組準確率差為例，平均差 '+sg(tests[0].diff,4)+' ± '+(a.F===3?'2.394':'1.960')+' × '+fm(tests[0].se,5)+' 個百分點。以未四捨五入值判定。每輪均分兩批評審的結果。</p>'+
@@ -215,7 +244,7 @@ function minimum({o,a,c,data}){
  `<div class="pickLine"><label for="newTol">自訂容許值</label><input id="newTol" type="number" min="0" step="any" max="${P}" placeholder="對" value="${a.tol??''}"><button id="applyTol">套用</button>${a.rank?'':'<button id="refSwap">改對照'+(a.ref==='raw'?'全排':'未分級均分')+'</button>'}</div>`;
  const detail=`<p>損失 = 每批 ${P} 對 ×（參考準確率 − 候選準確率），兩個準確率以比例計。參考為${ref}。每一參考設計各校正 ${a.F} 項。平均加減常態分位數 z(1−0.05/${a.F}) 乘模擬標準誤，分別得到單側上、下限。兩界限各自校正。</p>
  <p>上限不高於容許值才確認達標。下限超過容許值才能確認超標。若抽樣標準誤為零但沒有恆等關係，保留不確定性。平均損失可為負，代表這組條件下估計更準。</p>`+
- tab(['設定','判定','平均多錯','標準誤','下限','上限','準確率','變動','同分率','每人填答'],a.rows.map(r=>[[lab(r.level),r.reasons.length?r.reasons.join('、'):state[r.state],fm(r.avg,4),fm(r.se,5),fm(r.lower,5),fm(r.upper,5),pct(r.acc),fm(r.move)+' 名',pct(r.tie),amount(r.id,c)],r.level===a.first?'selected':'']))+
+ tab(['設定','判定','平均多錯','標準誤','下限','上限','準確率','變動','同分率','每人需填'],a.rows.map(r=>[[lab(r.level),r.reasons.length?r.reasons.join('、'):state[r.state],fm(r.avg,4),fm(r.se,5),fm(r.lower,5),fm(r.upper,5),pct(r.acc),fm(r.move)+' 名',pct(r.tie),amount(r.id,c)],r.level===a.first?'selected':'']))+
  '<p>損失、標準誤與兩個界限皆以對計。判定採原精度。單一方法搜尋以準確率損失為準，同時列出穩定性與負擔供權衡。</p>';
  return {title,sub,big:'',body,detail,eyebrow:description+'　·　對照'+ref+'　·　每 '+P+' 對'+(a.tol==null?'尚未選容許值':'容許平均多錯 '+a.tol+' 對')}
 }
@@ -235,10 +264,12 @@ function paint(){
  <p>${c.shape==='normal'?'常態':'均勻'}品質，設定平均 ${c.mu}、標準差 ${c.sd}、面向相關 ${c.rho}。生成後平均 ${fm(dg.mean)}、標準差 ${fm(dg.sd)}。重抽 ${dg.redraw.toLocaleString()} 件，${dg.observations.toLocaleString()} 筆觀察中有 ${dg.clipped.toLocaleString()} 筆超界截斷。${dg.clipped/dg.observations>.05?'超界較多，請留意量尺邊界的影響。':''}</p><p>每一輪是分析單位。區間反映模擬誤差，無法保證真實評審表現、冠軍命中率或實際耗時。自選比較屬探索，固定研究另見上方「研究與方法」。</p>`;
  const tie=a.tieCheck?'<h3>同分上限敏感度</h3><p>依同分率的估計值篩選，並未檢驗其上限。</p>'+tab(['上限',one?'首次達標':'仍符合限制的方案'],a.tieCheck.map(x=>[[fm(x.ties,3)+'%',one?x.first?(a.rank?'前 '+x.first+' 名':x.first+' 級'):'未確認':x.eligible.map(k=>name(k,c)).join('、')||'無'],x.ties===o.ties?'selected':''])):'';
  const details=`<details id="stats"><summary>統計明細與計算範例</summary><div class="more">${v.detail}${tie}${md}</div></details>`;
- $('result').innerHTML=`<div class="footline"><span>${st}</span><button id="edit" class="link">修改設定</button></div><section class="hero"><div><div class="eyebrow">${v.eyebrow||short(o.goal)+'優先'}　·　${type}</div><h1 tabindex="-1" id="conclusion">${v.title}</h1><p id="reason">${v.sub}</p></div>${v.big?'<strong class="big">'+v.big+'</strong>':''}</section>
+ $('result').innerHTML=`<div class="footline"><span>${st}</span><button id="edit" class="link">修改設定</button></div><div class="deliver4"><span>交付要求　<strong>${needLabel(o.need)}</strong></span><button id="changeNeed" class="link">更改交付要求</button></div><section class="hero"><div><div class="eyebrow">${v.eyebrow||short(o.goal)+'優先'}　·　${type}</div><h1 tabindex="-1" id="conclusion">${v.title}</h1><p id="reason">${v.sub}</p></div>${v.big?'<strong class="big">'+v.big+'</strong>':''}</section>
  <section class="chartbox">${v.body}${o.ties!=null?'<p class="note">同分率限制依點估計套用。展開明細可比較較嚴與較寬的限制。</p>':''}</section>
  <div class="below">${details}<button class="link" id="export">匯出設定與結果 ↓</button></div>`;
  $('edit').onclick=()=>{editing=true;active=null;$('result').replaceChildren();panel('setup');sync();$('title').focus({preventScroll:true});window.dispatchEvent(new Event('hledit'))};
+ $('changeNeed').onclick=()=>{$('edit').click();$('needs').open=true;$('need').focus({preventScroll:true});$('need').scrollIntoView({block:'center'})};
+ if(!one)for(let k of ['ci','xy'])$(k+'Btn').onclick=()=>{for(let t of ['ci','xy']){show(t+'View',k===t);$(t+'Btn').setAttribute('aria-pressed',k===t)}};
  $('export').onclick=()=>saveFile('HengLiang_'+c.seed+'_'+a.mode+'.json','application/json',JSON.stringify(snapshot(),null,2));
  if(one){
   const revise=(t,r)=>{o.tol=t;o.ref=r;$('tol').value=t??'';$('ref').value=r;active.a=Policy.decide(data,o);paint();$('conclusion').focus()};
@@ -254,9 +285,9 @@ $('research').onclick=()=>{
  <p>例如四項為 64、68、72、80。分別轉為五級後，60、60、80、80 的平均是 70。若先取平均 71 再分級，整體五級就給 80。</p>
  <p>每人看 m 件，列出前 k 名時第 j 名得 m−j 點，未列者均得 (m−k−1)/2 點。並列時均分所占名次的點數。只列前幾名仍要看完所有作品。</p>
  <h3>固定研究 · 控制給分級數</h3><p>固定 16 組、兩批各 40 人、10,000 輪。四欄五級比整體十級低 0.499 個百分點。兩者都用五級時，四欄反而高 0.711 個百分點。不能從前一組推論所有整體法都較準。</p>
- <h3>排序干擾會改變結論嗎？</h3><p>此表獨立於目前設定，固定比較四欄五級、整體十級、全排。寬嚴標準差 4 分，額外誤差以分為單位。每一指標校正 63 組比較。</p>${tab(['額外誤差','四欄五級','整體十級','全排'],rng(0,6).map(i=>[[i+' 分',...base.grid['4_'+i].acc.map(pct)],i===2||i===3?'selected':'']),'compact')}
- <p>這是模型假設的壓力測試，沒有實測人類疲勞。可回設定頁展開「進階參數」自行改變假設。</p>
- <p class="source">第 10 組 · 程毓庭 · 2.1.0-r3 · 2026 年 12 月合成資料。Python 生成、R 配對分析，瀏覽器另可自訂重算。Codex 協助程式及測試。</p>`)
+ <h3>排序干擾會改變結論嗎？</h3><p>固定研究，獨立於目前設定，固定比較四欄五級、整體十級、全排。寬嚴標準差 4 分，額外誤差以分為單位。每一指標校正 63 組比較。</p>${stress()}${tab(['額外誤差','四欄五級','整體十級','全排'],rng(0,6).map(i=>[[i+' 分',...base.grid['4_'+i].acc.map(pct)],i===2||i===3?'selected':'']),'compact')}
+ </details><p>這是模型假設的壓力測試，沒有實測人類疲勞。可回設定頁展開「進階參數」自行改變假設。</p>
+ <p class="source">第 10 組 · 程毓庭 · 2.1.1-r4 · 2026 年 12 月合成資料。Python 生成、R 配對分析，瀏覽器另可自訂重算。Codex 協助程式及測試。</p>`)
 };
 loadBase();
 })();

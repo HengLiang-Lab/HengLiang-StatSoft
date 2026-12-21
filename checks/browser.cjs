@@ -14,11 +14,12 @@ await hit('reset');check.equal(await p.inputValue('#k'),'15');
 await run();check.match(await tx('conclusion'),/完整排序/);check.match(await tx('result'),/97.36%/);
 let r=await down();check.equal(r.mode,'fixed');check.equal(r.selection.choice.pick,'R15');check.equal(r.pairsPerPanel,120);
 await edit();await set('a',7);await hit('sync');check.equal(await p.inputValue('#h'),'7');await set('k',8);await run();
-r=await down();check.equal(r.selection.choice.pick,'A7');check.equal(r.selection.F,3);check.match(await tx('result'),/96.48%/);
+r=await down();check.equal(r.selection.choice.pick,'A7');check.equal(r.selection.F,3);check.match(await tx('result'),/96.48%/);check.match(await tx('result'),/每人均看 15 件/);check.match(await tx('result'),/列出 8 名/);
+check(!await vis('xyView'));await hit('xyBtn');check(!await vis('ciView'));check.match(await tx('xyView'),/2.30%/);check.deepEqual(await down(),r);await hit('ciBtn');check(await vis('ciView'));
 await p.locator('[data-term="acc"]').click();check.match(await tx('modalBody'),/83.33/);await p.keyboard.press('Escape');
 await p.locator('#stats summary').click();check.match(await tx('stats'),/0.60447/);
 await edit();check.equal(await vis('conclusion'),false);await hit('move');await run();check.equal((await down()).selection.choice.pick,'R8');
-await edit();await p.locator('#needs summary').click();await set('need','score');await run();r=await down();check.deepEqual(r.selection.eligible,['A7','H7']);check.equal(r.selection.F,3);
+await hit('changeNeed');check(await p.evaluate(()=>document.getElementById('needs').open&&document.activeElement.id==='need'));await set('need','score');check.match(await tx('needSummary'),/原始分數/);await run();r=await down();check.deepEqual(r.selection.eligible,['A7','H7']);check.match(await tx('result'),/僅供對照，沒有原始分數/);check.equal(r.selection.F,3);
 await edit();await set('need','four');await run();check.equal((await down()).selection.choice.status,'only');
 await edit();await hit('pickA');await run();check.equal((await down()).selection.choice.status,'empty');
 await edit();await set('need','all');await run();r=await down();check.equal(r.selection.F,1);check.equal(r.selection.tests.length,2);
@@ -33,7 +34,7 @@ await hit('reset');await hit('pickR');await set('a',7);await set('h',7);await p.
 await edit();await hit('reset');await set('kind','external');await fill('n',12);await fill('reps',1200);await set('cols',2);await set('pair','AD');await set('a',7);await set('h',9);await set('k',6);await p.locator('#params summary').click();await fill('seed',920);await fill('rankNoise',2);
 await run();r=await down();check.equal(r.mode,'custom');check.equal(r.ballotLength,12);check.equal(r.pairsPerPanel,66);check.deepEqual(r.selection.ids,['B7','H9','R6']);
 console.log('PASS offline custom',JSON.stringify(r.selected.map(x=>[x.id,x.accuracy])),r.selection.choice.status);
-await edit();await hit('pickH');await hit('pickA');await fill('tol',2);await run();r=await down();check.equal(r.comparisonReference,'R12');check.equal(r.selection.F,68);
+await edit();await hit('pickH');await hit('pickA');await fill('tol',2);await run();r=await down();check.equal(r.comparisonReference,'R12');check(!await vis('xyBtn'));check.equal(r.selection.F,68);
 await edit();await hit('reset');await p.locator('#params summary').click();await hit('force');await hit('run');await hit('stop');check(await vis('setup'));check(!await vis('conclusion'));await hit('reset');
 for(let mask=1;mask<=7;mask++){
  await hit('reset');let ids=['A','H','R'].filter((k,j)=>mask&(1<<j));
@@ -46,11 +47,11 @@ for(let mask=1;mask<=7;mask++){
 console.log('PASS all 7 selection subsets, 3+1 thresholds, two references, no/only eligible, sync, keyboard help, empty, invalid k, invalid sizes, stale result, fallback, cancellation');
 for(let w of [320,360,390,600,768,1024,1440]){
  await p.setViewportSize({width:w,height:870});await hit('reset');await width('setup '+w);
- await run();await width('comparison '+w);await p.locator('#stats summary').click();await width('details '+w);
+ await run();await width('comparison '+w);await hit('xyBtn');await width('chart '+w);await hit('ciBtn');await p.locator('#stats summary').click();await width('details '+w);
  await edit();await hit('pickA');await hit('pickH');await hit('exampleTol');await run();await width('depth '+w);await edit()
 }
-await hit('reset');await hit('research');check.match(await tx('modalBody'),/0.711/);await hit('close');check.deepEqual(errors,[]);
-console.log('PASS 7 widths x setup, comparison, details and depth. No JS or external network requests.');
+await hit('reset');await hit('research');check.equal(await p.locator('#stress i').count(),7);check.match(await tx('modalBody'),/0.309.*-0.640/);check.match(await tx('modalBody'),/0.711/);await hit('close');check.deepEqual(errors,[]);
+console.log('PASS paired / tradeoff switch (same exported result), stress, focus, exclusion. 7 widths x setup, comparison, details and depth. No JS or external network requests.');
 if(process.argv.includes('--full')){
  await p.locator('#params summary').click();await hit('force');await run();let q=await down();check.equal(q.mode,'custom');check.equal(q.configuration.reps,10000);check.equal(q.selection.choice.pick,'R15');
  console.log('PASS browser Web Worker 10,000 rounds',q.selected.map(s=>s.accuracy))
